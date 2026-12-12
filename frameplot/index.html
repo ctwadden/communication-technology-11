@@ -565,7 +565,7 @@ function sampleProject() {
  ],shots:[
  makeShot('Booth master',120,367,-25,'Wide',[1,2],'Hold both students and the doorway in frame.'),
  makeShot('The cue sheet',339,80,90,'Insert',[1,4],'Frame the paper and Maya’s hand as she turns it.',{tilt:-18.2}),
- makeShot('Follow Eli',620,365,-104,'Medium',[3],'Keep pace with Eli from the doorway to the desk.',{movement:'Moving',direction:'Track left alongside Eli',endX:455,endY:365})
+ makeShot('Follow Eli',620,365,-92,'Medium',[3],'Keep pace with Eli from the doorway to the desk.',{movement:'Moving',direction:'Track left alongside Eli',endX:455,endY:365})
  ]};
  const hall={heading:'INT. SCHOOL HALL – CONTINUOUS',beats:['The announcement carries through the empty hall.','A custodian stops beside the speaker and smiles.'],objects:[makeObject('Door','Booth entrance',158,140),makeObject('Prop','Wall speaker',550,90),makeObject('Actor','Custodian',490,250)],shots:[makeShot('Hearing the broadcast',190,355,-24,'Wide',[1,2],'Include the wall speaker above the custodian.')]};
  hall.beats.push('MAYA (V.O.)','For everyone still listening, this one is for you.');
@@ -1713,12 +1713,12 @@ window.Lighting = (() => {
         '<details id="lfCoords"><summary>Position and aim coordinates</summary>'+numbers+'</details><button type="button" class="lfRemove" id="lfRemove">Remove light</button>';
     }
     host.innerHTML='<div class="lfShell"><section class="lfIntro"><div><h2>Light the scene</h2><p>Aim a light at an actor. Switch it off and on to see what it adds to the shot.</p></div><label>Scene<select id="lfScene">'+options+'</select></label></section>'+
-      '<div class="lfPreviews"><section class="panel spatial"><h3>3D set</h3><canvas id="lightingSetCanvas" tabindex="0" role="img" aria-label="3D lighting set; drag to orbit"></canvas></section><div id="lfFinder" class="panel finder"></div></div><div class="lfWorkspace"><section class="panel lfBoard"><div class="panelHead"><div class="sectionTitle"><h2>Lighting plot</h2></div><button id="lfPng" class="small">Export lighting PNG</button></div>'+
+      '<div class="lfWorkspace"><section class="panel lfBoard"><div class="panelHead"><div class="sectionTitle"><h2>Lighting plot</h2></div><button id="lfPng" class="small">Export lighting PNG</button></div>'+
       '<div class="lfTools"><label>New light role<select id="lfNewRole">'+opt(roles,'Key')+'</select></label><button id="lfAdd" class="primary small">+ Add light</button>'+(l?'<button id="lfAim" class="small" aria-pressed="'+placeAim+'">'+(placeAim?'Cancel aim placement':'Set aim on map')+'</button>':'')+'</div>'+
       '<div id="lfMap" aria-label="Scene lighting plot"></div><div class="lfLegend"><span><b> L </b> Fixture</span><span><i></i> Beam spread</span><span>⊙ Aim point</span></div>'+
       '<p id="lfInstruction" class="lfHint">'+(placeAim?'Click the point this fixture should light.':'Drag a fixture to move it. Set aim on map points it at a new mark. The fan shows the planned beam outline.')+'</p>'+
-      '<label class="lfIntent">Intended look<textarea id="lfIntent" rows="2" maxlength="1000" placeholder="What should stand out in this scene?">'+esc(s.lightingIntent||'')+'</textarea></label></section>'+
-      '<section class="panel lfPanel"><div class="panelHead"><div class="sectionTitle"><h2>Fixture settings</h2></div></div><div class="lfFields">'+editor+'</div></section></div></div>';
+      '<label class="lfIntent">Intended look<textarea id="lfIntent" rows="2" maxlength="1000" placeholder="What should stand out in this scene?">'+esc(s.lightingIntent||'')+'</textarea></label><section class="spatial"><h3>3D set</h3><canvas id="lightingSetCanvas" tabindex="0" role="img" aria-label="3D lighting set; drag to orbit"></canvas><p class="insHelp">Ctrl + scroll to zoom. Drag to orbit.</p></section></section>'+
+      '<section class="panel lfPanel"><div id="lfFinder" class="finder"></div><div class="panelHead"><div class="sectionTitle"><h2>Fixture settings</h2></div></div><div class="lfFields">'+editor+'</div></section></div></div>';
     const q=sel=>host.querySelector(sel);
     const map=q('#lfMap');
     function draw(){
@@ -2951,11 +2951,25 @@ const Spatial = (()=>{
  function projectPoint(p,c,w,h){const q=viewPoint(p,c),f=w/(2*Math.tan(c.fov/2));return q[2]>.04?[w/2+q[0]*f/q[2],h/2-q[1]*f/q[2],q[2]]:null;}
  // Clip geometry at the near plane before projection, including polygons that cross the camera.
  function clip(points,c){let out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],za=viewPoint(a,c)[2],zb=viewPoint(b,c)[2];if(za>=.05)out.push(a);if((za>=.05)!==(zb>=.05)){const t=(.05-za)/(zb-za);out.push(a.map((v,j)=>v+(b[j]-v)*t));}}return out;}
- let orbit={a:Math.PI/2,e:.55,zoom:1.2},pending=false,slow=false;
- function orbitCamera(scale){const target=[scale/2,scale*.3,0],r=scale*orbit.zoom,eye=[target[0]+Math.cos(orbit.a)*Math.cos(orbit.e)*r,target[1]+Math.sin(orbit.a)*Math.cos(orbit.e)*r,Math.sin(orbit.e)*r];const d=sub(target,eye),a=Math.atan2(d[1],d[0]),t=Math.atan2(d[2],Math.hypot(d[0],d[1]));return {eye,forward:[Math.cos(a)*Math.cos(t),Math.sin(a)*Math.cos(t),Math.sin(t)],right:[-Math.sin(a),Math.cos(a),0],up:[-Math.cos(a)*Math.sin(t),-Math.sin(a)*Math.sin(t),Math.cos(t)],fov:rad(50)};}
+ let orbit={a:Math.PI/2,e:.55,zoom:1},pending=false,slow=false;
+ // Fit object extents, camera bodies and fixtures, rather than the empty plan floor.
+ function contentBounds(scale){
+  const points=[];
+  for(const raw of scene().objects){const o=object(raw),a=rad(o.angle||0),ex=(Math.abs(Math.cos(a))*o.w+Math.abs(Math.sin(a))*o.d)/2,ey=(Math.abs(Math.sin(a))*o.w+Math.abs(Math.cos(a))*o.d)/2;for(const dx of [-ex,ex])for(const dy of [-ey,ey])for(const z of [o.z,o.z+o.h])points.push([metres(o.x,scale)+dx,metres(o.y,scale)+dy,z]);}
+  for(const o of scene().shots){shot(o);points.push([metres(o.x,scale),metres(o.y,scale),o.camH]);}
+  for(const l of scene().lights||[])points.push([metres(l.x,scale),metres(l.y,scale),heightMetres[l.height]||0]);
+  if(!points.length)points.push([scale*.25,scale*.15,0],[scale*.75,scale*.45,2]);
+  const lo=[0,1,2].map(i=>Math.min(...points.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...points.map(p=>p[i])));
+  return {target:lo.map((v,i)=>(v+hi[i])/2),corners:Array.from({length:8},(_,n)=>lo.map((v,i)=>n&(1<<i)?hi[i]:v))};
+ }
+ function orbitCamera(scale,aspect=1){
+  const {target,corners}=contentBounds(scale),a=orbit.a+Math.PI,t=-orbit.e,forward=[Math.cos(a)*Math.cos(t),Math.sin(a)*Math.cos(t),Math.sin(t)],right=[-Math.sin(a),Math.cos(a),0],up=[-Math.cos(a)*Math.sin(t),-Math.sin(a)*Math.sin(t),Math.cos(t)],tan=Math.tan(rad(25));
+  const distance=Math.max(1,...corners.map(p=>{const q=sub(p,target);return Math.max(Math.abs(dot(q,right))/(.7*tan),Math.abs(dot(q,up))*aspect/(.7*tan))-dot(q,forward);})) * orbit.zoom;
+  return {eye:target.map((v,i)=>v-forward[i]*distance),forward,right,up,fov:rad(50)};
+ }
  function draw(canvas,s,selected,scale){
   const started=performance.now(),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
-  const c=orbitCamera(scale);
+  const c=orbitCamera(scale,w/h),overlays=[],labels=[],dpr=window.devicePixelRatio||1;
   ctx.fillStyle='#e8edf0';ctx.fillRect(0,0,w,h);let faces=[];
   function poly(points,color,stroke=true){const clipped=clip(points,c);if(clipped.length<3)return;const pts=clipped.map(p=>projectPoint(p,c,w,h));if(pts.some(p=>!p))return;faces.push({pts,color,stroke,z:clipped.reduce((n,p)=>n+viewPoint(p,c)[2],0)/clipped.length});}
   function line(a,b,color='#94a3a0'){let za=viewPoint(a,c)[2],zb=viewPoint(b,c)[2];if(za<.05&&zb<.05)return;if(za<.05){const t=(.05-za)/(zb-za);a=a.map((v,i)=>v+(b[i]-v)*t);}else if(zb<.05){const t=(.05-zb)/(za-zb);b=b.map((v,i)=>v+(a[i]-v)*t);}const p=projectPoint(a,c,w,h),q=projectPoint(b,c,w,h);if(!p||!q)return;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
@@ -2978,12 +2992,19 @@ const Spatial = (()=>{
    const x=metres(l.x,scale),y=metres(l.y,scale),ax=metres(l.aimX,scale),ay=metres(l.aimY,scale),z=heightMetres[l.height],r=Math.hypot(ax-x,ay-y,z)*Math.tan(rad(l.spread/2)),col=lightColors[l.role]||lightColors.Key,tint='#'+col.slice(1).match(/../g).map((v,i)=>Math.min(255,Math.round(parseInt(v,16)*({Warm:[1.18,.9,.65],Cool:[.73,.92,1.2],Neutral:[1,1,1]})[l.tone||'Neutral'][i])).toString(16).padStart(2,'0')).join('');
    const ring=Array.from({length:24},(_,i)=>[ax+Math.cos(i*Math.PI/12)*r,ay+Math.sin(i*Math.PI/12)*r,.015]);
    poly(ring,tint+Math.round(l.level*.65).toString(16).padStart(2,'0'),false);
-   ring.forEach((p,i)=>{if(i%6===0)line([x,y,z],p,col);});
+   ring.forEach((p,i)=>{if(i%6===0)overlays.push(()=>{ctx.setLineDash([4*dpr,4*dpr]);ctx.lineWidth=dpr;line([x,y,z],p,col);ctx.setLineDash([]);});});
    for(let i=0;i<24;i++)poly([[x,y,z],ring[i],ring[(i+1)%24]],tint+'12',false);
    round(x,y,z,.12,.2,col,true);box(x,y,0,.04,.04,z,0,'#6c7478');
   }
-  for(const o of s.shots){shot(o);const x=metres(o.x,scale),y=metres(o.y,scale),a=rad(o.angle);box(x,y,o.camH,.35,.22,.2,a,o.id===project.selectedId?'#ffe44a':'#8c9998');const cc=camera(o,scale),d=Math.min(scale*.3,4),hw=Math.tan(cc.fov/2)*d,hh=hw*9/16,corners=[];for(const [rx,uy] of [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]]){const p=cc.eye.map((v,i)=>v+cc.forward[i]*d+cc.right[i]*rx+cc.up[i]*uy);corners.push(p);line(cc.eye,p,'#b28e38');}corners.forEach((p,i)=>line(p,corners[(i+1)%4],'#b28e38'));}
+  for(const o of s.shots){shot(o);const active=o.id===selected?.id,x=metres(o.x,scale),y=metres(o.y,scale),a=rad(o.angle),col=active?'#e4bb32':'#8c9998';box(x,y,o.camH,.35,.22,.2,a,col);const cc=camera(o,scale),d=Math.min(scale*.3,4),hw=Math.tan(cc.fov/2)*d,hh=hw*9/16,corners=[];for(const [rx,uy] of [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]])corners.push(cc.eye.map((v,i)=>v+cc.forward[i]*d+cc.right[i]*rx+cc.up[i]*uy));
+   if(active){poly(corners,'#ffe44a33',false);labels.push([cc.eye,'S'+String(s.shots.indexOf(o)+1).padStart(2,'0')]);}
+   overlays.push(()=>{ctx.setLineDash([]);ctx.lineWidth=(active?2.5:1)*dpr;corners.forEach((p,i)=>{line(cc.eye,p,col);line(p,corners[(i+1)%4],col);});});
+  }
+  for(const o of s.objects.filter(o=>o.type==='Actor'))labels.push([[metres(o.x,scale),metres(o.y,scale),o.z+o.h],o.label.trim().split(/\s+/)[0]]);
   faces.sort((a,b)=>b.z-a.z);for(const f of faces){ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();if(f.stroke){ctx.strokeStyle='#32454255';ctx.stroke();}}
+  overlays.forEach(paint=>paint());ctx.setLineDash([]);ctx.lineWidth=dpr;
+  ctx.font=`600 ${12*dpr}px sans-serif`;ctx.textBaseline='bottom';
+  for(const [point,label] of labels){const p=projectPoint(point,c,w,h);if(p){ctx.fillStyle='#fffef0';ctx.fillRect(p[0]+5*dpr,p[1]-17*dpr,ctx.measureText(label).width+6*dpr,16*dpr);ctx.fillStyle='#253a35';ctx.fillText(label,p[0]+8*dpr,p[1]-3*dpr);}}
   return performance.now()-started;
  }
  function shade(hex,f){return '#'+hex.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*f).toString(16).padStart(2,'0')).join('');}
@@ -3021,25 +3042,25 @@ const Spatial = (()=>{
  function fitCanvas(can){const r=can.getBoundingClientRect(),d=window.devicePixelRatio||1;if(r.width&&r.height){can.width=Math.round(r.width*d);can.height=Math.round(r.height*d);}}
  function orbitControls(can,readOnly=false){
   const pointers=new Map();let pinch=0,down=null,moved=false;
-  can.onpointerdown=e=>{down=[e.clientX,e.clientY];moved=false;pointers.set(e.pointerId,down);can.setPointerCapture(e.pointerId);};
+  can.onpointerdown=e=>{can.focus({preventScroll:true});down=[e.clientX,e.clientY];moved=false;pointers.set(e.pointerId,down);can.setPointerCapture(e.pointerId);};
   can.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old)return;if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)moved=true;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)orbit.zoom=clamp(orbit.zoom*pinch/d,.25,4);pinch=d;}else{orbit.a-=(e.clientX-old[0])*.008;orbit.e=clamp(orbit.e+(e.clientY-old[1])*.006,.08,1.5);}request();};
-  can.onpointerup=e=>{if(!moved&&!readOnly){const rect=can.getBoundingClientRect(),c=orbitCamera(project.scale),px=(e.clientX-rect.left)*can.width/rect.width,py=(e.clientY-rect.top)*can.height/rect.height;let best=null,d=22*(devicePixelRatio||1);for(const o of [...scene().objects,...scene().shots]){const p=projectPoint([metres(o.x,project.scale),metres(o.y,project.scale),o.camH??o.z+o.h/2],c,can.width,can.height);if(p&&Math.hypot(px-p[0],py-p[1])<d){best=o;d=Math.hypot(px-p[0],py-p[1]);}}if(best)select(best.id);}pointers.delete(e.pointerId);pinch=0;};
+  can.onpointerup=e=>{if(!moved&&!readOnly){const rect=can.getBoundingClientRect(),c=orbitCamera(project.scale,can.width/can.height),px=(e.clientX-rect.left)*can.width/rect.width,py=(e.clientY-rect.top)*can.height/rect.height;let best=null,d=22*(devicePixelRatio||1);for(const o of [...scene().objects,...scene().shots]){const p=projectPoint([metres(o.x,project.scale),metres(o.y,project.scale),o.camH??o.z+o.h/2],c,can.width,can.height);if(p&&Math.hypot(px-p[0],py-p[1])<d){best=o;d=Math.hypot(px-p[0],py-p[1]);}}if(best)select(best.id);}pointers.delete(e.pointerId);pinch=0;};
   can.onpointercancel=can.onlostpointercapture=e=>{pointers.delete(e.pointerId);pinch=0;};
-  can.onwheel=e=>{e.preventDefault();orbit.zoom=clamp(orbit.zoom*Math.exp(e.deltaY*.001),.25,4);request();};
-  can.ondblclick=()=>{orbit={a:Math.PI/2,e:.55,zoom:1.2};request();};
-  can.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home')orbit={a:Math.PI/2,e:.55,zoom:1.2};else if(e.key==='+')orbit.zoom=clamp(orbit.zoom*.9,.25,4);else if(e.key==='-')orbit.zoom=clamp(orbit.zoom*1.1,.25,4);else if(e.key==='ArrowLeft')orbit.a-=.1;else if(e.key==='ArrowRight')orbit.a+=.1;else orbit.e=clamp(orbit.e+(e.key==='ArrowUp'?.1:-.1),.08,1.5);request();};
+  can.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey&&document.activeElement!==can)return;e.preventDefault();orbit.zoom=clamp(orbit.zoom*Math.exp(e.deltaY*.001),.25,4);request();};
+  can.ondblclick=()=>{orbit={a:Math.PI/2,e:.55,zoom:1};request();};
+  can.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home')orbit={a:Math.PI/2,e:.55,zoom:1};else if(e.key==='+')orbit.zoom=clamp(orbit.zoom*.9,.25,4);else if(e.key==='-')orbit.zoom=clamp(orbit.zoom*1.1,.25,4);else if(e.key==='ArrowLeft')orbit.a-=.1;else if(e.key==='ArrowRight')orbit.a+=.1;else orbit.e=clamp(orbit.e+(e.key==='ArrowUp'?.1:-.1),.08,1.5);request();};
   const observer=new ResizeObserver(()=>{fitCanvas(can);request();});observer.observe(can);return observer;
  }
  let lightingObserver=null;
  function lightingSet(){const can=$('lightingSetCanvas');if(can&&!can.dataset.bound){lightingObserver?.disconnect();can.dataset.bound='true';lightingObserver=orbitControls(can,true);fitCanvas(can);}request();}
  function init(){
   const board=document.querySelector('.board'),map=$('map'),wrap=document.createElement('div');wrap.id='setViews';map.before(wrap);wrap.append(map);
-  const host=document.createElement('section');host.className='spatial';host.id='spatialPanel';host.innerHTML='<div class="panelHead"><h3>3D set</h3><label title="The full plan width stands for this distance.">Set size <input id="setScale" type="number" min="0.1" max="10000" step="0.1"> m</label><button id="setFullscreen" class="small">Full screen</button></div><label>View shot<select id="spatialShot"></select></label><canvas id="spatialCanvas" tabindex="0" role="img" aria-describedby="spatialHelp"></canvas><p id="spatialHelp" class="insHelp">Drag to orbit, scroll or pinch to zoom. Double-click or Home resets. Arrow keys orbit; + and − zoom. Click a camera to select its shot.</p><p id="spatialStatus" role="status"></p>';wrap.append(host);
+  const host=document.createElement('section');host.className='spatial';host.id='spatialPanel';host.innerHTML='<div class="panelHead"><h3>3D set</h3><label style="white-space:nowrap;margin-left:auto" title="The full plan width stands for this distance.">Set size <input id="setScale" type="number" min="0.1" max="10000" step="0.1"> m</label><button id="setFullscreen" class="small">Full screen</button></div><label>Selected shot<select id="spatialShot"></select></label><canvas id="spatialCanvas" tabindex="0" role="img" aria-describedby="spatialHelp"></canvas><p id="spatialHelp" class="insHelp">Drag to orbit. Ctrl + scroll to zoom, or focus the canvas first. Pinch to zoom. Double-click or Home resets. Arrow keys orbit; + and − zoom. Click a camera to select its shot.</p><p id="spatialStatus" role="status"></p>';wrap.append(host);
   const switches=document.createElement('div');switches.className='viewSwitch';switches.setAttribute('role','group');switches.setAttribute('aria-label','Blocking view');switches.innerHTML=['Plan','3D set','Both'].map((v,i)=>'<button class="small" data-view="'+['plan','set','both'][i]+'">'+v+'</button>').join('');board.querySelector('.panelHead').append(switches);
   function view(v){board.dataset.view=v;for(const btn of switches.children)btn.setAttribute('aria-pressed',String(btn.dataset.view===v));try{localStorage.setItem(KEY+'.view',v);}catch{}request();}
   let saved='plan';try{saved=localStorage.getItem(KEY+'.view')||'plan';}catch{}view(['plan','set','both'].includes(saved)?saved:'plan');switches.onclick=e=>{if(e.target.dataset.view)view(e.target.dataset.view);};
   $('setScale').onchange=e=>{if(!e.target.reportValidity()||!Number.isFinite(e.target.valueAsNumber))return;project.scale=e.target.valueAsNumber;renderMap();save();};$('spatialShot').onchange=e=>select(e.target.value);
-  $('setFullscreen').onclick=()=>$('spatialCanvas').requestFullscreen?.();orbitControls($('spatialCanvas'));request();
+  $('setFullscreen').onclick=()=>$('spatialCanvas').requestFullscreen?.().catch(()=>toast("Full screen isn't available here. Use the browser's full-screen key instead."));orbitControls($('spatialCanvas'));request();
  }
  function blender(data){
   if(!data||data.format!=='frameplot-blender'||data.version!==1)throw Error('Choose a FramePlot Blender export (version 1).');
