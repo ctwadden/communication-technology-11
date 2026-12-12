@@ -140,7 +140,7 @@
 <main id="studio">
 <section id="classFiles" aria-label="Save and open your project">
 <div><button type="button" class="primary" id="saveFile" aria-describedby="saveHelp">Download my project</button><p id="saveHelp">Before you leave, upload the downloaded <strong>.json</strong> file to your <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer">school Google Drive</a>.</p></div>
-<div><button type="button" id="openBtn" aria-describedby="openHelp">Open my project file</button><p id="openHelp">Next class, download your latest <strong>.json</strong> file from Drive. Click here and choose it from Downloads.</p></div>
+<div><button type="button" id="openBtn" aria-describedby="openHelp">Open my project file</button><p id="openHelp">Next class, download your latest <strong>.json</strong> file from Drive. Click here and choose it from Downloads.</p><p id="clearHelp">On a shared computer? Clear this device when you finish.</p><button type="button" class="small" id="clearDevice" aria-describedby="clearHelp">Clear this device</button></div>
 </section>
 <p id="fileReceipt" role="status" hidden></p>
 <p id="storageWarning" role="alert" hidden style="padding:12px;border:2px solid #946823;background:#fff3cf"></p>
@@ -150,7 +150,7 @@
 <section class="board panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">⌖</span><h2 id="mapHeading" tabindex="-1">Blocking plan</h2></div><button id="png" class="small">Export PNG</button></div><div class="tools" role="group" aria-label="Place an item"><span>Place</span><button data-add="Actor">+ Actor</button><button data-add="Door">+ Door</button><button data-add="Furniture">+ Furniture</button><button data-add="Prop">+ Prop</button><button data-add="Chair">+ Chair</button><button data-add="Tree">+ Tree</button><button data-add="Car">+ Car</button><button data-add="House">+ House</button></div><div id="pathTools" class="pathTools" hidden></div><div id="map" aria-label="Interactive overhead plan"></div><div class="mapFooter"><span><b class="routeLine"></b> Actor route</span><span><b class="travelLine"></b> Camera travel</span><span><b class="aimMark">◁</b> Aim</span></div><p class="mapHint">Drag a mark to move it. Drag its round handle to turn it. Select an actor or camera to draw a path.</p></section>
 <aside class="inspect panel"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">☷</span><h2>Inspector</h2></div><div id="viewfinder" class="finder"></div><div id="rehearsal" hidden><div class="transport"><button id="prevCut" aria-label="Previous shot">‹ Prev</button><button id="playScene" class="primary">Play scene</button><button id="nextCut" aria-label="Next shot">Next ›</button></div><p id="rehearsalCue"></p></div><div id="soundStrip"></div><div id="inspector"></div></aside>
 <section class="shots panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">▤</span><h2>Shot list</h2><span id="shotCount" class="count"></span></div><button class="primary small" id="addShot">+ Add shot</button></div><div id="shotList"></div></section>
-</div><footer><span>Frameplot Studio</span><div><button id="effectsDemo">Open sound &amp; VFX demo</button><button id="phoneDemo">Open sound &amp; phone-call demo</button><button id="lightingDemo">Open lighting demo</button><button id="sample">Open sample</button><button id="clearDevice">Clear this device</button></div></footer>
+</div><footer><span>Frameplot Studio</span><div><button id="effectsDemo">Demo: sound &amp; VFX</button><button id="phoneDemo">Demo: phone call</button><button id="lightingDemo">Open lighting demo</button><button id="sample">Open sample</button></div></footer>
 </main>
 <dialog id="importDialog"><form method="dialog" class="dialogHead"><h2>Import a script</h2><button aria-label="Close script import">×</button></form><p>Choose a file from this device or paste your script below.</p><label>Script file <input type="file" id="scriptFile" accept=".txt,.fountain,.pdf,.docx"></label><label>Project title <input id="importTitle" maxlength="120" placeholder="Untitled film"></label><label>Script text <textarea id="scriptText" rows="7" placeholder="INT. CLASSROOM – DAY&#10;A student places a folder on the desk."></textarea></label><p class="hint">Scene headings start with INT., EXT. or #. Each script line becomes a numbered beat. If several actions share a paragraph, choose Suggest beat breaks. Add or remove a line break to adjust the preview.</p><div class="beatTools"><button type="button" id="suggestBeats">Suggest beat breaks</button><button type="button" id="undoBeatSuggestions" hidden>Undo suggestions</button><span id="suggestResult" role="status"></span></div><div class="err" id="importNotice" role="status"></div><div class="preview" id="importPreview"></div><div class="dialogFoot"><span>Starting a script replaces the current draft.</span><button class="primary" id="applyScript">Start this plan</button></div></dialog>
 <dialog id="printDialog"><form method="dialog" class="dialogHead"><h2>Export the shooting plan</h2><button aria-label="Close PDF export">×</button></form><p>In the print window, select <strong>Save as PDF</strong>, choose <strong>Portrait</strong> and turn off browser headers and footers. Use Letter or A4 at the default scale.</p><p>Choose which sheets to put in your PDF.</p><fieldset id="printChoices"><legend>Include in PDF</legend><label class="check"><input type="checkbox" value="write"> Formatted screenplay</label><label class="check"><input type="checkbox" value="block"> Blocking plans and shot list</label><label class="check"><input type="checkbox" value="lighting"> Lighting plots and fixture notes</label><label class="check"><input type="checkbox" value="line"> Lined script</label><label class="check"><input type="checkbox" value="production"> Shooting schedule and resources</label></fieldset><button class="primary" id="doPrint">Continue to print</button></dialog>
@@ -1459,7 +1459,7 @@ window.Writing = (() => {
   }
   function exportFountain(p){
     const text='Title: '+p.title.replace(/[\r\n]+/g,' ').trim()+'\n\n'+p.scenes.map(fountainScene).join('\n\n')+'\n';
-    const filename=(p.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Screenplay')+'.fountain';
+    const filename=(p.title.replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,' ').trim()||'Screenplay')+'.fountain';
     download(filename,new Blob([text],{type:'text/plain;charset=utf-8'}));
   }
   // The edit order contains old 1-based beat numbers; null represents one new blank element.
@@ -2903,7 +2903,9 @@ let project=blankProject(), restored=false, storageIssue='', toastTimer, drag=nu
 try{
  const raw=localStorage.getItem(KEY);
  if(raw){const previous=JSON.parse(raw);if(!validProject(previous))throw Error('draft');project=upgradeProject(previous);restored=true;}
-}catch{storageIssue='Browser draft unavailable. Use Download my project to keep a copy.';}
+}catch{
+ try{const r=localStorage.getItem(KEY);if(r)localStorage.setItem(KEY+'.unreadable',r);}catch{}
+ storageIssue='Browser draft unavailable. Use Download my project to keep a copy.';}
 if(!restored || project.scenes.every(s=>!s.shots.length&&!s.objects.length))studioMode='write';
 const scene=()=>project.scenes[project.sceneIndex];
 const items=()=>[...scene().shots,...scene().objects];
@@ -2911,6 +2913,9 @@ const chosen=()=>items().find(o=>o.id===project.selectedId);
 const isShot=o=>!!o && scene().shots.includes(o);
 function toast(message){$('notice').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',4500);}
 let lastDownloaded=null;
+try{lastDownloaded=localStorage.getItem(KEY+'.downloaded');}catch{}
+if(!restored)lastDownloaded=JSON.stringify(project);
+try{showLastDownloaded(localStorage.getItem(KEY+'.downloadedAt'));}catch{}
 window.addEventListener('beforeunload',event=>{
  if(JSON.stringify(project)!==lastDownloaded){event.preventDefault();event.returnValue='';}
 });
@@ -2918,7 +2923,7 @@ function storageWarning(message){
  $('storageWarning').textContent=message;$('storageWarning').hidden=!message;
 }
 function checkpoint(p){
- return {...p,scenes:p.scenes.map(s=>s.audioAssets?{...s,audioAssets:s.audioAssets.map(({data,...a})=>({...a,localOnly:true}))}:s)};
+ return {...p,scenes:p.scenes.map(s=>s.audioAssets?{...s,audioAssets:s.audioAssets.map(({data,...a})=>({...a,data:'',localOnly:true}))}:s)};
 }
 function save(){
  try{
@@ -3176,7 +3181,7 @@ $('map').addEventListener('pointerup',finishDrag);$('map').addEventListener('los
 $('png').onclick=async()=>{try{await PlannerMap.png(scene());toast('Map PNG exported.');}catch(err){toast(err.message);}};
 let receiptProject=null;
 function projectFilename(){
- const title=project.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,100)||'Film';
+ const title=project.title.replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,' ').trim().slice(0,100)||'Film';
  const now=new Date(), date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
  return title+' '+date+'.frameplot.json';
 }
@@ -3186,11 +3191,19 @@ function fileMessage(message){
  $('fileReceipt').textContent=message;
  $('fileReceipt').hidden=false;
 }
+function showLastDownloaded(timestamp){
+ if(!timestamp)return;
+ const date=new Date(Number(timestamp)), now=new Date();
+ if(Number.isNaN(date.getTime()))return;
+ const day=date.toDateString()===now.toDateString()?'':date.toLocaleDateString([],{weekday:'short'})+' ';
+ $('lastDownloaded').textContent='Last downloaded '+day+date.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+}
 function downloadProject(){
  const name=projectFilename();
  download(name,projectFile());
  lastDownloaded=JSON.stringify(project);
- $('lastDownloaded').textContent='Last downloaded '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+ try{localStorage.setItem(KEY+'.downloaded',lastDownloaded);localStorage.setItem(KEY+'.downloadedAt',Date.now());}catch{}
+ showLastDownloaded(Date.now());
  fileMessage('Look in Downloads for '+name+'. Upload your newest copy to your school Google Drive before signing out.');
 }
 $('saveFile').onclick=downloadProject;
@@ -3201,7 +3214,9 @@ $('openFile').onchange=async e=>{
  if(file.size>16*1024*1024)throw Error();
  const p=JSON.parse(await file.text());if(!validProject(p))throw Error();
  if(!await confirmAction('Open saved project?',p.title+' will replace the current browser draft.','Open project',true))return;
- Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project=upgradeProject(p);if(!chosen())chooseFirst();lastDownloaded=JSON.stringify(project);$('lastDownloaded').textContent='';render();save();fileMessage('Opened '+file.name+'. Choose Download my project again after editing.');toast('Reopened '+project.title+'.');
+ Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project=upgradeProject(p);if(!chosen())chooseFirst();lastDownloaded=JSON.stringify(project);
+ try{localStorage.setItem(KEY+'.downloaded',lastDownloaded);localStorage.removeItem(KEY+'.downloadedAt');}catch{}
+ $('lastDownloaded').textContent='';render();save();fileMessage('Opened '+file.name+'. Choose Download my project again after editing.');toast('Reopened '+project.title+'.');
  }catch{toast('This is not a valid Frameplot project. Choose a saved .frameplot.json file.');}
 };
 let importSequence=0, failedFile=false, fountainFile=false,readingScript=false;
@@ -3893,7 +3908,7 @@ async function startNewProject(){
 $('newProject').onclick=startNewProject;
 $('clearDevice').onclick=async()=>{
  if(!await confirmAction('Clear this device?','This removes the browser draft and clears the open project. Download your project first to keep it.','Clear this device',true))return;
- try{localStorage.removeItem(KEY);}catch{storageWarning('Could not clear this device. Browser storage is unavailable.');return;}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.downloaded');localStorage.removeItem(KEY+'.downloadedAt');}catch{storageWarning('Could not clear this device. Browser storage is unavailable.');return;}
  Sound.leave();Rehearsal.stop();project=blankProject();lastDownloaded=JSON.stringify(project);
  $('lastDownloaded').textContent='';storageWarning('');switchMode('write');$('saved').textContent='Device cleared';
 };
@@ -3917,6 +3932,7 @@ $('doPrint').onclick=()=>{selectedPrintModes=[...$('printChoices').querySelector
 window.addEventListener('beforeprint',printReady);
 if(!chosen())chooseFirst();
 Rehearsal.init();render();$('saved').textContent=storageIssue?'Use Download my project':restored?'Draft reopened':'Local draft';if(storageIssue)storageWarning(storageIssue);
+if(project.scenes.some(s=>s.audioAssets?.some(a=>a.localOnly&&!a.data)))storageWarning("A recording isn't stored in this browser. Open your downloaded project file to get it back.");
 
 </script>
 <template id="parser-licenses"><pre>JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
