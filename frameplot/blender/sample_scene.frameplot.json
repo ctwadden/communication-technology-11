@@ -17,7 +17,8 @@
         0
       ],
       "lens": 35,
-      "sensor_width": 24.9
+      "sensor_width": 36,
+      "sensor_fit": "HORIZONTAL"
     },
     {
       "name": "Close camera",
@@ -29,10 +30,11 @@
       "rotation": [
         1.5707963267948966,
         0,
-        0
+        0.463647609
       ],
       "lens": 50,
-      "sensor_width": 24.9
+      "sensor_width": 36,
+      "sensor_fit": "HORIZONTAL"
     }
   ],
   "lights": [

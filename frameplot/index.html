@@ -132,7 +132,14 @@
   #printed .pShots .pDirection {font-weight:bold}
   #printed .pShots .pGeometry {font:8.3pt/1.35 'Courier New',monospace; color:#45584b; margin-top:.7mm}
 }
-</style><style>.spatial{border:1px solid #b6c8c2;padding:10px;margin:8px 0}.spatial canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.spatial [role=tab][aria-selected=true]{background:#176259;color:white}.spatial input{width:100px}.spatial ul{padding-left:20px;font-size:13px}.spatial p{margin:6px 0}#blenderPreview{max-height:35vh;overflow:auto}@media print{.spatial{display:none}}</style></head>
+</style><style>.spatial{border:1px solid #b6c8c2;padding:10px;margin:8px 0}.spatial canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.spatial input{width:100px}.spatial ul{padding-left:20px;font-size:13px}.spatial p{margin:6px 0}#blenderPreview{max-height:35vh;overflow:auto}@media print{.spatial{display:none}}
+.board{min-width:0}.board .panelHead{flex-wrap:wrap;gap:8px}.viewSwitch{display:flex;gap:4px}.viewSwitch [aria-pressed=true]{background:#176259;color:white}
+#setViews{min-width:0}.board[data-view=plan] #spatialPanel{display:none}.board[data-view=set] #map,.board[data-view=set] .mapFooter,.board[data-view=set] .mapHint,.board[data-view=set] .tools,.board[data-view=set] #pathTools{display:none}
+.spatial{min-width:0;margin:0;padding:8px}.board[data-view=set] .spatial canvas{aspect-ratio:5/3}.spatial canvas{width:100%;height:auto;aspect-ratio:16/9}.spatial input{width:76px}.spatial canvas:fullscreen{width:100vw;height:100vh;background:#e8edf0;object-fit:contain}.coachHints{padding-left:20px;font-size:13px}
+@media(min-width:1600px){.board[data-view=both] #setViews{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:600px){.workspace>*{min-width:0}.spatial .panelHead{align-items:start}#setViews{max-width:100%}.viewSwitch{flex-wrap:wrap}}
+.lfPreviews{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;align-items:start}.lfPreviews>*{min-width:0}@media(max-width:730px){.lfPreviews{grid-template-columns:1fr}}
+</style></head>
 <body>
 <noscript><p>Download this HTML file and open it in Chrome or Edge to edit your project.</p></noscript>
 <a class="skip" href="#modeNav">Choose a workspace</a>
@@ -147,7 +154,7 @@
 <div class="project"><div><div class="eyebrow accent"><span class="line"></span> PRODUCTION PROJECT</div><h1 id="projectTitle"></h1></div><div class="projectActions"><button id="newProject" class="primary">New project</button><button id="importScript">Import script</button><button id="print">Export PDF <span aria-hidden="true">↗</span></button></div></div>
 <nav id="modeNav" aria-label="Production workspaces" tabindex="-1"><button type="button" data-mode="write" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h6"/></svg>Screenplay</button><button type="button" data-mode="block" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="12" height="10" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg>Blocking</button><button type="button" data-mode="lighting" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4"/><path d="M12 1v2M3 4l2 2M21 4l-2 2M1 10h3m16 0h3M9 17h6M12 18v4M6 20l3-4m9 4-3-4"/></svg>Lighting</button><button type="button" data-mode="line" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 10h18M3 15h18M3 20h18" opacity=".5"/><path d="M7 3v14m5-9v14m5-20v12"/></svg>Lined script</button><button type="button" data-mode="production" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-13 5 2 2 5-5"/></svg>Shoot tracker</button><button type="button" data-mode="crew" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 19v-2a6 6 0 0 1 12 0v2M15 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 5 5v1"/></svg>Crew sharing</button></nav><section hidden id="studioPanel" aria-label="Active workspace"></section><div class="workspace" id="blockingWorkspace">
 <aside class="script panel"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">¶</span><h2>Script</h2></div><label class="fieldLabel" for="scene">SCENE</label><select id="scene"></select><p id="currentHeading"></p><div class="metaRow"><h3>Script beats</h3><span id="beatCount"></span></div><div id="beatList"></div><div id="coverage"></div></aside>
-<section class="board panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">⌖</span><h2 id="mapHeading" tabindex="-1">Blocking plan</h2></div><button id="png" class="small">Export PNG</button></div><div class="tools" role="group" aria-label="Place an item"><span>Place</span><button data-add="Actor">+ Actor</button><button data-add="Door">+ Door</button><button data-add="Furniture">+ Furniture</button><button data-add="Prop">+ Prop</button><button data-add="Chair">+ Chair</button><button data-add="Tree">+ Tree</button><button data-add="Car">+ Car</button><button data-add="House">+ House</button><button data-add="Light" title="Place a light, then choose its job and aim.">+ Light</button></div><div id="pathTools" class="pathTools" hidden></div><div id="map" aria-label="Interactive overhead plan"></div><div class="mapFooter"><span><b class="routeLine"></b> Actor route</span><span><b class="travelLine"></b> Camera travel</span><span><b class="aimMark">◁</b> Aim</span></div><p class="mapHint">Drag a mark to move it. Drag its round handle to turn it. Select an actor or camera to draw a path.</p></section>
+<section class="board panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">⌖</span><h2 id="mapHeading" tabindex="-1">Blocking plan</h2></div><button id="png" class="small">Export PNG</button></div><div class="tools" role="group" aria-label="Place an item"><span>Place</span><button data-add="Actor">+ Actor</button><button data-add="Door">+ Door</button><button data-add="Furniture">+ Furniture</button><button data-add="Prop">+ Prop</button><button data-add="Chair">+ Chair</button><button data-add="Tree">+ Tree</button><button data-add="Car">+ Car</button><button data-add="House">+ House</button></div><div id="pathTools" class="pathTools" hidden></div><div id="map" aria-label="Interactive overhead plan"></div><div class="mapFooter"><span><b class="routeLine"></b> Actor route</span><span><b class="travelLine"></b> Camera travel</span><span><b class="aimMark">◁</b> Aim</span></div><p class="mapHint">Drag a mark to move it. Drag its round handle to turn it. Select an actor or camera to draw a path.</p></section>
 <aside class="inspect panel"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">☷</span><h2>Inspector</h2></div><div id="viewfinder" class="finder"></div><div id="rehearsal" hidden><div class="transport"><button id="prevCut" aria-label="Previous shot">‹ Prev</button><button id="playScene" class="primary">Play scene</button><button id="nextCut" aria-label="Next shot">Next ›</button></div><p id="rehearsalCue"></p></div><div id="soundStrip"></div><div id="inspector"></div></aside>
 <section class="shots panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">▤</span><h2>Shot list</h2><span id="shotCount" class="count"></span></div><button class="primary small" id="addShot">+ Add shot</button></div><div id="shotList"></div></section>
 </div><footer><span>Frameplot Studio</span><div><button id="effectsDemo">Demo: sound &amp; VFX</button><button id="phoneDemo">Demo: phone call</button><button id="lightingDemo">Open lighting demo</button><button id="sample">Open sample</button></div></footer>
@@ -529,7 +536,7 @@ startxref
 // Local classroom model. All coordinates use the same 800 by 480 drafting space.
 const FRAMINGS = ['Wide', 'Full', 'Medium', 'Close-up', 'Extreme close-up', 'Over the shoulder', 'Insert'];
 const MOVES = ['Locked', 'Pan', 'Tilt', 'Moving'];
-const TYPES = ['Actor','Door','Furniture','Prop','Chair','Tree','Car','House','Light'];
+const TYPES = ['Actor','Door','Furniture','Prop','Chair','Tree','Car','House'];
 const uid = () => crypto.randomUUID();
 const pad = n => String(n).padStart(2,'0');
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -543,7 +550,7 @@ function blankScene(){
  return {id:uid(),heading:'',beats:[''],beatTypes:['Action'],objects:[],shots:[]};
 }
 function blankProject(){
- return {format:'frameplot',version:3,scale:12,title:'Untitled film',scenes:[blankScene()],sceneIndex:0,selectedId:null};
+ return {format:'frameplot',version:3,scale:21.25,title:'Untitled film',scenes:[blankScene()],sceneIndex:0,selectedId:null};
 }
 function sampleProject() {
  const booth={heading:'INT. RADIO BOOTH – AFTERNOON',beats:[
@@ -553,18 +560,18 @@ function sampleProject() {
  'Maya turns the cue sheet so they can read it together.'
  ],objects:[
  makeObject('Door','Booth door',690,98),makeObject('Furniture','Mixing desk',355,160),
- makeObject('Prop','Microphone',244,126),makeObject('Actor','Maya',264,245),
+ makeObject('Prop','Cue sheet',339,160,{w:.4,d:.3,h:.01,z:.83}),makeObject('Prop','Microphone',244,126),makeObject('Actor','Maya',264,245),
  makeObject('Actor','Eli',626,185,{route:true,endX:475,endY:243,beat:3})
  ],shots:[
  makeShot('Booth master',120,367,-25,'Wide',[1,2],'Hold both students and the doorway in frame.'),
- makeShot('The cue sheet',339,80,90,'Insert',[1,4],'Frame the paper and Maya’s hand as she turns it.'),
+ makeShot('The cue sheet',339,80,90,'Insert',[1,4],'Frame the paper and Maya’s hand as she turns it.',{tilt:-18.2}),
  makeShot('Follow Eli',620,365,-104,'Medium',[3],'Keep pace with Eli from the doorway to the desk.',{movement:'Moving',direction:'Track left alongside Eli',endX:455,endY:365})
  ]};
  const hall={heading:'INT. SCHOOL HALL – CONTINUOUS',beats:['The announcement carries through the empty hall.','A custodian stops beside the speaker and smiles.'],objects:[makeObject('Door','Booth entrance',158,140),makeObject('Prop','Wall speaker',550,90),makeObject('Actor','Custodian',490,250)],shots:[makeShot('Hearing the broadcast',190,355,-24,'Wide',[1,2],'Include the wall speaker above the custodian.')]};
  hall.beats.push('MAYA (V.O.)','For everyone still listening, this one is for you.');
  hall.beatTypes=['Action','Action','Character','Dialogue'];
  hall.shots[0].beats=[1,2,3,4];hall.shots[0].offscreenBeats=[3,4];
- const demo={format:'frameplot',version:3,scale:12,title:'On Air',scenes:[booth,hall],sceneIndex:0,selectedId:booth.shots[0].id};
+ const demo={format:'frameplot',version:3,scale:21.25,title:'On Air',scenes:[booth,hall],sceneIndex:0,selectedId:booth.shots[0].id};
  Lighting.seed(demo);Production.seed(demo);
  return demo;
 }
@@ -578,6 +585,7 @@ function validProject(p) {
  const string=v=>typeof v==='string', finite=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
  if(!p||p.format!=='frameplot'||![1,2,3].includes(p.version)||!string(p.title)||!Array.isArray(p.scenes)||!p.scenes.length||!Number.isInteger(p.sceneIndex)||!p.scenes[p.sceneIndex])return false;
  if(p.scale!==undefined&&!finite(p.scale,.1,10000))return false;
+ try{Spatial.migrate(p);}catch{return false;}
  const ids=new Set();
  let embedded=0;
  const sampleIds=['steps','ring','pocket-ring','lot','rustle','pulse'];
@@ -691,7 +699,6 @@ window.PlannerMap = (() => {
 
   function objectGlyph(obj) {
     if (obj.type === 'Actor') return actorGlyph();
-    if (obj.type === 'Light') return `<circle r="12" fill="${Spatial.lightColors[obj.kind]||Spatial.lightColors.Key}" stroke="#34413e"/><path d="M0 0L25 -10L25 10Z" fill="#eab84766" stroke="#34413e" transform="rotate(${(obj.aim||0)-(obj.angle||0)})"/>`;
     const pieces = {
       Chair:'<rect x="-10" y="-11" width="21" height="22" rx="3" fill="#d8bd91"/><path d="M-10 -12v24" stroke-width="4"/><path d="M-7 -7H7M-7 7H7" stroke="#ab875e"/>',
       Tree:'<path d="M-18 -5Q-20 -15 -9 -16Q-4 -25 6 -19Q18 -22 19 -11Q28 -5 21 3Q24 14 12 16Q6 24 -3 17Q-16 23 -18 11Q-28 3 -18 -5Z" fill="#a3bd91"/><path d="m-11 6 10-7 10-8M-1 -1l1 12m-1-12-8-7" fill="none" stroke="#618466"/>',
@@ -771,8 +778,7 @@ window.PlannerMap = (() => {
 
   function aim(start, camera, selected) {
     const angle = num(camera.angle, 0);
-    const framing = String(camera.framing || '');
-    const halfWidth = round(55 * Math.tan(Viewfinder.fov(framing)*Math.PI/360));
+    const halfWidth = round(55 * Math.tan(Spatial.fov(camera.lens,Spatial.sensorWidth(camera))/2));
     const length = 55;
     return `<g transform="translate(${start.x} ${start.y}) rotate(${round(angle)})">
       <path d="M0 0L${length} -${halfWidth}Q${length + 4} 0 ${length} ${halfWidth}Z"
@@ -835,9 +841,9 @@ window.PlannerMap = (() => {
       const bearing=round(Math.atan2(dy,dx)*180/Math.PI);
       if(light.enabled===false || light.level===0)return '';
       const opacity=round(0.6+light.level/250);
-      const selected=!exporting && light.id===selectedId;
+      const selected=!exporting && light.id===selectedId,col=Spatial.lightColors[light.role];
       return `<g transform="translate(${light.x} ${light.y}) rotate(${bearing})" pointer-events="none">
-        <path d="M0 0L${reach} -${width}Q${reach+width*.12} 0 ${reach} ${width}Z" fill="#ac81b5" fill-opacity="${round(light.level/650)}" stroke="#88628e" stroke-opacity="${opacity}" stroke-width="${selected ? 1.8 : 1}" stroke-dasharray="2 4"/>
+        <path d="M0 0L${reach} -${width}Q${reach+width*.12} 0 ${reach} ${width}Z" fill="${col}" fill-opacity="${round(light.level/650)}" stroke="${col}" stroke-opacity="${opacity}" stroke-width="${selected ? 1.8 : 1}" stroke-dasharray="2 4"/>
         <path d="M13 0H${reach}" stroke="#76507c" stroke-width="${selected ? 1.6 : 1}" stroke-dasharray="8 3 2 3"/>
         <circle cx="${reach}" r="4.5" fill="none" stroke="#76507c" stroke-width="1.2"/>
       </g>`;
@@ -883,7 +889,7 @@ window.PlannerMap = (() => {
           ${selected?'<circle r="20" fill="none" stroke="#704775" stroke-width="2" stroke-dasharray="4 3"/>':''}
           <circle r="15" fill="transparent"/>
           <g transform="rotate(${angle})" stroke="#59435c" stroke-linejoin="round">
-            <path d="M-10 -7h12l5 -4v22l-5 -4h-12z" fill="#d9c2d8" stroke-width="1.8"/>
+            <path d="M-10 -7h12l5 -4v22l-5 -4h-12z" fill="${Spatial.lightColors[lamp.role]}" stroke-width="1.8"/>
             <path d="M-12 -4v8 M3 -6v12 M7 -8l6 -4 M7 8l6 4" fill="none" stroke-width="1.6"/>
             <path d="M-7 -3h6m-6 3h6m-6 3h6" stroke-width="1"/>
           </g>
@@ -904,7 +910,8 @@ window.PlannerMap = (() => {
         ` data-id="${esc(obj.id)}"${end ? ' data-end="1"' : ''} style="cursor:grab" aria-label="${esc(title)}"`;
       const group = `<g${attrs}><title>${esc(title)}</title>
         <g transform="translate(${p.x} ${p.y})">
-          ${selected ? `<circle r="${end ? 11 : obj.type === 'Furniture' ? 33 : 20}" fill="none" stroke="${camera ? umber : teal}" stroke-width="2" stroke-dasharray="3 3"/>` : ''}
+          ${!camera&&!end?`<rect x="${-obj.w*400/project.scale}" y="${-obj.d*400/project.scale}" width="${obj.w*800/project.scale}" height="${obj.d*800/project.scale}" transform="rotate(${obj.angle||0})" fill="none" stroke="#596e66" stroke-width="1" stroke-dasharray="4 3"/>`:""}
+          ${selected ? `<circle r="${end ? 11 : obj.type === 'Furniture' ? 33 : 20}" fill="none" stroke="#e4bb32" stroke-width="2" stroke-dasharray="3 3"/>` : ''}
           <circle r="${end ? 11 : 16}" fill="transparent"/>${glyph}
         </g>${label(item,occupied,compact)}
       </g>`;
@@ -1104,12 +1111,10 @@ window.PlannerMap = (() => {
 // A level, fixed-height storyboard camera. Plan X/Y are horizontal, Z is height.
 window.Viewfinder=(()=>{
   'use strict';
-  const W=480,H=270, eye=49, near=3, rad=Math.PI/180;
-  const fov=name=>({'Wide':64,'Full':48,'Medium':33,'Close-up':20,'Extreme close-up':10,'Over the shoulder':38,'Insert':16})[name]||64;
+  const W=480,H=270,near=3,rad=Math.PI/180;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const round=v=>Math.round(v*10)/10;
   const range=Math.hypot;
-  const heights={'Floor level':8,'Desk height':29,'Eye level':54,'Above eye level':78,'Overhead':120};
   const softness={'Spotlight':.08,'LED panel':.37,'Desk lamp':.31,'Room fixture':.75,'Window':.68,'Softbox':.82,'Bounce board':.94};
   const tones={Warm:[1.18,.9,.65],Neutral:[1,1,1],Cool:[.73,.92,1.2]};
   let cameraId=null,mark='start',travel=.5;
@@ -1122,7 +1127,7 @@ window.Viewfinder=(()=>{
     const rays=[];
     for(const l of s.lights||[]){
       if(l.enabled===false||!l.level)continue;
-      const dx=l.x-x,dy=l.y-y,dz=heights[l.height]-z;
+      const dx=l.x-x,dy=l.y-y,dz=Spatial.heightMetres[l.height]*800/project.scale-z;
       const horizontal=range(dx,dy),d=range(horizontal,dz)||1;
       const ax=l.aimX-l.x,ay=l.aimY-l.y,al=range(ax,ay);
       if(al<.01)continue;
@@ -1132,7 +1137,7 @@ window.Viewfinder=(()=>{
       const penumbra=.12+.65*soft;
       const beam=clamp((1+penumbra-edge)/(2*penumbra),0,1);
       const energy=2.1*(l.level/100)*beam/(1+(d/235)**2);
-      if(energy>0)rays.push({dx:dx/d,dy:dy/d,dz:dz/d,energy,soft,tint:tones[l.tone]||tones.Neutral});
+      if(energy>0)rays.push({angle,beam,halfAngle:l.spread*rad/2,dx:dx/d,dy:dy/d,dz:dz/d,energy,soft,tint:tones[l.tone]||tones.Neutral});
     }
     return rays;
   }
@@ -1226,9 +1231,10 @@ window.Viewfinder=(()=>{
   function draw(s,shot,t,prefix){
     const heading=shot.angle*rad,fx=Math.cos(heading),fy=Math.sin(heading),rx=-fy,ry=fx;
     const {x:cx,y:cy}=shot.movement==='Moving'?along(shot,t):shot;
-    const focal=W/(2*Math.tan(fov(shot.framing)*rad/2));
-    const cameraHeight=/close-up/i.test(shot.framing)?55:eye;
-    const cam=([x,y,z])=>[(x-cx)*rx+(y-cy)*ry,z-cameraHeight,(x-cx)*fx+(y-cy)*fy];
+    Spatial.shot(shot);
+    const focal=W/(2*Math.tan(Spatial.fov(shot.lens,Spatial.sensorWidth(shot))/2));
+    const cameraHeight=shot.camH*800/project.scale,tilt=shot.tilt*rad;
+    const cam=([x,y,z])=>{const u=(x-cx)*rx+(y-cy)*ry,v=z-cameraHeight,d=(x-cx)*fx+(y-cy)*fy;return [u,v*Math.cos(tilt)-d*Math.sin(tilt),v*Math.sin(tilt)+d*Math.cos(tilt)];};
     const screen=([u,v,d])=>[W/2+u*focal/d,H/2-v*focal/d];
     function poly(points){
       let p=clip(points.map(cam),a=>a[2]-near).map(screen);
@@ -1256,10 +1262,11 @@ window.Viewfinder=(()=>{
       const {x,y}=actor?actorPoint(s,shot,o,t):o;
       if(o.type==='Actor'){
         const i=actorIndex++, label=o.label||'Actor '+(i+1);
-        const c=cam([x,y,64]),d=c[2];if(d<near)continue;
-        const [sx,top]=screen(c),scale=64*focal/(108*d),left=sx-20*scale,right=sx+20*scale;
+        Spatial.object(o);const actorHeight=o.h*800/project.scale,base=o.z*800/project.scale;
+        const c=cam([x,y,base+actorHeight]),d=c[2];if(d<near)continue;
+        const [sx,top]=screen(c),scale=actorHeight*focal/(108*d),left=sx-20*scale,right=sx+20*scale;
         if(right<0||left>W||top>H||top+108*scale<0)continue;
-        const lights=rays(s,x,y,52),gradient=prefix+'-actor-'+i;
+        const lights=rays(s,x,y,base+actorHeight*.8125),gradient=prefix+'-actor-'+i;
         const fabric=[[131,174,164],[200,145,112],[145,161,197],[187,165,98]][i%4];
         function shade(base,key){
           const stops=[[-.67,-.82],[-.75,.66],[0,1],[.75,.66],[.67,-.82]].map(([side,front],j)=>{
@@ -1281,20 +1288,22 @@ window.Viewfinder=(()=>{
       }else{
         const a=(o.angle||0)*rad,cs=Math.cos(a),sn=Math.sin(a);
         for(const face of mesh(o.type)){
-          const wp=face.points.map(([u,v,z])=>[x+cs*u-sn*v,y+sn*u+cs*v,z]);
+          Spatial.object(o);
+          const dims={House:[66,46,74],Car:[68,28,30],Tree:[48,48,83],Furniture:[58,26,31],Chair:[20,20,36],Door:[32,4,70],Prop:[18,14,15]}[o.type]||[18,14,15];
+          const wp=face.points.map(([u,v,z])=>{u*=o.w*800/project.scale/dims[0];v*=o.d*800/project.scale/dims[1];z=z*o.h*800/project.scale/dims[2]+o.z*800/project.scale;return [x+cs*u-sn*v,y+sn*u+cs*v,z];});
           const outline=poly(wp);if(!outline)continue;
           const center=wp[0].map((_,k)=>wp.reduce((sum,p)=>sum+p[k],0)/wp.length);
           const e=wp[1].map((v,k)=>v-wp[0][k]),f=wp[2].map((v,k)=>v-wp[0][k]);
           const n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],mag=range(...n)||1;
           const side=(cx-center[0])*n[0]+(cy-center[1])*n[1]+(cameraHeight-center[2])*n[2]<0?-1:1;
-          const color=paint(face.tint,rays(s,...center),n.map(v=>side*v/mag));
+          const color=paint(/cue sheet|paper/i.test(o.label)?[244,237,215]:face.tint,rays(s,...center),n.map(v=>side*v/mag));
           add(cam(center)[2],o.id,'<polygon points="'+outline+'" fill="'+color+'" stroke="#34403e" stroke-width=".6" stroke-linejoin="round"/>');
         }
       }
     }
     for(const l of s.lights||[]){
       if(l.role!=='Practical')continue;
-      const c=cam([l.x,l.y,heights[l.height]]);if(c[2]<near)continue;
+      const c=cam([l.x,l.y,Spatial.heightMetres[l.height]*800/project.scale]);if(c[2]<near)continue;
       const [x,y]=screen(c),size=clamp(3.5*focal/c[2],2,36);
       const on=l.enabled!==false && l.level>0,color=({Warm:'#ffdaa4',Cool:'#c3e6ff',Neutral:'#fff3ce'})[l.tone||'Neutral'];
       const art=(on?'<circle r="'+size*2.2+'" fill="'+color+'" opacity="'+(.08+l.level/520)+'"/>':'')+'<circle r="'+size+'" fill="'+(on?color:'#838783')+'" stroke="#56615d"/>';
@@ -1305,8 +1314,8 @@ window.Viewfinder=(()=>{
       return '<g transform="translate('+round(x)+' '+round(n.y)+')"><circle r="8" fill="#263b38" stroke="#f5efdf"/><text y="3.5" text-anchor="middle" fill="white" font-family="Arial" font-size="10">'+(n.i+1)+'</text></g>';
     }).join('');
     const title=shot.label+' · '+shot.framing+' · '+(names.map(n=>n.label).join(', ')||'No actors in frame');
-    const svg='<svg viewBox="0 0 480 270" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs><rect width="480" height="135" fill="#bcc7c4"/><rect y="135" width="480" height="135" fill="#939c91"/><path d="M0 135h480" stroke="#818f88"/>'+ground.join('')+layers.sort((a,b)=>b.depth-a.depth).map(v=>v.art).join('')+'<path d="M9 24V9h16m430 0h16v15M9 246v15h16m430 0h16v-15" fill="none" stroke="#faf9f0" opacity=".8"/>'+captions+Vfx.overlay(shot)+'</svg>';
-    return svg+'<p class="finderCast">'+(names.length?names.sort((a,b)=>a.x-b.x).map(n=>'<b>'+ (n.i+1)+'</b> '+esc(n.label)).join(' &nbsp; '):'No actors in frame. Aim at an actor or try Wide framing.')+'</p>';
+    const svg='<svg viewBox="0 0 480 270" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs><rect width="480" height="135" fill="#bcc7c4"/><rect y="135" width="480" height="135" fill="#939c91"/><path d="M0 135h480" stroke="#818f88"/>'+ground.join('')+layers.sort((a,b)=>b.depth-a.depth).map(v=>v.art).join('')+'<path d="M9 24V9h16m430 0h16v15M9 246v15h16m430 0h16v-15" fill="none" stroke="#faf9f0" opacity=".8"/>'+'<path d="M160 0v270M320 0v270M0 90h480M0 180h480" fill="none" stroke="white" opacity=".35" stroke-dasharray="4 5"/>'+captions+Vfx.overlay(shot)+'</svg>';
+    return svg+'<p class="finderCast">'+(names.length?names.sort((a,b)=>a.x-b.x).map(n=>'<b>'+ (n.i+1)+'</b> '+esc(n.label)).join(' &nbsp; '):shot.framing==='Insert'?'Insert · frame a story detail.':'No actors in frame. Aim at an actor or try Wide framing.')+'</p>';
   }
   function render(host,s,id,onPick){
     if(!host)return;
@@ -1325,10 +1334,10 @@ window.Viewfinder=(()=>{
     if(marks){marks.value=mark;marks.onchange=()=>{mark=marks.value;render(host,s,shot.id,onPick);};}
     const slider=host.querySelector('.travelControl'),input=slider.querySelector('input');
     slider.hidden=mark!=='travel';input.value=Math.round(travel*100);
-    const update=()=>{slider.querySelector('output').textContent=input.value+'%';host.querySelector('.finderImage').innerHTML=draw(s,shot,mark==='start'?0:mark==='end'?1:travel,prefix);};
+    const update=()=>{slider.querySelector('output').textContent=input.value+'%';host.querySelector('.finderImage').innerHTML=draw(s,shot,mark==='start'?0:mark==='end'?1:travel,prefix)+'<p>'+esc(shot.framing)+' · '+shot.lens+' mm · '+shot.camH+' m</p><ul class="coachHints">'+Spatial.hints(s,shot,project.scale).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>';};
     input.oninput=()=>{travel=Number(input.value)/100;update();};update();
   }
-  return {fov,render,draw,along,actorStage,actorPoint};
+  return {render,draw,along,actorStage,actorPoint,rays};
 })();
 
 </script>
@@ -1680,7 +1689,7 @@ window.Lighting = (() => {
       const rows=(s.lights||[]).map((l,i)=>'<tr><td><strong>'+code(i)+' · '+esc(l.role)+'</strong><br>'+esc(l.label)+'</td><td>'+esc(l.fixture)+'<br>'+esc(l.height)+'</td><td>At ('+l.x+', '+l.y+')<br>Aim ('+l.aimX+', '+l.aimY+')<br>'+l.spread+'° · '+(l.enabled===false?'Off':l.level+'%')+' · '+esc(l.tone||'Neutral')+'</td><td>'+esc(l.note||'—')+'</td></tr>').join('');
       return '<section class="lightPrint"><p class="printMeta">LIGHTING PLAN · SCENE '+String(index+1).padStart(2,'0')+'</p><h2>'+esc(s.heading)+'</h2>'+(s.lightingIntent?'<p><strong>Look:</strong> '+esc(s.lightingIntent)+'</p>':'')+
         '<figure class="printMap">'+PlannerMap.svg(s,null,{exporting:true,lighting:true})+'<figcaption>L = light · Dotted fan = planned beam spread · Open circle = aim point</figcaption></figure>'+
-        (rows?'<table><thead><tr><th>Light</th><th>Fixture &amp; height</th><th>Marks &amp; setting</th><th>Lighting decision</th></tr></thead><tbody>'+rows+'</tbody></table>':'')+'</section>';
+        (rows?'<table><thead><tr><th>Light</th><th>Fixture &amp; height</th><th>Marks &amp; setting</th><th>Lighting decision</th></tr></thead><tbody>'+rows+'</tbody></table>':'')+'<div style="display:flex;flex-wrap:wrap;gap:12px">'+s.shots.map(sh=>'<figure style="margin:8px 0;break-inside:avoid">'+Spatial.still(s,sh,p.scale)+'<figcaption>'+esc(sh.label)+'</figcaption></figure>').join('')+'</div></section>';
     }).join('') || '<section class="lightPrint"><h2>Lighting plan · '+esc(p.title)+'</h2><p>No lights have been planned in this project.</p></section>';
   }
   function render(host) {
@@ -1691,7 +1700,7 @@ window.Lighting = (() => {
     const numbers=l?'<div class="lfPairs">'+number('x','Fixture X',l.x,60,740)+number('y','Fixture Y',l.y,55,420)+number('aimX','Aim X',l.aimX,35,765)+number('aimY','Aim Y',l.aimY,34,446)+'</div>':'';
     let editor='<p class="lfHint">Add a key light to decide which side of the subject is brightest.</p>';
     if(l){
-      editor='<label>Selected light<select id="lfSelect">'+lights.map((v,i)=>'<option value="'+esc(v.id)+'"'+(v===l?' selected':'')+'>'+code(i)+' · '+esc(v.role)+' · '+esc(v.label||v.fixture)+'</option>').join('')+'</select></label>'+
+      editor='<label>Selected light<select id="lfSelect">'+lights.map((v,i)=>'<option value="'+esc(v.id)+'"'+(v===l?' selected':'')+'>'+code(i)+' · '+esc(v.role)+' · '+esc(v.fixture)+'</option>').join('')+'</select></label>'+
         '<label class="check"><input type="checkbox" data-lf="enabled" '+(l.enabled===false?'':'checked')+'>Light on</label>'+
         '<label>Dimmer<input type="range" id="lfDimmer" min="0" max="100" value="'+l.level+'"></label>'+
         '<label>Light label<input data-lf="label" value="'+esc(l.label)+'" maxlength="140"></label>'+
@@ -1704,21 +1713,21 @@ window.Lighting = (() => {
         '<details id="lfCoords"><summary>Position and aim coordinates</summary>'+numbers+'</details><button type="button" class="lfRemove" id="lfRemove">Remove light</button>';
     }
     host.innerHTML='<div class="lfShell"><section class="lfIntro"><div><h2>Light the scene</h2><p>Aim a light at an actor. Switch it off and on to see what it adds to the shot.</p></div><label>Scene<select id="lfScene">'+options+'</select></label></section>'+
-      '<div class="lfWorkspace"><section class="panel lfBoard"><div class="panelHead"><div class="sectionTitle"><h2>Lighting plot</h2></div><button id="lfPng" class="small">Export lighting PNG</button></div>'+
+      '<div class="lfPreviews"><section class="panel spatial"><h3>3D set</h3><canvas id="lightingSetCanvas" tabindex="0" role="img" aria-label="3D lighting set; drag to orbit"></canvas></section><div id="lfFinder" class="panel finder"></div></div><div class="lfWorkspace"><section class="panel lfBoard"><div class="panelHead"><div class="sectionTitle"><h2>Lighting plot</h2></div><button id="lfPng" class="small">Export lighting PNG</button></div>'+
       '<div class="lfTools"><label>New light role<select id="lfNewRole">'+opt(roles,'Key')+'</select></label><button id="lfAdd" class="primary small">+ Add light</button>'+(l?'<button id="lfAim" class="small" aria-pressed="'+placeAim+'">'+(placeAim?'Cancel aim placement':'Set aim on map')+'</button>':'')+'</div>'+
       '<div id="lfMap" aria-label="Scene lighting plot"></div><div class="lfLegend"><span><b> L </b> Fixture</span><span><i></i> Beam spread</span><span>⊙ Aim point</span></div>'+
       '<p id="lfInstruction" class="lfHint">'+(placeAim?'Click the point this fixture should light.':'Drag a fixture to move it. Set aim on map points it at a new mark. The fan shows the planned beam outline.')+'</p>'+
       '<label class="lfIntent">Intended look<textarea id="lfIntent" rows="2" maxlength="1000" placeholder="What should stand out in this scene?">'+esc(s.lightingIntent||'')+'</textarea></label></section>'+
-      '<section class="panel lfPanel"><div id="lfFinder" class="finder"></div><div class="panelHead"><div class="sectionTitle"><h2>Fixture settings</h2></div></div><div class="lfFields">'+editor+'</div></section></div></div>';
+      '<section class="panel lfPanel"><div class="panelHead"><div class="sectionTitle"><h2>Fixture settings</h2></div></div><div class="lfFields">'+editor+'</div></section></div></div>';
     const q=sel=>host.querySelector(sel);
     const map=q('#lfMap');
     function draw(){
-      map.innerHTML=PlannerMap.svg(s,selected,{lighting:true});
+      map.innerHTML=PlannerMap.svg(s,selected,{lighting:true});Spatial.lightingSet();
       Viewfinder.render(q('#lfFinder'),s,s.shots.find(o=>o.id===project.selectedId)?.id,id=>{project.selectedId=id;save();draw();});
     }
     function refreshLabel(){
       const picker=q('#lfSelect');if(!picker)return;
-      const idx=lights.indexOf(l);picker.options[idx].textContent=code(idx)+' · '+l.role+' · '+(l.label||l.fixture);
+      const idx=lights.indexOf(l);picker.options[idx].textContent=code(idx)+' · '+l.role+' · '+l.fixture;
     }
     draw();
     q('#lfScene').onchange=e=>{project.sceneIndex=Number(e.target.value);project.selectedId=scene().shots[0]?.id||scene().objects[0]?.id||null;selected=null;placeAim=false;save();window.Lighting.render(host);q('#lfScene').focus();};
@@ -1779,7 +1788,7 @@ window.Lighting = (() => {
     const stop=e=>{if(!drag||drag.id!==e.pointerId)return;drag=null;save();render(host);};
     map.onpointerup=stop;map.onlostpointercapture=stop;
   }
-  return {render,print,validate,seed};
+  return {render,print,validate,seed,build};
 })();
 
 </script>
@@ -2901,15 +2910,38 @@ window.Rehearsal=(()=>{
 // Small offline previs renderer. World X follows the plan; world Y points down it; Z is up.
 const Spatial = (()=>{
  'use strict';
- const sizes={Actor:[1.7,.5,.3],Door:[2,.9,.1],Furniture:[.8,1.2,.6],Prop:[.3,.3,.3],Chair:[.9,.5,.5],Tree:[4,1.5,1.5],Car:[1.5,4.5,1.8],House:[6,8,8],Light:[2,.25,.25]};
+ const sizes={Actor:[1.7,.5,.3],Door:[2,.9,.1],Furniture:[.8,1.2,.6],Prop:[.3,.3,.3],Chair:[.9,.5,.5],Tree:[4,1.5,1.5],Car:[1.5,4.5,1.8],House:[6,8,8]};
  const lenses={'Wide':24,'Full':35,'Medium':50,'Close-up':85,'Extreme close-up':135,'Over the shoulder':50,'Insert':100};
  const sensors={'Super 35':24.9,'Full frame':36,'Phone':6};
- const lightColors={Key:'#d69c27',Fill:'#489bab',Back:'#a075b4',Practical:'#c36e49',Sun:'#b8a82c'};
+ const lightColors={Key:'#d69c27',Fill:'#489bab',Back:'#a075b4',Practical:'#c36e49',Background:'#b8a82c'};
  const rad=n=>n*Math.PI/180, clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const number=(n,d,a,b)=>Number.isFinite(n)?clamp(n,a,b):d;
- function object(o){const d=sizes[o.type]||sizes.Prop;['h','w','d'].forEach((k,i)=>o[k]=number(o[k],d[i],.01,100));o.z=number(o.z,0,-100,100);if(o.type==='Light'){o.kind=lightColors[o.kind]?o.kind:'Key';o.aim=number(o.aim,o.angle||0,-360,360);o.color=['warm','neutral','cool'].includes(o.color)?o.color:'neutral';o.power=['Low','Med','High'].includes(o.power)?o.power:'Med';}return o;}
+ function object(o){const d=sizes[o.type]||sizes.Prop;['h','w','d'].forEach((k,i)=>o[k]=number(o[k],d[i],.01,100));o.z=number(o.z,0,-100,100);return o;}
  function shot(o){o.camH=number(o.camH,1.5,-100,100);o.tilt=number(o.tilt,0,-89.9,89.9);o.lens=number(o.lens,lenses[o.framing]||50,1,1000);o.sensor=sensors[o.sensor]?o.sensor:'Super 35';if(o.sensorWidth!==undefined)o.sensorWidth=number(o.sensorWidth,24.9,1,100);return o;}
- function migrate(p){p.version=3;p.scale=number(p.scale,12,.1,10000);for(const s of p.scenes){s.objects.forEach(object);s.shots.forEach(shot);}return p;}
+ // The 108-unit illustration is drawn 64 map units tall: 64 * scale / 800 = 1.7 m.
+ const DEFAULT_SCALE=800*1.7/64;
+ const heightMetres={'Floor level':.3,'Desk height':.75,'Eye level':1.6,'Above eye level':2.2,'Overhead':3.2};
+ const heightBucket=h=>Object.keys(heightMetres).reduce((a,b)=>Math.abs(heightMetres[b]-h)<Math.abs(heightMetres[a]-h)?b:a);
+ const mark=(n,a,b)=>Math.round(clamp(n,a,b));
+ function migrate(p){
+  const legacy=p.version<=2;
+  p.scale=legacy?DEFAULT_SCALE:number(p.scale,DEFAULT_SCALE,.1,10000);
+  for(const s of p.scenes){
+   if(!Array.isArray(s.objects)||!Array.isArray(s.shots))continue;
+   const icons={House:[66,46,3.5],Car:[68,28,1.5],Tree:[48,48,4],Furniture:[58,26,.9],Chair:[20,20,.9],Door:[32,4,2]};
+   for(const o of s.objects){
+    if(legacy&&icons[o.type]){const [w,d,h]=icons[o.type];if(o.w===undefined)o.w=w*p.scale/800;if(o.d===undefined)o.d=d*p.scale/800;if(o.h===undefined)o.h=Math.min(h,sizes[o.type][0]);}
+    if(legacy&&o.type==='Actor'&&o.facingSet===undefined)o.autoFace=true;
+    if(o.type==='Light'){
+     const a=rad(o.aim??o.angle??0),role=o.kind==='Sun'?'Background':(['Key','Fill','Back','Practical'].includes(o.kind)?o.kind:'Key');
+     const l=Lighting.build(role,o.label||role,mark(o.x,60,740),mark(o.y,55,420),mark(o.x+120*Math.cos(a),35,765),mark(o.y+120*Math.sin(a),34,446),({Low:35,Med:65,High:90})[o.power]||65,40,'Migrated from a 3D light.',o.kind==='Sun'?'Window':'LED panel',heightBucket(o.h||2));
+     l.tone=({warm:'Warm',cool:'Cool',neutral:'Neutral'})[o.color]||'Neutral';(s.lights??=[]).push(l);
+    }else object(o);
+   }
+   s.objects=s.objects.filter(o=>o.type!=='Light');s.shots.forEach(shot);
+  }p.version=3;return p;
+ }
+ function inside(o,sh,scale){if(!sh||o.type==='Actor')return false;object(o);const a=rad(o.angle||0),dx=metres(sh.x-o.x,scale),dy=metres(sh.y-o.y,scale);return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<o.w/2&&Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<o.d/2&&sh.camH>=o.z&&sh.camH<=o.z+o.h;}
  const metres=(n,scale)=>n*scale/800;
  const fov=(lens,width)=>2*Math.atan(width/(2*lens));
  const sensorWidth=o=>o.sensorWidth||sensors[o.sensor]||24.9;
@@ -2919,11 +2951,11 @@ const Spatial = (()=>{
  function projectPoint(p,c,w,h){const q=viewPoint(p,c),f=w/(2*Math.tan(c.fov/2));return q[2]>.04?[w/2+q[0]*f/q[2],h/2-q[1]*f/q[2],q[2]]:null;}
  // Clip geometry at the near plane before projection, including polygons that cross the camera.
  function clip(points,c){let out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],za=viewPoint(a,c)[2],zb=viewPoint(b,c)[2];if(za>=.05)out.push(a);if((za>=.05)!==(zb>=.05)){const t=(.05-za)/(zb-za);out.push(a.map((v,j)=>v+(b[j]-v)*t));}}return out;}
- let orbit={a:-1.1,e:.65,zoom:1.2}, mode='set',pending=false,slow=false;
+ let orbit={a:Math.PI/2,e:.55,zoom:1.2},pending=false,slow=false;
  function orbitCamera(scale){const target=[scale/2,scale*.3,0],r=scale*orbit.zoom,eye=[target[0]+Math.cos(orbit.a)*Math.cos(orbit.e)*r,target[1]+Math.sin(orbit.a)*Math.cos(orbit.e)*r,Math.sin(orbit.e)*r];const d=sub(target,eye),a=Math.atan2(d[1],d[0]),t=Math.atan2(d[2],Math.hypot(d[0],d[1]));return {eye,forward:[Math.cos(a)*Math.cos(t),Math.sin(a)*Math.cos(t),Math.sin(t)],right:[-Math.sin(a),Math.cos(a),0],up:[-Math.cos(a)*Math.sin(t),-Math.sin(a)*Math.sin(t),Math.cos(t)],fov:rad(50)};}
- function draw(canvas,s,selected,scale,set=false){
+ function draw(canvas,s,selected,scale){
   const started=performance.now(),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
-  const c=set?orbitCamera(scale):selected?camera(selected,scale):orbitCamera(scale);
+  const c=orbitCamera(scale);
   ctx.fillStyle='#e8edf0';ctx.fillRect(0,0,w,h);let faces=[];
   function poly(points,color,stroke=true){const clipped=clip(points,c);if(clipped.length<3)return;const pts=clipped.map(p=>projectPoint(p,c,w,h));if(pts.some(p=>!p))return;faces.push({pts,color,stroke,z:clipped.reduce((n,p)=>n+viewPoint(p,c)[2],0)/clipped.length});}
   function line(a,b,color='#94a3a0'){let za=viewPoint(a,c)[2],zb=viewPoint(b,c)[2];if(za<.05&&zb<.05)return;if(za<.05){const t=(.05-za)/(zb-za);a=a.map((v,i)=>v+(b[i]-v)*t);}else if(zb<.05){const t=(.05-zb)/(za-zb);b=b.map((v,i)=>v+(a[i]-v)*t);}const p=projectPoint(a,c,w,h),q=projectPoint(b,c,w,h);if(!p||!q)return;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
@@ -2931,47 +2963,83 @@ const Spatial = (()=>{
   // Floor first, then grid, then depth-sorted stand-ins.
   for(const f of faces){ctx.fillStyle=f.color;ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}faces=[];
   const step=Math.max(1,Math.ceil(scale/40));for(let x=0;x<=scale;x+=step)line([x,0,.001],[x,scale*.6,.001]);for(let y=0;y<=scale*.6;y+=step)line([0,y,.001],[scale,y,.001]);
-  function box(x,y,z,ww,dd,hh,a,col){const ca=Math.cos(a),sa=Math.sin(a),v=[];for(const zz of [z,z+hh])for(const [xx,yy] of [[-ww/2,-dd/2],[ww/2,-dd/2],[ww/2,dd/2],[-ww/2,dd/2]])v.push([x+xx*ca-yy*sa,y+xx*sa+yy*ca,zz]);[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].forEach((ids,i)=>poly(ids.map(j=>v[j]),i===5?col:shade(col,.65+i*.045)));}
+  function box(x,y,z,ww,dd,hh,a,col,outline=false){const ca=Math.cos(a),sa=Math.sin(a),v=[];for(const zz of [z,z+hh])for(const [xx,yy] of [[-ww/2,-dd/2],[ww/2,-dd/2],[ww/2,dd/2],[-ww/2,dd/2]])v.push([x+xx*ca-yy*sa,y+xx*sa+yy*ca,zz]);[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].forEach((ids,i)=>poly(ids.map(j=>v[j]),outline?'#00000000':i===5?col:shade(col,.65+i*.045))); }
   function round(x,y,z,r,hh,col,cone=false,ratio=1){const n=10,lower=[],upper=[];for(let i=0;i<n;i++){const a=i*2*Math.PI/n;lower.push([x+r*Math.cos(a),y+r*Math.sin(a)*ratio,z]);upper.push([x+(cone?0:r)*Math.cos(a),y+(cone?0:r)*Math.sin(a)*ratio,z+hh]);}for(let i=0;i<n;i++)poly([lower[i],lower[(i+1)%n],upper[(i+1)%n],upper[i]],shade(col,.7+.03*i));poly(upper,col);}
-  for(const raw of s.objects){const o=object(raw),x=metres(o.x,scale),y=metres(o.y,scale),a=rad(o.angle||0),z=o.z;
-   if(o.type==='Light'){const col=lightColors[o.kind],r=({Low:.7,Med:1.2,High:2})[o.power],ax=x+Math.cos(rad(o.aim))*o.h*.45,ay=y+Math.sin(rad(o.aim))*o.h*.45;for(let ring=3;ring>=1;ring--){const pool=[];for(let i=0;i<20;i++){let t=i*Math.PI/10;pool.push([ax+Math.cos(t)*r*ring/3,ay+Math.sin(t)*r*ring/3,.012+(4-ring)*.001]);}poly(pool,({warm:'#f9cf8322',neutral:'#ffffff22',cool:'#a4d9ff22'})[o.color],false);}round(x,y,z+o.h,.16,.28,col,true);box(x,y,z,.045,.045,o.h,0,'#6c7478');}
+  for(const raw of s.objects){const o=object(raw),x=metres(o.x,scale),y=metres(o.y,scale),a=o.type==='Actor'&&o.autoFace&&selected?Math.atan2(selected.y-o.y,selected.x-o.x):rad(o.angle||0),z=o.z;
+   if(inside(o,selected,scale)){box(x,y,z,o.w,o.d,o.h,a,'#b39b80',true);}
    else if(o.type==='Actor'){// Faceted capsule: tapered shoulder and head above a cylindrical body.
-    round(x,y,z+o.w*.2,o.w/2,Math.max(.05,o.h-o.w*.95),'#398b7a',false,o.d/o.w);round(x,y,z+o.h-o.w*.7,o.w*.35,o.w*.7,'#efc49c',false,o.d/o.w);round(x,y,z,o.w*.32,o.w*.25,'#398b7a',false,o.d/o.w);
+    round(x,y,z+o.w*.2,o.w/2,Math.max(.05,o.h-o.w*.95),(o.id===project.selectedId?'#e4bb32':'#398b7a'),false,o.d/o.w);round(x,y,z+o.h-o.w*.7,o.w*.35,o.w*.7,'#efc49c',false,o.d/o.w);round(x,y,z,o.w*.32,o.w*.25,(o.id===project.selectedId?'#e4bb32':'#398b7a'),false,o.d/o.w);
     const face=[x+Math.cos(a)*o.w*.36,y+Math.sin(a)*o.w*.36,z+o.h-o.w*.3];box(...face,.045,.045,.045,a,'#283a3a');
-   }else if(o.type==='Tree'){round(x,y,z,.15,o.h*.55,'#967349');round(x,y,z+o.h*.35,o.w/2,o.h*.65,'#65935b',true,o.d/o.w);}
-   else box(x,y,z,o.w,o.d,o.h,a,'#b39b80');
+   }else if(o.type==='Tree'){round(x,y,z,.15,o.h*.55,'#967349');round(x,y,z+o.h*.35,o.w/2,o.h*.65,o.id===project.selectedId?'#e4bb32':'#65935b',true,o.d/o.w);}
+   else box(x,y,z,o.w,o.d,o.h,a,o.id===project.selectedId?'#e4bb32':'#b39b80',inside(o,selected,scale));
   }
-  if(set)for(const o of s.shots){shot(o);const x=metres(o.x,scale),y=metres(o.y,scale),a=rad(o.angle);box(x,y,o.camH,.35,.22,.2,a,'#dfb640');const cc=camera(o,scale),d=Math.min(scale*.3,4),hw=Math.tan(cc.fov/2)*d,hh=hw*9/16,corners=[];for(const [rx,uy] of [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]]){const p=cc.eye.map((v,i)=>v+cc.forward[i]*d+cc.right[i]*rx+cc.up[i]*uy);corners.push(p);line(cc.eye,p,'#b28e38');}corners.forEach((p,i)=>line(p,corners[(i+1)%4],'#b28e38'));}
+  for(const l of s.lights||[]){
+   if(l.enabled===false||l.level===0)continue;
+   const x=metres(l.x,scale),y=metres(l.y,scale),ax=metres(l.aimX,scale),ay=metres(l.aimY,scale),z=heightMetres[l.height],r=Math.hypot(ax-x,ay-y,z)*Math.tan(rad(l.spread/2)),col=lightColors[l.role]||lightColors.Key,tint='#'+col.slice(1).match(/../g).map((v,i)=>Math.min(255,Math.round(parseInt(v,16)*({Warm:[1.18,.9,.65],Cool:[.73,.92,1.2],Neutral:[1,1,1]})[l.tone||'Neutral'][i])).toString(16).padStart(2,'0')).join('');
+   const ring=Array.from({length:24},(_,i)=>[ax+Math.cos(i*Math.PI/12)*r,ay+Math.sin(i*Math.PI/12)*r,.015]);
+   poly(ring,tint+Math.round(l.level*.65).toString(16).padStart(2,'0'),false);
+   ring.forEach((p,i)=>{if(i%6===0)line([x,y,z],p,col);});
+   for(let i=0;i<24;i++)poly([[x,y,z],ring[i],ring[(i+1)%24]],tint+'12',false);
+   round(x,y,z,.12,.2,col,true);box(x,y,0,.04,.04,z,0,'#6c7478');
+  }
+  for(const o of s.shots){shot(o);const x=metres(o.x,scale),y=metres(o.y,scale),a=rad(o.angle);box(x,y,o.camH,.35,.22,.2,a,o.id===project.selectedId?'#ffe44a':'#8c9998');const cc=camera(o,scale),d=Math.min(scale*.3,4),hw=Math.tan(cc.fov/2)*d,hh=hw*9/16,corners=[];for(const [rx,uy] of [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]]){const p=cc.eye.map((v,i)=>v+cc.forward[i]*d+cc.right[i]*rx+cc.up[i]*uy);corners.push(p);line(cc.eye,p,'#b28e38');}corners.forEach((p,i)=>line(p,corners[(i+1)%4],'#b28e38'));}
   faces.sort((a,b)=>b.z-a.z);for(const f of faces){ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();if(f.stroke){ctx.strokeStyle='#32454255';ctx.stroke();}}
-  if(!set){ctx.strokeStyle='#ffffff99';ctx.lineWidth=1;for(const t of [1/3,2/3]){ctx.beginPath();ctx.moveTo(w*t,0);ctx.lineTo(w*t,h);ctx.moveTo(0,h*t);ctx.lineTo(w,h*t);ctx.stroke();}ctx.strokeStyle='#263d43';ctx.strokeRect(.5,.5,w-1,h-1);if(!selected){ctx.fillStyle='#263d43';ctx.font='16px sans-serif';ctx.fillText('Add or select a shot to see its frame.',16,28);}}
   return performance.now()-started;
  }
  function shade(hex,f){return '#'+hex.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*f).toString(16).padStart(2,'0')).join('');}
- function hints(s,o,scale){if(!o)return [];const c=camera(o,scale),actors=s.objects.filter(a=>a.type==='Actor'),boxes=actors.map(a=>{object(a);let x=metres(a.x,scale),y=metres(a.y,scale),ps=[];for(const xx of [-a.w/2,a.w/2])for(const yy of [-a.d/2,a.d/2])for(const zz of [a.z,a.z+a.h]){const p=projectPoint([x+xx,y+yy,zz],c,160,90);if(p)ps.push(p);}return ps.length?{a,l:Math.min(...ps.map(p=>p[0])),r:Math.max(...ps.map(p=>p[0])),t:Math.min(...ps.map(p=>p[1])),b:Math.max(...ps.map(p=>p[1]))}:null;}).filter(Boolean),visible=boxes.filter(b=>b.r>0&&b.l<160&&b.b>0&&b.t<90),out=[];
-  if(visible.some((a,i)=>visible.slice(i+1).some(b=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t)))out.push('Two actors overlap from this camera.');
-  if(visible.some(b=>b.l<0||b.r>160||b.t<0||b.b>90))out.push('An actor is cut off at the frame edge.');
-  const ranked=actors.slice().sort((a,b)=>count(b)-count(a));function count(a){return s.shots.reduce((n,sh)=>n+(sh.actorMarks?.[a.id]?sh.beats.length:0),0)+(a.route?1:0)+s.beats.filter(b=>a.label&&b.toLowerCase().includes(a.label.toLowerCase())).length;}
-  const prev=s.shots[s.shots.indexOf(o)-1];if(prev&&ranked.length>1){const [a,b]=ranked,side=p=>(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);if(side(prev)*side(o)<0)out.push('This camera crosses the 180° line from the last shot.');}
-  if(visible.length&&!s.objects.some(l=>l.type==='Light'&&l.kind==='Key'&&visible.some(({a})=>{const dx=metres(a.x-l.x,scale),dy=metres(a.y-l.y,scale),angle=rad(l.aim??l.angle??0);return Math.hypot(dx,dy)<({Low:3,Med:6,High:12})[l.power||'Med']&&(dx*Math.cos(angle)+dy*Math.sin(angle))>=0;})))out.push('No key light on the actor in this shot.');return out;
+ function blocked(s,sh,actor,scale){
+  const c=camera(sh,scale),target=[metres(actor.x,scale),metres(actor.y,scale),(actor.z||0)+actor.h*.75],delta=sub(target,c.eye);
+  return s.objects.some(o=>{if(o.type==='Actor'||inside(o,sh,scale))return false;object(o);const a=rad(o.angle||0),cs=Math.cos(a),sn=Math.sin(a),dx=c.eye[0]-metres(o.x,scale),dy=c.eye[1]-metres(o.y,scale),origin=[dx*cs+dy*sn,-dx*sn+dy*cs,c.eye[2]-o.z],dir=[delta[0]*cs+delta[1]*sn,-delta[0]*sn+delta[1]*cs,delta[2]],half=[o.w/2,o.d/2,o.h/2];origin[2]-=o.h/2;let lo=0,hi=.98;for(let i=0;i<3;i++){if(Math.abs(dir[i])<1e-8){if(Math.abs(origin[i])>half[i])return false;}else{const t1=(-half[i]-origin[i])/dir[i],t2=(half[i]-origin[i])/dir[i];lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));if(lo>hi)return false;}}return hi>0&&lo<.98;});
+ }
+ function hints(s,o,scale){
+  if(!o)return [];const c=camera(o,scale),out=[],visible=[],frameBoxes=[];
+  for(const box of s.objects)if(inside(box,o,scale))out.push('Camera S'+String(s.shots.indexOf(o)+1).padStart(2,'0')+' is inside '+box.label+'. Move the camera or resize the '+box.label+'.');
+  for(const raw of s.objects.filter(a=>a.type==='Actor')){
+   object(raw);const a={...raw,...Viewfinder.actorPoint(s,o,raw,0)},ps=[];
+   for(const xx of [-a.w/2,a.w/2])for(const yy of [-a.d/2,a.d/2])for(const zz of [a.z,a.z+a.h]){const p=projectPoint([metres(a.x,scale)+xx,metres(a.y,scale)+yy,zz],c,160,90);if(p)ps.push(p);}
+   if(!ps.length)continue;const l=Math.min(...ps.map(p=>p[0])),r=Math.max(...ps.map(p=>p[0])),t=Math.min(...ps.map(p=>p[1])),b=Math.max(...ps.map(p=>p[1]));
+   if(r<=0||l>=160||b<=0||t>=90)continue;
+   if(blocked(s,o,a,scale)){out.push('An object blocks '+a.label+' from this camera.');continue;}
+   visible.push(a);frameBoxes.push({l,r,t,b});
+   if(l<0||r>160||(['Wide','Full'].includes(o.framing)&&t<0))out.push(a.label+' is cut off at the frame edge.');
+  }
+  if(frameBoxes.some((a,i)=>frameBoxes.slice(i+1).some(b=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t)))out.push('Two actors overlap from this camera.');
+  // The dialogue axis is meaningful when both actors are in this setup.
+  const prev=s.shots[s.shots.indexOf(o)-1];if(prev&&visible.length>=2){const [a,b]=visible,side=p=>(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);if(side(prev)*side(o)<0)out.push('This camera crosses the 180° line from the last shot.');}
+  if(visible.length&&(s.lights||[]).length&&!visible.some(a=>Viewfinder.rays({...s,lights:s.lights.filter(l=>l.role==='Key')},a.x,a.y,(a.z+a.h*.8125)*800/scale).some(r=>r.energy>0&&r.angle<=r.halfAngle)))out.push('No key light on the actor in this shot.');
+  return [...new Set(out)].slice(0,2);
  }
  function selected(){return scene().shots.find(o=>o.id===project.selectedId)||scene().shots.find(o=>o.id===$('spatialShot')?.value)||scene().shots[0];}
- function renderNow(){pending=false;if(!$('spatialCanvas')||$('blockingWorkspace').hidden)return;migrate(project);const s=scene(),o=selected(),can=$('spatialCanvas');$('setScale').value=project.scale;$('spatialShot').innerHTML=s.shots.map(sh=>option(sh.id,sh.label,sh===o)).join('');const label=o?`${o.framing} · ${o.lens} mm · ${o.camH} m`:'No shot selected';can.setAttribute('aria-label',mode==='set'?`3D set: ${s.objects.length} objects and ${s.shots.length} cameras. ${s.heading}`:`Camera view: ${o?.label||'no shot'}. ${label}. ${hints(s,o,project.scale).join(' ')}`);$('spatialLabel').textContent=label;const ms=draw(can,s,o,project.scale,mode==='set');if(ms>50)slow=true;$('spatialStatus').textContent=slow?'Still view: redraws when you make a change.':'';$('spatialHints').replaceChildren(...hints(s,o,project.scale).map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));}
+ function renderNow(){pending=false;if(!$('spatialCanvas'))return;migrate(project);const s=scene(),o=selected(),can=$('spatialCanvas');$('setScale').value=project.scale;$('spatialShot').innerHTML=s.shots.map(sh=>option(sh.id,sh.label,sh===o)).join('');can.setAttribute('aria-label',`3D set: ${s.objects.length} objects and ${s.shots.length} cameras. ${s.heading}`);if(!$('blockingWorkspace').hidden){const ms=draw(can,s,o,project.scale);if(ms>50)slow=true;$('spatialStatus').textContent=slow?'Still view: redraws when you make a change.':'';}const lc=$('lightingSetCanvas');if(lc)draw(lc,s,o,project.scale);}
  function request(){if(pending)return;pending=true;if(slow||matchMedia('(prefers-reduced-motion: reduce)').matches)renderNow();else requestAnimationFrame(renderNow);}
- function still(s,o,scale){const c=document.createElement('canvas');c.width=320;c.height=180;draw(c,s,o,scale);return `<img width="160" height="90" style="max-width:100%;height:auto" alt="${esc(o.label)} camera still" src="${c.toDataURL('image/png')}">`;}
- function controls(o,isCamera){if(isCamera){shot(o);return '<fieldset><legend>Real camera</legend>'+field('camH','Height (m)',o.camH,'number','min="0" max="100" step="0.1"')+field('tilt','Tilt (°)',o.tilt,'number','min="-89" max="89" step="1"')+field('lens','Lens (mm)',o.lens,'number','min="1" max="1000" step="1"')+selectField('sensor','Sensor',Object.keys(sensors),o.sensor)+field('sensorWidth','Sensor width (mm)',sensorWidth(o),'number','min="1" max="100" step="0.1"')+'<p class="insHelp">Height is above the floor. Positive tilt looks up. A longer lens shows less. Phone uses a 6 mm sensor; enter the actual focal length. Sensor width keeps the Blender value; choosing a sensor resets it.</p></fieldset>';}
-  object(o);let html='<fieldset><legend>3D size</legend>'+['h','w','d','z'].map((k,i)=>field(k,['Height (m)','Width (m)','Depth (m)','Above floor (m)'][i],o[k],'number',`min="${k==='z'?-100:.01}" max="100" step="0.01"`)).join('')+'<p class="insHelp">Measure the item in metres. Above floor lifts its base.</p>';
+ function still(s,o,scale){return '<div style="width:160px;max-width:100%">'+Viewfinder.draw(s,o,0,'p'+s.shots.indexOf(o)).split('<p class="finderCast">')[0]+'</div>';}
+ function controls(o,isCamera){if(isCamera){shot(o);return '<details><summary>3D settings</summary><fieldset><legend>Real camera</legend>'+field('camH','Height (m)',o.camH,'number','min="0" max="100" step="0.1"')+field('tilt','Tilt (°)',o.tilt,'number','min="-89" max="89" step="1"')+field('lens','Lens (mm)',o.lens,'number','min="1" max="1000" step="0.1"')+'<p class="insHelp lensEquivalent">≈ '+Math.round(o.lens*36/sensorWidth(o))+' mm full-frame equivalent</p>'+selectField('sensor','Sensor',Object.keys(sensors),o.sensor)+field('sensorWidth','Sensor width (mm)',sensorWidth(o),'number','min="1" max="100" step="0.1"')+'<p class="insHelp">Height is above the floor. Positive tilt looks up. A longer lens shows less. Phone uses a 6 mm sensor; enter the actual focal length. Sensor width keeps the Blender value; choosing a sensor resets it.</p></fieldset></details>';}
+  object(o);let html='<details><summary>3D settings</summary><fieldset><legend>3D size</legend>'+['h','w','d','z'].map((k,i)=>field(k,['Height (m)','Width (m)','Depth (m)','Above floor (m)'][i],o[k],'number',`min="${k==='z'?-100:.01}" max="100" step="0.01"`)).join('')+'<p class="insHelp">Measure the item in metres. Above floor lifts its base.</p>';
   if(o.type==='Actor')html+=field('angle','Face direction (°)',o.angle||0,'number','min="-360" max="360" step="1"')+'<p class="insHelp">0 faces right on the plan; 90 faces down.</p>';
-  if(o.type==='Light')html+=selectField('kind','Light job',Object.keys(lightColors),o.kind)+field('aim','Light aim (°)',o.aim,'number','min="-360" max="360" step="1"')+selectField('color','Light colour',['warm','neutral','cool'],o.color)+selectField('power','Power',['Low','Med','High'],o.power)+'<p class="insHelp">Key leads, Fill softens, Back separates, Practical is seen, Sun lights the set. Aim points toward the actor. Colour and power change the floor pool.</p>';
-  return html+'</fieldset>';
+  return html+'</fieldset></details>';
  }
- function init(){const host=document.createElement('section');host.className='spatial';host.innerHTML='<h3>See your set</h3><label>Set size <input id="setScale" type="number" min="0.1" max="10000" step="0.1" value="12"> metres wide</label><p class="insHelp">The full plan width stands for this distance.</p><div role="tablist" aria-label="3D views"><button role="tab" id="setTab" aria-selected="true" aria-controls="spatialPanel">Set (3D)</button><button role="tab" id="cameraTab" aria-selected="false" aria-controls="spatialPanel" tabindex="-1">Camera view</button></div><div role="tabpanel" id="spatialPanel" aria-labelledby="setTab"><label>View shot<select id="spatialShot"></select></label><canvas id="spatialCanvas" width="640" height="360" tabindex="0" role="img" aria-describedby="spatialHelp"></canvas><p id="spatialLabel"></p><p id="spatialHelp" class="insHelp">Set: drag to orbit, scroll or pinch to zoom, double-click to reset. Camera: select a shot, then use arrow keys to move it and [ or ] to turn it.</p><p id="spatialStatus" role="status"></p><ul id="spatialHints" aria-label="Coach hints"></ul></div>';$('viewfinder').before(host);
-  for(const [id,m] of [['setTab','set'],['cameraTab','camera']]){$(id).onclick=()=>{mode=m;for(const key of ['setTab','cameraTab']){$(key).setAttribute('aria-selected',String(key===id));$(key).tabIndex=key===id?0:-1;}$('spatialPanel').setAttribute('aria-labelledby',id);request();};$(id).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=id==='setTab'?'cameraTab':'setTab';$(next).click();$(next).focus();}};}
-  $('setScale').onchange=e=>{if(!e.target.reportValidity()||!Number.isFinite(e.target.valueAsNumber))return;project.scale=e.target.valueAsNumber;request();save();};$('spatialShot').onchange=e=>select(e.target.value);
-  const can=$('spatialCanvas'),pointers=new Map();let pinch=0;
-  can.onpointerdown=e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);can.setPointerCapture(e.pointerId);};
-  can.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old||mode!=='set')return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)orbit.zoom=clamp(orbit.zoom*pinch/d,.25,4);pinch=d;}else{orbit.a-=(e.clientX-old[0])*.008;orbit.e=clamp(orbit.e+(e.clientY-old[1])*.006,.08,1.5);}request();};
-  can.onpointerup=can.onpointercancel=can.onlostpointercapture=e=>{pointers.delete(e.pointerId);pinch=0;};can.onwheel=e=>{if(mode!=='set')return;e.preventDefault();orbit.zoom=clamp(orbit.zoom*Math.exp(e.deltaY*.001),.25,4);request();};can.ondblclick=()=>{orbit={a:-1.1,e:.65,zoom:1.2};request();};
-  can.onkeydown=e=>{const o=selected();if(!o||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','[',']'].includes(e.key))return;e.preventDefault();project.selectedId=o.id;if(e.key==='['||e.key===']')o.angle=clamp(o.angle+(e.key==='['?-5:5),-360,360);else{const k=['ArrowLeft','ArrowRight'].includes(e.key)?'x':'y';o[k]=clamp(o[k]+(['ArrowLeft','ArrowUp'].includes(e.key)?-5:5),k==='x'?60:55,k==='x'?740:420);}renderMap();renderInspector();save();};request();
+ function fitCanvas(can){const r=can.getBoundingClientRect(),d=window.devicePixelRatio||1;if(r.width&&r.height){can.width=Math.round(r.width*d);can.height=Math.round(r.height*d);}}
+ function orbitControls(can,readOnly=false){
+  const pointers=new Map();let pinch=0,down=null,moved=false;
+  can.onpointerdown=e=>{down=[e.clientX,e.clientY];moved=false;pointers.set(e.pointerId,down);can.setPointerCapture(e.pointerId);};
+  can.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old)return;if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)moved=true;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)orbit.zoom=clamp(orbit.zoom*pinch/d,.25,4);pinch=d;}else{orbit.a-=(e.clientX-old[0])*.008;orbit.e=clamp(orbit.e+(e.clientY-old[1])*.006,.08,1.5);}request();};
+  can.onpointerup=e=>{if(!moved&&!readOnly){const rect=can.getBoundingClientRect(),c=orbitCamera(project.scale),px=(e.clientX-rect.left)*can.width/rect.width,py=(e.clientY-rect.top)*can.height/rect.height;let best=null,d=22*(devicePixelRatio||1);for(const o of [...scene().objects,...scene().shots]){const p=projectPoint([metres(o.x,project.scale),metres(o.y,project.scale),o.camH??o.z+o.h/2],c,can.width,can.height);if(p&&Math.hypot(px-p[0],py-p[1])<d){best=o;d=Math.hypot(px-p[0],py-p[1]);}}if(best)select(best.id);}pointers.delete(e.pointerId);pinch=0;};
+  can.onpointercancel=can.onlostpointercapture=e=>{pointers.delete(e.pointerId);pinch=0;};
+  can.onwheel=e=>{e.preventDefault();orbit.zoom=clamp(orbit.zoom*Math.exp(e.deltaY*.001),.25,4);request();};
+  can.ondblclick=()=>{orbit={a:Math.PI/2,e:.55,zoom:1.2};request();};
+  can.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home')orbit={a:Math.PI/2,e:.55,zoom:1.2};else if(e.key==='+')orbit.zoom=clamp(orbit.zoom*.9,.25,4);else if(e.key==='-')orbit.zoom=clamp(orbit.zoom*1.1,.25,4);else if(e.key==='ArrowLeft')orbit.a-=.1;else if(e.key==='ArrowRight')orbit.a+=.1;else orbit.e=clamp(orbit.e+(e.key==='ArrowUp'?.1:-.1),.08,1.5);request();};
+  const observer=new ResizeObserver(()=>{fitCanvas(can);request();});observer.observe(can);return observer;
+ }
+ let lightingObserver=null;
+ function lightingSet(){const can=$('lightingSetCanvas');if(can&&!can.dataset.bound){lightingObserver?.disconnect();can.dataset.bound='true';lightingObserver=orbitControls(can,true);fitCanvas(can);}request();}
+ function init(){
+  const board=document.querySelector('.board'),map=$('map'),wrap=document.createElement('div');wrap.id='setViews';map.before(wrap);wrap.append(map);
+  const host=document.createElement('section');host.className='spatial';host.id='spatialPanel';host.innerHTML='<div class="panelHead"><h3>3D set</h3><label title="The full plan width stands for this distance.">Set size <input id="setScale" type="number" min="0.1" max="10000" step="0.1"> m</label><button id="setFullscreen" class="small">Full screen</button></div><label>View shot<select id="spatialShot"></select></label><canvas id="spatialCanvas" tabindex="0" role="img" aria-describedby="spatialHelp"></canvas><p id="spatialHelp" class="insHelp">Drag to orbit, scroll or pinch to zoom. Double-click or Home resets. Arrow keys orbit; + and − zoom. Click a camera to select its shot.</p><p id="spatialStatus" role="status"></p>';wrap.append(host);
+  const switches=document.createElement('div');switches.className='viewSwitch';switches.setAttribute('role','group');switches.setAttribute('aria-label','Blocking view');switches.innerHTML=['Plan','3D set','Both'].map((v,i)=>'<button class="small" data-view="'+['plan','set','both'][i]+'">'+v+'</button>').join('');board.querySelector('.panelHead').append(switches);
+  function view(v){board.dataset.view=v;for(const btn of switches.children)btn.setAttribute('aria-pressed',String(btn.dataset.view===v));try{localStorage.setItem(KEY+'.view',v);}catch{}request();}
+  let saved='plan';try{saved=localStorage.getItem(KEY+'.view')||'plan';}catch{}view(['plan','set','both'].includes(saved)?saved:'plan');switches.onclick=e=>{if(e.target.dataset.view)view(e.target.dataset.view);};
+  $('setScale').onchange=e=>{if(!e.target.reportValidity()||!Number.isFinite(e.target.valueAsNumber))return;project.scale=e.target.valueAsNumber;renderMap();save();};$('spatialShot').onchange=e=>select(e.target.value);
+  $('setFullscreen').onclick=()=>$('spatialCanvas').requestFullscreen?.();orbitControls($('spatialCanvas'));request();
  }
  function blender(data){
   if(!data||data.format!=='frameplot-blender'||data.version!==1)throw Error('Choose a FramePlot Blender export (version 1).');
@@ -2984,23 +3052,28 @@ const Spatial = (()=>{
   const pos=o=>[400+(o.location[0]-cx)*800/scale,237.5+(-o.location[1]-cy)*800/scale];
   const deg=r=>clamp(r*180/Math.PI,-360,360);
   const direction=o=>{const [x,y,z]=o.rotation;return [-Math.cos(z)*Math.sin(y)*Math.cos(x)-Math.sin(z)*Math.sin(x),-Math.sin(z)*Math.sin(y)*Math.cos(x)+Math.cos(z)*Math.sin(x),-Math.cos(y)*Math.cos(x)];};
-  const shots=data.cameras.map(o=>{if(!Number.isFinite(o.lens)||o.lens<1||o.lens>1000||!Number.isFinite(o.sensor_width)||o.sensor_width<1||o.sensor_width>100||o.location[2]<0||o.location[2]>100)throw Error('Camera lens, sensor or height is outside the supported range.');const [x,y]=pos(o),f=direction(o);return shot(makeShot(o.name,x,y,deg(Math.atan2(-f[1],f[0])),'Wide',[],'Imported from Blender',{camH:o.location[2],tilt:deg(Math.atan2(f[2],Math.hypot(f[0],f[1]))),lens:o.lens,sensor:'Super 35',sensorWidth:o.sensor_width}));});
-  const objects=data.objects.map(o=>{const dims=o.dimensions||[.3,.3,.3],[x,y]=pos(o);return object(makeObject(Math.max(...dims)>1?'Furniture':'Prop',o.name,x,y,{angle:-deg(o.rotation[2]),w:Math.max(.01,dims[0]),d:Math.max(.01,dims[1]),h:Math.max(.01,dims[2]),z:clamp(o.location[2]-dims[2]/2,-100,100)}));});
-  for(const o of data.lights){const [x,y]=pos(o),f=direction(o),rgb=o.color||[1,1,1];if(!Array.isArray(rgb)||rgb.length!==3||!rgb.every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!Number.isFinite(o.power)||o.power<0||o.power>1e9||o.location[2]<0||o.location[2]>100)throw Error('Light colour, power or height is invalid.');objects.push(object(makeObject('Light',o.name,x,y,{h:o.location[2]||.01,kind:o.type==='SUN'?'Sun':'Key',aim:deg(Math.atan2(-f[1],f[0])),color:rgb[0]>rgb[2]*1.15?'warm':rgb[2]>rgb[0]*1.15?'cool':'neutral',power:o.power<100?'Low':o.power<1000?'Med':'High',blenderType:o.type,blenderPower:o.power,blenderColor:rgb})));}
-  return {scale,shots,objects};
+  const shots=data.cameras.map(o=>{if(!Number.isFinite(o.lens)||o.lens<1||o.lens>1000||!Number.isFinite(o.sensor_width)||o.sensor_width<1||o.sensor_width>100||o.location[2]<0||o.location[2]>100)throw Error('Camera lens, sensor or height is outside the supported range.');const [x,y]=pos(o),f=direction(o),eq=o.lens*36/o.sensor_width,framing=eq<=28?'Wide':eq<=45?'Full':eq<=70?'Medium':eq<=110?'Close-up':'Extreme close-up';return shot(makeShot(o.name,x,y,deg(Math.atan2(-f[1],f[0])),framing,[],'Imported from Blender',{camH:o.location[2],tilt:deg(Math.atan2(f[2],Math.hypot(f[0],f[1]))),lens:o.lens,sensor:'Super 35',sensorWidth:o.sensor_width}));});
+  const objects=data.objects.map(o=>{const dims=o.dimensions||[.3,.3,.3],[x,y]=pos(o);return object(makeObject(dims[2]>=1.4&&dims[2]<=2.1&&dims[0]<=.8&&dims[1]<=.8?'Actor':Math.max(...dims)>1?'Furniture':'Prop',o.name,x,y,{angle:-deg(o.rotation[2]),w:Math.max(.01,dims[0]),d:Math.max(.01,dims[1]),h:Math.max(.01,dims[2]),z:clamp(o.location[2]-dims[2]/2,-100,100)}));});
+  const lights=data.lights.map((o,i)=>{const [x,y]=pos(o),f=direction(o),rgb=o.color||[1,1,1];if(!Array.isArray(rgb)||rgb.length!==3||!rgb.every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!Number.isFinite(o.power)||o.power<0||o.power>1e9||o.location[2]<0||o.location[2]>100)throw Error('Light colour, power or height is invalid.');
+   if(o.spot_size!==undefined&&(!Number.isFinite(o.spot_size)||o.spot_size<=0||o.spot_size>180))throw Error('Invalid spot angle.');
+   const name=o.name.match(/key|fill|back|rim|practical/i)?.[0].toLowerCase(),roles={key:'Key',fill:'Fill',back:'Back',rim:'Back',practical:'Practical'},role=o.type==='SUN'?'Background':roles[name]||['Key','Fill','Back'][Math.min(i,2)],fixture=({AREA:'Softbox',SPOT:'Spotlight',POINT:'LED panel',SUN:'Window'})[o.type]||'LED panel',distance=f[2]<-.0001?o.location[2]/-f[2]:3/Math.max(.0001,Math.hypot(f[0],f[1]));
+   const l=Lighting.build(role,o.name,mark(x,60,740),mark(y,55,420),mark(x+f[0]*distance*800/scale,35,765),mark(y-f[1]*distance*800/scale,34,446),clamp(Math.round(25*Math.log10(o.power+1)),5,100),mark(o.spot_size??40,10,90),'blenderType: '+o.type+'; blenderPower: '+o.power,fixture,heightBucket(o.location[2]));l.tone=rgb[0]>rgb[2]*1.15?'Warm':rgb[2]>rgb[0]*1.15?'Cool':'Neutral';return l;
+  });
+  return {scale,shots,objects,lights};
  }
- function initImport(){const btn=document.createElement('button');btn.textContent='Import Blender layout (.json)';btn.setAttribute('aria-describedby','blenderHelp');$('openBtn').after(btn);const help=document.createElement('p');help.id='blenderHelp';help.className='insHelp';help.textContent='Open a local Blender JSON layout. Review its items before adding or replacing.';btn.after(help);const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true;btn.after(input);btn.onclick=()=>input.click();
+ function resize(o,ratio){for(const pair of [['x','y'],['endX','endY'],['aimX','aimY']]){if(o[pair[0]]===undefined)continue;o[pair[0]]=mark(400+(o[pair[0]]-400)*ratio,pair[0]==='aimX'?35:60,pair[0]==='aimX'?765:740);o[pair[1]]=mark(237.5+(o[pair[1]]-237.5)*ratio,pair[1]==='aimY'?34:55,pair[1]==='aimY'?446:420);}for(const p of o.waypoints||[]){p.x=400+(p.x-400)*ratio;p.y=237.5+(p.y-237.5)*ratio;}}
+ function initImport(){const btn=document.createElement('button');btn.textContent='Import Blender layout (.json)';btn.setAttribute('aria-describedby','blenderHelp');const disclosure=document.createElement('details');disclosure.innerHTML='<summary>Virtual production ▾</summary>';$('openBtn').parentElement.after(disclosure);disclosure.append(btn);const help=document.createElement('p');help.id='blenderHelp';help.className='insHelp';help.textContent='Open a local Blender JSON layout. Review its items before adding or replacing.';btn.after(help);const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true;btn.after(input);btn.onclick=()=>input.click();
   const dialog=document.createElement('dialog');dialog.innerHTML='<form method="dialog"><h2>Import Blender layout</h2><p id="blenderSummary"></p><ul id="blenderPreview"></ul><p>Replace changes only this scene. Add keeps its items. Other scenes stay in this project. Save a copy first if needed.</p><button value="cancel" autofocus>Cancel</button><button value="add">Add to this scene</button><button value="replace">Replace this scene</button></form>';document.body.append(dialog);
-  let staged=null;input.onchange=async()=>{try{const file=input.files[0];if(!file)return;if(file.size>2e6)throw Error('Use a layout smaller than 2 MB.');staged=blender(JSON.parse(await file.text()));$('blenderSummary').textContent=`${staged.shots.length} cameras, ${staged.objects.filter(o=>o.type==='Light').length} lights, ${staged.objects.filter(o=>o.type!=='Light').length} set items. Layout needs ${staged.scale.toFixed(2)} m of plan width. A larger current set size stays.`;$('blenderPreview').replaceChildren(...[...staged.shots,...staged.objects].map(o=>{const li=document.createElement('li');li.textContent=`${o.label} · ${o.type||'Camera'}`;return li;}));dialog.returnValue='cancel';dialog.showModal();}catch(err){toast(err.message);}finally{input.value='';}};
-  dialog.onclose=()=>{if(!staged||!['add','replace'].includes(dialog.returnValue))return;Sound.leave();Rehearsal.stop();const s=scene(),add=dialog.returnValue==='add',old=project.scale||12,newScale=Math.max(old,staged.scale);function resize(o,ratio){for(const pair of [['x','y'],['endX','endY']]){o[pair[0]]=400+(o[pair[0]]-400)*ratio;o[pair[1]]=237.5+(o[pair[1]]-237.5)*ratio;}for(const p of o.waypoints||[]){p.x=400+(p.x-400)*ratio;p.y=237.5+(p.y-237.5)*ratio;}}
+  let staged=null;input.onchange=async()=>{try{const file=input.files[0];if(!file)return;if(file.size>2e6)throw Error('Use a layout smaller than 2 MB.');staged=blender(JSON.parse(await file.text()));$('blenderSummary').textContent=`${staged.shots.length} cameras, ${staged.lights.length} lights, ${staged.objects.length} set items. Layout needs ${staged.scale.toFixed(2)} m of plan width. A larger current set size stays.`;$('blenderPreview').replaceChildren(...[...staged.shots,...staged.lights,...staged.objects].map(o=>{const li=document.createElement('li');li.textContent=`${o.label} · ${o.role||o.type||'Camera'} `;if(staged.objects.includes(o)){const sel=document.createElement('select');sel.setAttribute('aria-label','Import type for '+o.label);sel.innerHTML=TYPES.map(t=>option(t,t,t===o.type)).join('');sel.onchange=()=>{o.type=sel.value;};li.append(sel);}return li;}));dialog.returnValue='cancel';dialog.showModal();}catch(err){toast(err.message);}finally{input.value='';}};
+  dialog.onclose=()=>{if(!staged||!['add','replace'].includes(dialog.returnValue))return;Sound.leave();Rehearsal.stop();const s=scene(),add=dialog.returnValue==='add',old=project.scale||12,newScale=Math.max(old,staged.scale);
    // Scale belongs to the whole project: preserve metre positions in all other scenes too.
-   for(const sc of project.scenes)for(const o of [...sc.objects,...sc.shots])resize(o,old/newScale);
-   for(const o of [...staged.objects,...staged.shots])resize(o,staged.scale/newScale);
-   if(!add){s.objects=[];s.shots=[];s.soundCues=[];s.audioAssets=[];}
-   s.objects.push(...staged.objects);s.shots.push(...staged.shots);project.scale=newScale;project.selectedId=staged.shots[0]?.id||staged.objects[0]?.id;staged=null;switchMode('block');save();toast('Blender layout imported. Check the camera and floor marks.');};
+   for(const sc of project.scenes)for(const o of [...sc.objects,...sc.shots,...(sc.lights||[])])resize(o,old/newScale);
+   for(const o of [...staged.objects,...staged.shots,...staged.lights])resize(o,staged.scale/newScale);
+   if(!add){s.objects=[];s.shots=[];s.lights=[];s.soundCues=[];s.audioAssets=[];}
+   s.objects.push(...staged.objects);s.shots.push(...staged.shots);(s.lights??=[]).push(...staged.lights);project.scale=newScale;project.selectedId=staged.shots[0]?.id||staged.objects[0]?.id;staged=null;switchMode('block');save();toast(newScale>old?'Plan zoomed out to fit: '+Number(old.toFixed(1))+' m → '+Number(newScale.toFixed(1))+' m.':'Blender layout imported. Check the camera and floor marks.');};
  }
  function setFraming(o,value){if(o.lens===lenses[o.framing])o.lens=lenses[value]||50;o.framing=value;}
- return {setFraming,migrate,object,shot,metres,fov,sensorWidth,camera,projectPoint,blender,draw,hints,request,still,controls,init,initImport,lightColors};
+ return {defaultLens:f=>lenses[f]||50,inside,heightMetres,heightBucket,resize,lightingSet,setFraming,migrate,object,shot,metres,fov,sensorWidth,camera,projectPoint,blender,draw,hints,request,still,controls,init,initImport,lightColors};
 })();
 
 </script>
@@ -3154,6 +3227,7 @@ function renderInspector(){
 }
 function render(){
  if(receiptProject!==project)$('fileReceipt').hidden=true;
+ Spatial.migrate(project);
  $('projectTitle').textContent=project.title;
  $('currentHeading').textContent=scene().heading;
  $('scene').innerHTML=project.scenes.map((s,i)=>option(i,pad(i+1)+' · '+(s.heading||'Untitled scene'),i===project.sceneIndex)).join('');
@@ -3221,8 +3295,8 @@ $('inspector').addEventListener('change',e=>{
  const min=Number(t.min),max=Number(t.max),value=t.valueAsNumber;
  if(!Number.isFinite(value)){t.value=o[key];toast('Enter a number within the displayed range.');return;}
  const step=Number(t.step)||1;
- const v=Math.max(min,Math.min(max,Number((Math.round(value/step)*step).toFixed(6))));o[key]=v;t.value=v;
- editData();return;
+ const v=Math.max(min,Math.min(max,Number((Math.round(value/step)*step).toFixed(6))));o[key]=v;t.value=v;if(key==='angle'&&o.type==='Actor'){o.autoFace=false;o.facingSet=true;}
+ editData();if(['lens','sensorWidth'].includes(key)){const eq=$('inspector').querySelector('.lensEquivalent');if(eq)eq.textContent='≈ '+Math.round(o.lens*36/Spatial.sensorWidth(o))+' mm full-frame equivalent';}return;
  }
  if(key==='movement'){
  o.movement=t.value;
@@ -3230,7 +3304,7 @@ $('inspector').addEventListener('change',e=>{
  }else if(key==='route'){o.route=t.checked;}
  else if(key==='beat'){o.beat=Number(t.value);}
  else if(key==='framing'){Spatial.setFraming(o,t.value);}
- else if(['kind','color','power','sensor'].includes(key)){o[key]=t.value;if(key==='sensor')delete o.sensorWidth;}
+ else if(['kind','color','power','sensor'].includes(key)){o[key]=t.value;if(key==='sensor'){delete o.sensorWidth;o.lens=t.value==='Phone'?4.7:Spatial.defaultLens(o.framing);}}
  editData(true);
  $('inspector').querySelector('[data-field="'+key+'"]')?.focus({preventScroll:true});
 });
@@ -3369,14 +3443,14 @@ $('scriptFile').onchange=async e=>{
 $('importDialog').addEventListener('close',()=>{importSequence++;readingScript=false;resetSuggestions();});
 $('applyScript').onclick=()=>{
  const sections=preview();if($('applyScript').disabled)return;
- Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project={format:'frameplot',version:3,scale:12,title:$('importTitle').value.trim()||'Untitled film',scenes:sections.map(s=>({...s,objects:[],shots:[]})),sceneIndex:0,selectedId:null};
+ Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project={format:'frameplot',version:3,scale:21.25,title:$('importTitle').value.trim()||'Untitled film',scenes:sections.map(s=>({...s,objects:[],shots:[]})),sceneIndex:0,selectedId:null};
  $('importDialog').close();fountainFile=false;$('scriptText').value='';$('importTitle').value='';render();save();toast('Script imported. Place an actor or add a shot.');
 };
 async function openLightingDemo(){
  if(!await confirmAction('Open the lighting demo?','Courtyard Two-Shot will replace this draft. You can download your current project first.','Open lighting demo',true))return;
  window.Crew?.detach?.();project={
   "format": "frameplot",
-  "version": 2,
+  "version": 3,
   "title": "Courtyard Two-Shot",
   "scenes": [
     {
@@ -3401,7 +3475,12 @@ async function openLightingDemo(){
           "endY": 239,
           "beat": 1,
           "route": false,
-          "angle": 0
+          "angle": 0,
+          "h": 1.7,
+          "w": 0.5,
+          "d": 0.3,
+          "z": 0,
+          "autoFace": true
         },
         {
           "id": "set-rowan",
@@ -3419,7 +3498,12 @@ async function openLightingDemo(){
               "x": 448,
               "y": 242
             }
-          ]
+          ],
+          "h": 1.7,
+          "w": 0.5,
+          "d": 0.3,
+          "z": 0,
+          "autoFace": true
         },
         {
           "id": "set-gatehouse",
@@ -3431,7 +3515,11 @@ async function openLightingDemo(){
           "endY": 87,
           "beat": 1,
           "route": false,
-          "angle": 92
+          "angle": 92,
+          "w": 1.753125,
+          "d": 1.221875,
+          "h": 3.5,
+          "z": 0
         },
         {
           "id": "set-parked-car",
@@ -3443,7 +3531,11 @@ async function openLightingDemo(){
           "endY": 117,
           "beat": 1,
           "route": false,
-          "angle": -13
+          "angle": -13,
+          "w": 1.80625,
+          "d": 0.74375,
+          "h": 1.5,
+          "z": 0
         },
         {
           "id": "set-maple",
@@ -3455,7 +3547,11 @@ async function openLightingDemo(){
           "endY": 91,
           "beat": 1,
           "route": false,
-          "angle": 0
+          "angle": 0,
+          "w": 1.275,
+          "d": 1.275,
+          "h": 4,
+          "z": 0
         },
         {
           "id": "set-folding-chair",
@@ -3467,7 +3563,11 @@ async function openLightingDemo(){
           "endY": 195,
           "beat": 1,
           "route": false,
-          "angle": 63
+          "angle": 63,
+          "w": 0.53125,
+          "d": 0.53125,
+          "h": 0.9,
+          "z": 0
         }
       ],
       "shots": [
@@ -3485,7 +3585,11 @@ async function openLightingDemo(){
             1
           ],
           "notes": "Keep both faces in view. Compare the warm key, soft fill and cool rim.",
-          "direction": ""
+          "direction": "",
+          "lens": 45,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         },
         {
           "id": "follow",
@@ -3507,7 +3611,11 @@ async function openLightingDemo(){
               "x": 447,
               "y": 384
             }
-          ]
+          ],
+          "lens": 50,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         }
       ],
       "lights": [
@@ -3563,7 +3671,8 @@ async function openLightingDemo(){
     }
   ],
   "sceneIndex": 0,
-  "selectedId": "two-shot"
+  "selectedId": "two-shot",
+  "scale": 21.25
 }
 ;switchMode('lighting');save();
 }
@@ -3572,7 +3681,7 @@ $('effectsDemo').onclick=async()=>{
  if(!await confirmAction('Open the sound and VFX demo?','You can download your current project before opening Chris’s sound and effects rehearsal.','Open demo',true))return;
  window.Crew?.detach?.();project={
   "format": "frameplot",
-  "version": 2,
+  "version": 3,
   "title": "Chris’s Phone Call · Sound & VFX",
   "scenes": [
     {
@@ -3603,7 +3712,12 @@ $('effectsDemo').onclick=async()=>{
           "endY": 222,
           "beat": 1,
           "route": true,
-          "angle": 0
+          "angle": 0,
+          "h": 1.7,
+          "w": 0.5,
+          "d": 0.3,
+          "z": 0,
+          "autoFace": true
         },
         {
           "id": "chris-car",
@@ -3615,7 +3729,11 @@ $('effectsDemo').onclick=async()=>{
           "endY": 117,
           "beat": 1,
           "route": false,
-          "angle": 2
+          "angle": 2,
+          "w": 1.80625,
+          "d": 0.74375,
+          "h": 1.5,
+          "z": 0
         },
         {
           "id": "tree",
@@ -3627,7 +3745,11 @@ $('effectsDemo').onclick=async()=>{
           "endY": 91,
           "beat": 1,
           "route": false,
-          "angle": 0
+          "angle": 0,
+          "w": 1.275,
+          "d": 1.275,
+          "h": 4,
+          "z": 0
         }
       ],
       "shots": [
@@ -3650,7 +3772,11 @@ $('effectsDemo').onclick=async()=>{
           "seconds": 4,
           "actorMarks": {
             "chris": "walk"
-          }
+          },
+          "lens": 24,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         },
         {
           "id": "reaction",
@@ -3671,7 +3797,11 @@ $('effectsDemo').onclick=async()=>{
           "seconds": 2,
           "actorMarks": {
             "chris": "end"
-          }
+          },
+          "lens": 85,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         },
         {
           "id": "phone-insert",
@@ -3709,7 +3839,11 @@ $('effectsDemo').onclick=async()=>{
             ],
             "preview": true,
             "screenText": "School office"
-          }
+          },
+          "lens": 100,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         }
       ],
       "lights": [
@@ -3804,7 +3938,8 @@ $('effectsDemo').onclick=async()=>{
     }
   ],
   "sceneIndex": 0,
-  "selectedId": "truck"
+  "selectedId": "truck",
+  "scale": 21.25
 }
 ;switchMode('block');save();
  $('playScene').focus({preventScroll:true});
@@ -3813,7 +3948,7 @@ $('phoneDemo').onclick=async()=>{
  if(!await confirmAction('Open Chris’s phone call?','You can download your current project before opening this two-shot example.','Open demo',true))return;
  window.Crew?.detach?.();project={
   "format": "frameplot",
-  "version": 2,
+  "version": 3,
   "title": "Chris’s Phone Call",
   "scenes": [
     {
@@ -3842,7 +3977,12 @@ $('phoneDemo').onclick=async()=>{
           "endY": 222,
           "beat": 1,
           "route": true,
-          "angle": 0
+          "angle": 0,
+          "h": 1.7,
+          "w": 0.5,
+          "d": 0.3,
+          "z": 0,
+          "autoFace": true
         },
         {
           "id": "chris-car",
@@ -3854,7 +3994,11 @@ $('phoneDemo').onclick=async()=>{
           "endY": 117,
           "beat": 1,
           "route": false,
-          "angle": 2
+          "angle": 2,
+          "w": 1.80625,
+          "d": 0.74375,
+          "h": 1.5,
+          "z": 0
         },
         {
           "id": "tree",
@@ -3866,7 +4010,11 @@ $('phoneDemo').onclick=async()=>{
           "endY": 91,
           "beat": 1,
           "route": false,
-          "angle": 0
+          "angle": 0,
+          "w": 1.275,
+          "d": 1.275,
+          "h": 4,
+          "z": 0
         }
       ],
       "shots": [
@@ -3889,7 +4037,11 @@ $('phoneDemo').onclick=async()=>{
           "seconds": 4,
           "actorMarks": {
             "chris": "walk"
-          }
+          },
+          "lens": 24,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         },
         {
           "id": "reaction",
@@ -3910,7 +4062,11 @@ $('phoneDemo').onclick=async()=>{
           "seconds": 2,
           "actorMarks": {
             "chris": "end"
-          }
+          },
+          "lens": 85,
+          "camH": 1.5,
+          "tilt": 0,
+          "sensor": "Super 35"
         }
       ],
       "lights": [
@@ -4005,7 +4161,8 @@ $('phoneDemo').onclick=async()=>{
     }
   ],
   "sceneIndex": 0,
-  "selectedId": "truck"
+  "selectedId": "truck",
+  "scale": 21.25
 }
 ;switchMode('block');save();$('playScene').focus({preventScroll:true});
 };
@@ -4024,7 +4181,7 @@ async function startNewProject(){
 $('newProject').onclick=startNewProject;
 $('clearDevice').onclick=async()=>{
  if(!await confirmAction('Clear this device?','This removes the browser draft and clears the open project. Download your project first to keep it.','Clear this device',true))return;
- try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.unreadable');localStorage.removeItem(KEY+'.downloaded');localStorage.removeItem(KEY+'.downloadedAt');}catch{storageWarning('Could not clear this device. Browser storage is unavailable.');return;}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.view');localStorage.removeItem(KEY+'.unreadable');localStorage.removeItem(KEY+'.downloaded');localStorage.removeItem(KEY+'.downloadedAt');}catch{storageWarning('Could not clear this device. Browser storage is unavailable.');return;}
  Sound.leave();Rehearsal.stop();project=blankProject();lastDownloaded=fingerprint(project);
  $('lastDownloaded').textContent='';storageWarning('');switchMode('write');$('saved').textContent='Device cleared';
 };
