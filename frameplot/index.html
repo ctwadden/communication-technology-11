@@ -136,20 +136,21 @@
 <body>
 <noscript><p>Download this HTML file and open it in Chrome or Edge to edit your project.</p></noscript>
 <a class="skip" href="#modeNav">Choose a workspace</a>
-<header class="top"><div class="brand"><span class="brandglyph" aria-hidden="true">◩</span> Frameplot</div><span class="course">COM TECH 11 <i>/</i> FILM PRODUCTION</span><div class="files"><span id="crewIndicator" hidden></span><span id="saved" role="status">Local draft</span><input hidden type="file" id="openFile" accept=".json,.frameplot"></div></header>
+<header class="top"><div class="brand"><span class="brandglyph" aria-hidden="true">◩</span> Frameplot</div><span class="course">FILM PRODUCTION</span><div class="files"><span id="crewIndicator" hidden></span><span id="saved" role="status">Local draft</span><span id="lastDownloaded" role="status" style="font-size:12px"></span><input hidden type="file" id="openFile" accept=".json,.frameplot"></div></header>
 <main id="studio">
 <section id="classFiles" aria-label="Save and open your project">
 <div><button type="button" class="primary" id="saveFile" aria-describedby="saveHelp">Download my project</button><p id="saveHelp">Before you leave, upload the downloaded <strong>.json</strong> file to your <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer">school Google Drive</a>.</p></div>
 <div><button type="button" id="openBtn" aria-describedby="openHelp">Open my project file</button><p id="openHelp">Next class, download your latest <strong>.json</strong> file from Drive. Click here and choose it from Downloads.</p></div>
 </section>
 <p id="fileReceipt" role="status" hidden></p>
+<p id="storageWarning" role="alert" hidden style="padding:12px;border:2px solid #946823;background:#fff3cf"></p>
 <div class="project"><div><div class="eyebrow accent"><span class="line"></span> PRODUCTION PROJECT</div><h1 id="projectTitle"></h1></div><div class="projectActions"><button id="newProject" class="primary">New project</button><button id="importScript">Import script</button><button id="print">Export PDF <span aria-hidden="true">↗</span></button></div></div>
 <nav id="modeNav" aria-label="Production workspaces" tabindex="-1"><button type="button" data-mode="write" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h6"/></svg>Screenplay</button><button type="button" data-mode="block" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="12" height="10" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg>Blocking</button><button type="button" data-mode="lighting" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4"/><path d="M12 1v2M3 4l2 2M21 4l-2 2M1 10h3m16 0h3M9 17h6M12 18v4M6 20l3-4m9 4-3-4"/></svg>Lighting</button><button type="button" data-mode="line" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 10h18M3 15h18M3 20h18" opacity=".5"/><path d="M7 3v14m5-9v14m5-20v12"/></svg>Lined script</button><button type="button" data-mode="production" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-13 5 2 2 5-5"/></svg>Shoot tracker</button><button type="button" data-mode="crew" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 19v-2a6 6 0 0 1 12 0v2M15 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 5 5v1"/></svg>Crew sharing</button></nav><section hidden id="studioPanel" aria-label="Active workspace"></section><div class="workspace" id="blockingWorkspace">
 <aside class="script panel"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">¶</span><h2>Script</h2></div><label class="fieldLabel" for="scene">SCENE</label><select id="scene"></select><p id="currentHeading"></p><div class="metaRow"><h3>Script beats</h3><span id="beatCount"></span></div><div id="beatList"></div><div id="coverage"></div></aside>
 <section class="board panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">⌖</span><h2 id="mapHeading" tabindex="-1">Blocking plan</h2></div><button id="png" class="small">Export PNG</button></div><div class="tools" role="group" aria-label="Place an item"><span>Place</span><button data-add="Actor">+ Actor</button><button data-add="Door">+ Door</button><button data-add="Furniture">+ Furniture</button><button data-add="Prop">+ Prop</button><button data-add="Chair">+ Chair</button><button data-add="Tree">+ Tree</button><button data-add="Car">+ Car</button><button data-add="House">+ House</button></div><div id="pathTools" class="pathTools" hidden></div><div id="map" aria-label="Interactive overhead plan"></div><div class="mapFooter"><span><b class="routeLine"></b> Actor route</span><span><b class="travelLine"></b> Camera travel</span><span><b class="aimMark">◁</b> Aim</span></div><p class="mapHint">Drag a mark to move it. Drag its round handle to turn it. Select an actor or camera to draw a path.</p></section>
 <aside class="inspect panel"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">☷</span><h2>Inspector</h2></div><div id="viewfinder" class="finder"></div><div id="rehearsal" hidden><div class="transport"><button id="prevCut" aria-label="Previous shot">‹ Prev</button><button id="playScene" class="primary">Play scene</button><button id="nextCut" aria-label="Next shot">Next ›</button></div><p id="rehearsalCue"></p></div><div id="soundStrip"></div><div id="inspector"></div></aside>
 <section class="shots panel"><div class="panelHead"><div class="sectionTitle"><span class="sectionIcon" aria-hidden="true">▤</span><h2>Shot list</h2><span id="shotCount" class="count"></span></div><button class="primary small" id="addShot">+ Add shot</button></div><div id="shotList"></div></section>
-</div><footer><span>Frameplot <i>/</i> Communication Technology 11</span><div><button id="effectsDemo">Open sound &amp; VFX demo</button><button id="phoneDemo">Open Chris phone demo</button><button id="lightingDemo">Open lighting demo</button><button id="sample">Open sample</button></div></footer>
+</div><footer><span>Frameplot Studio</span><div><button id="effectsDemo">Open sound &amp; VFX demo</button><button id="phoneDemo">Open sound &amp; phone-call demo</button><button id="lightingDemo">Open lighting demo</button><button id="sample">Open sample</button><button id="clearDevice">Clear this device</button></div></footer>
 </main>
 <dialog id="importDialog"><form method="dialog" class="dialogHead"><h2>Import a script</h2><button aria-label="Close script import">×</button></form><p>Choose a file from this device or paste your script below.</p><label>Script file <input type="file" id="scriptFile" accept=".txt,.fountain,.pdf,.docx"></label><label>Project title <input id="importTitle" maxlength="120" placeholder="Untitled film"></label><label>Script text <textarea id="scriptText" rows="7" placeholder="INT. CLASSROOM – DAY&#10;A student places a folder on the desk."></textarea></label><p class="hint">Scene headings start with INT., EXT. or #. Each script line becomes a numbered beat. If several actions share a paragraph, choose Suggest beat breaks. Add or remove a line break to adjust the preview.</p><div class="beatTools"><button type="button" id="suggestBeats">Suggest beat breaks</button><button type="button" id="undoBeatSuggestions" hidden>Undo suggestions</button><span id="suggestResult" role="status"></span></div><div class="err" id="importNotice" role="status"></div><div class="preview" id="importPreview"></div><div class="dialogFoot"><span>Starting a script replaces the current draft.</span><button class="primary" id="applyScript">Start this plan</button></div></dialog>
 <dialog id="printDialog"><form method="dialog" class="dialogHead"><h2>Export the shooting plan</h2><button aria-label="Close PDF export">×</button></form><p>In the print window, select <strong>Save as PDF</strong>, choose <strong>Portrait</strong> and turn off browser headers and footers. Use Letter or A4 at the default scale.</p><p>Choose which sheets to put in your PDF.</p><fieldset id="printChoices"><legend>Include in PDF</legend><label class="check"><input type="checkbox" value="write"> Formatted screenplay</label><label class="check"><input type="checkbox" value="block"> Blocking plans and shot list</label><label class="check"><input type="checkbox" value="lighting"> Lighting plots and fixture notes</label><label class="check"><input type="checkbox" value="line"> Lined script</label><label class="check"><input type="checkbox" value="production"> Shooting schedule and resources</label></fieldset><button class="primary" id="doPrint">Continue to print</button></dialog>
@@ -2131,7 +2132,7 @@ window.CrewDocument=(()=>{
   const markup='<section><h3>Share the script, shot list and schedule</h3>'+
     '<ol><li>Click <strong>Copy crew packet</strong>.</li>'+
     '<li><a href="https://docs.google.com/document/create" target="_blank" rel="noopener noreferrer">Open a blank Google Doc</a> with your school account. Paste the packet (Ctrl+V on Windows) and name the document.</li>'+
-    '<li>In the Doc, click <strong>Share</strong> and enter your crew’s gnspes.ca addresses. Choose <strong>Viewer</strong> to read, <strong>Commenter</strong> to suggest changes, or <strong>Editor</strong> to write together.</li></ol>'+
+    '<li>In the Doc, click <strong>Share</strong> and enter your crew’s school email addresses. Choose <strong>Viewer</strong> to read, <strong>Commenter</strong> to suggest changes, or <strong>Editor</strong> to write together.</li></ol>'+
     '<div class="crewActions"><button type="button" class="primary" data-packet="copy">Copy crew packet</button><button type="button" data-packet="word">Download crew packet (.docx)</button></div>'+
     '<p role="status" data-packet-status></p><p>One planner keeps the editable Frameplot project. When the plan changes, paste a fresh packet into the crew’s Doc. Edits in the Doc stay there.</p></section>';
 
@@ -2196,140 +2197,14 @@ window.CrewDocument=(()=>{
 
 </script>
 <script>
-// Sharing is explicit. A local edit cannot write to the school server by itself.
+// Crew packets stay local in the public edition.
 window.Crew=(()=>{
   'use strict';
-  const hosted=()=>Boolean(window.FRAMEPLOT_ACCOUNT && window.google?.script?.run);
-  const account=String(window.FRAMEPLOT_ACCOUNT||'');
-  const memoryKey='frameplot.crew.last.'+account;
-  let recent=window.FRAMEPLOT_CREW_ID||'';
-  if(!recent && hosted())try{recent=localStorage.getItem(memoryKey)||'';}catch{}
-  let room=null, base='', newer=0, resources={catalog:[],own:[]}, resourcesKnown=false;
-  let panel=null, timer=null, busy=false, epoch=0, message='', createCode=null;
-  function api(name,...args) {
-    return new Promise((resolve,reject)=>{
-      if(!hosted()){reject(Error('Open the school-hosted edition to use crew sharing.'));return;}
-      window.google.script.run.withSuccessHandler(resolve).withFailureHandler(err=>reject(Error(err?.message||'The school service did not respond.')))[name](...args);
-    });
-  }
-  function checkpoint(p){
-    return {...p,scenes:p.scenes.map(s=>s.audioAssets?{...s,audioAssets:s.audioAssets.map(a=>({id:a.id,name:a.name,mime:a.mime,data:'',duration:a.duration,localOnly:true}))}:s)};
-  }
-  function content(p){const {sceneIndex,selectedId,...shared}=checkpoint(p);return JSON.stringify(shared);}
-  const dirty=()=>Boolean(room&&content(window.crewGetProject())!==base);
-  function summary(){return newer?'New crew version available':dirty()?'Local crew changes to send':'Crew copy in sync';}
-  function indicator(){
-    const text=room?summary():'';
-    const el=document.getElementById('crewIndicator');
-    if(el){el.textContent=text;el.hidden=!room;}
-    if(panel?.isConnected && panel.querySelector('#crStatus')){
-      panel.querySelector('#crStatus').textContent=text;
-      panel.querySelector('#crSend').disabled=busy||!dirty()||Boolean(newer);
-      panel.querySelector('#crReserve')?.toggleAttribute('disabled',busy||dirty()||Boolean(newer)||!resourcesKnown);
-    }
-  }
-  function detach(){
-    epoch++;clearInterval(timer);timer=null;room=null;newer=0;base='';createCode=null;busy=false;message='';resources={catalog:[],own:[]};resourcesKnown=false;indicator();
-  }
-  function remember(id){recent=id;try{localStorage.setItem(memoryKey,id);}catch{}}
-  function attach(state,baseline){
-    room=state;base=content(baseline);newer=0;remember(state.id);clearInterval(timer);
-    timer=setInterval(check,20000);resourcesKnown=false;
-  }
-  function safeRender(){if(panel?.isConnected && panel.querySelector('.crewStudio'))render(panel);indicator();}
-  async function check(){
-    if(!room||busy||document.hidden)return;
-    const stamp=epoch,id=room.id;
-    try{
-      const state=await api('crewCheck',id);
-      if(epoch!==stamp||room?.id!==id)return;
-      newer=state.revision>room.revision?state.revision:0;
-      indicator();
-    }catch(err){if(epoch===stamp){message=err.message;indicator();const el=panel?.querySelector('#crMsg');if(el)el.textContent=message;}}
-  }
-  async function inventory(stamp) {
-    const list=await api('crewReservations',room.id);
-    if(epoch===stamp){resources=list;resourcesKnown=true;}
-  }
-  const cleanMembers=raw=>raw.split(/[,;\s]+/).map(v=>v.trim().toLowerCase()).filter(Boolean);
-  const msg=()=>'<p role="status" id="crMsg">'+esc(message)+'</p>';
-  function resourceSection(){
-    const p=window.crewGetProject(),requests=p.scenes.flatMap(s=>(s.bookings||[]).map(b=>({s,b})));
-    const opts=requests.map(({s,b})=>'<option value="'+esc(b.id)+'">'+esc(s.heading+' · '+b.date+' '+b.start+'–'+b.end+' · '+[b.room,...b.gear].filter(Boolean).join(', '))+'</option>').join('');
-    const current=resources.own.map(e=>'<li><span>'+esc(e.scene+' · '+e.date+' '+e.start+'–'+e.end+' · '+e.resources.join(', '))+'</span> <button data-release="'+esc(e.key)+'">Release</button></li>').join('');
-    return '<section><h3>Studio reservations</h3><p>Send the project to the crew first. Reserving checks the requested time against other crews using this school studio.</p>'+
-      (resourcesKnown&&resources.catalog.length?'<p><strong>Bookable inventory</strong> · '+esc(resources.catalog.join(', '))+'</p>':'<p>'+ (resourcesKnown?'The teacher has not configured the studio inventory. Local requests are available in Production.':'Refresh inventory to check this studio.')+'</p>')+
-      '<button data-cr="inventory">Refresh inventory</button>'+
-      (opts&&resources.catalog.length?'<label>Project request<select id="crBooking">'+opts+'</select></label><button id="crReserve" data-cr="reserve">Reserve or update this slot</button>':'')+
-      (current?'<h4>Held for this crew</h4><ul>'+current+'</ul>':'<p>No confirmed studio slots shown.</p>')+'</section>';
-  }
   function render(host){
-    panel=host;
-    host.innerHTML='<div class="crewStudio"><h2>Crew sharing</h2>'+
-      CrewDocument.markup+(!hosted()?'':
-      '<p class="crewIdentity">Signed in as '+esc(account)+'</p>'+
-      (!room?'<section><h3>Start a crew</h3><p>Creating a crew sends this project, including the script and schedule, to the school studio. Audio files and recordings stay on this device. Only the owner and the school accounts they add can open it through this app.</p><label>Crew email addresses <span>(optional)</span><textarea id="crMembers" placeholder="One gnspes.ca address per line"></textarea></label><button class="primary" data-cr="create">Create and share this project</button></section>'+
-        '<section><h3>Open a crew project</h3><label>Crew code or school sharing link<input id="crCode" value="'+esc(recent)+'"></label><button data-cr="open">Open crew project</button></section>':
-       '<section><h3>'+esc(window.crewGetProject().title)+'</h3><p>Shared version '+room.revision+' · <strong id="crStatus">'+esc(summary())+'</strong></p><p>Send a checkpoint when your edits are ready. Other crew members can load it here. If two editors change the same version, both drafts stay available for review.</p>'+
-       '<div class="crewActions"><button class="primary" id="crSend" data-cr="send">Send my changes</button><button data-cr="receive">Load latest crew version</button><button data-cr="backup">Download my draft</button></div>'+
-       '<label>Crew link<input id="crLink" readonly value="'+esc(room.url)+'"></label><button data-cr="copy">Copy crew link</button> <button data-cr="disconnect">Work locally</button></section>'+
-       (room.owner?'<section><h3>Crew access</h3><label>Allowed school accounts<textarea id="crMembers">'+esc(room.members.join('\n'))+'</textarea></label><button data-cr="members">Update crew access</button></section>':'')+resourceSection())+msg())+'</div>';
+    host.innerHTML='<div class="crewStudio"><h2>Crew sharing</h2>'+CrewDocument.markup+'</div>';
     CrewDocument.bind(host);
-    if(!hosted())return;
-    host.querySelectorAll('[data-cr],[data-release]').forEach(button=>button.onclick=()=>action(button));
-    if(busy)host.querySelectorAll('.crewStudio button').forEach(button=>button.disabled=true);
-    indicator();
   }
-  async function action(button){
-    if(busy)return;
-    const kind=button.dataset.cr, stamp=epoch;
-    const read=id=>panel.querySelector('#'+id)?.value||'';
-    const list=cleanMembers(read('crMembers')),codeText=read('crCode').trim(),booking=read('crBooking');
-    const existing=room;
-    busy=true;message='';button.disabled=true;
-    const latest=()=>{if(epoch!==stamp)throw Error('The active project changed.');};
-    try{
-      if(kind==='create'){
-        const snapshot=checkpoint(window.crewGetProject());createCode=createCode||crypto.randomUUID();
-        const created=await api('crewCreate',createCode,snapshot,list);latest();attach(created,created.project);
-        createCode=null;message='Crew created. Copy the link and give it to the listed classmates.';await inventory(stamp);
-      }else if(kind==='open'||kind==='receive'){
-        let code=kind==='open'?codeText:existing.id;
-        if(kind==='open'&&code.startsWith('https://')){try{code=new URL(code).searchParams.get('crew')||'';}catch{throw Error('Enter the crew code from the sharing link.');}}
-        const remote=await api('crewOpen',code);latest();
-        if(!validProject(remote.project))throw Error('The saved crew project could not be read by this edition.');
-        if(content(remote.project)!==content(window.crewGetProject())){
-          const replace=await confirmAction('Load the shared project?','Frameplot will download a copy of your current draft before replacing it with crew version '+remote.revision+'.','Back up and load');
-          latest();if(!replace)return;
-          window.crewSaveBackup();
-        }
-        window.crewApplyProject(remote.project,kind==='receive');latest();attach(remote,remote.project);message='Loaded crew version '+remote.revision+'.';await inventory(stamp);
-      }else if(kind==='send'){
-        const snapshot=checkpoint(window.crewGetProject());
-        const result=await api('crewSend',existing.id,existing.revision,snapshot);latest();
-        if(result.conflict){newer=result.revision;message='Another editor saved first. Download your draft and load the latest crew version to reconcile your changes.';}
-        else{room=result;base=content(snapshot);newer=0;message='Shared version '+room.revision+' saved.';}
-      }else if(kind==='members'){
-        const result=await api('crewMembers',existing.id,list,existing.members);latest();existing.members=result.members;
-        message='Crew access updated. Share the link directly with your crew.';
-      }else if(kind==='disconnect'){
-        detach();message='Disconnected. Your current project remains on this device.';
-      }else if(kind==='backup'){window.crewSaveBackup();message='Your editable draft was exported.';}
-      else if(kind==='copy'){
-        try{await navigator.clipboard.writeText(existing.url);latest();message='Crew link copied.';}
-        catch{const field=panel.querySelector('#crLink');field.focus();field.select();message='Select the crew link and press Ctrl+C to copy.';}
-      }else if(kind==='inventory'){await inventory(stamp);message='Inventory and held slots refreshed.';}
-      else if(kind==='reserve'){
-        if(dirty()||newer)throw Error('Send your current project and load its latest version first.');
-        await api('crewReserve',existing.id,existing.revision,booking);latest();await inventory(stamp);message='Studio slot confirmed.';
-      }else if(button.dataset.release){
-        if(!await confirmAction('Release this studio slot?','The room and equipment will become available to other crews.','Release slot'))return;
-        latest();await api('crewCancel',existing.id,button.dataset.release);latest();await inventory(stamp);message='Studio slot released.';
-      }
-    }catch(err){if(stamp===epoch)message=err.message||'The school studio is unavailable.';}
-    finally{if(epoch===stamp || kind==='disconnect'){busy=false;safeRender();}}
-  }
-  return {render,detach,onLocalSave:indicator};
+  return {render};
 })();
 
 </script>
@@ -3022,22 +2897,42 @@ window.Rehearsal=(()=>{
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const KEY='frameplot.studio.v2'+(window.FRAMEPLOT_ACCOUNT?'.'+window.FRAMEPLOT_ACCOUNT:'');
-let studioMode=window.FRAMEPLOT_CREW_ID?'crew':'block';
+const KEY='frameplot.studio.v2';
+let studioMode='block';
 let project=blankProject(), restored=false, storageIssue='', toastTimer, drag=null;
 try{
  const raw=localStorage.getItem(KEY);
  if(raw){const previous=JSON.parse(raw);if(!validProject(previous))throw Error('draft');project=upgradeProject(previous);restored=true;}
 }catch{storageIssue='Browser draft unavailable. Use Download my project to keep a copy.';}
-if(!window.FRAMEPLOT_CREW_ID && (!restored || project.scenes.every(s=>!s.shots.length&&!s.objects.length)))studioMode='write';
+if(!restored || project.scenes.every(s=>!s.shots.length&&!s.objects.length))studioMode='write';
 const scene=()=>project.scenes[project.sceneIndex];
 const items=()=>[...scene().shots,...scene().objects];
 const chosen=()=>items().find(o=>o.id===project.selectedId);
 const isShot=o=>!!o && scene().shots.includes(o);
 function toast(message){$('notice').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',4500);}
-function save(notifyCrew=true){try{localStorage.setItem(KEY,JSON.stringify(project));$('saved').textContent='Draft in this browser';}catch{$('saved').textContent='Use Download my project';toast('Browser storage is unavailable. Use Download my project before closing.');}
- if(notifyCrew)window.Crew?.onLocalSave?.();
+let lastDownloaded=null;
+window.addEventListener('beforeunload',event=>{
+ if(JSON.stringify(project)!==lastDownloaded){event.preventDefault();event.returnValue='';}
+});
+function storageWarning(message){
+ $('storageWarning').textContent=message;$('storageWarning').hidden=!message;
 }
+function checkpoint(p){
+ return {...p,scenes:p.scenes.map(s=>s.audioAssets?{...s,audioAssets:s.audioAssets.map(({data,...a})=>({...a,localOnly:true}))}:s)};
+}
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(project));$('saved').textContent='Draft in this browser';storageWarning('');
+ }catch(err){
+  let kept=false;
+  if(err.name==='QuotaExceededError'){
+   try{localStorage.setItem(KEY,JSON.stringify(checkpoint(project)));kept=true;}catch{}
+  }
+  $('saved').textContent=kept?'Draft saved without recordings':'Use Download my project';
+  storageWarning(err.name==='QuotaExceededError'?'Recordings are too big to keep in the browser: Download my project to keep them.':'Browser storage is unavailable. Download my project before closing.');
+ }
+}
+
 function download(name,blob){const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 function option(value,label,selected){return '<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';}
 let pathDraft=null;
@@ -3282,7 +3177,8 @@ $('png').onclick=async()=>{try{await PlannerMap.png(scene());toast('Map PNG expo
 let receiptProject=null;
 function projectFilename(){
  const title=project.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,100)||'Film';
- return title+'.frameplot.json';
+ const now=new Date(), date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ return title+' '+date+'.frameplot.json';
 }
 function projectFile(){return new Blob([JSON.stringify(project,null,2)],{type:'application/json'});}
 function fileMessage(message){
@@ -3293,6 +3189,8 @@ function fileMessage(message){
 function downloadProject(){
  const name=projectFilename();
  download(name,projectFile());
+ lastDownloaded=JSON.stringify(project);
+ $('lastDownloaded').textContent='Last downloaded '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
  fileMessage('Look in Downloads for '+name+'. Upload your newest copy to your school Google Drive before signing out.');
 }
 $('saveFile').onclick=downloadProject;
@@ -3303,7 +3201,7 @@ $('openFile').onchange=async e=>{
  if(file.size>16*1024*1024)throw Error();
  const p=JSON.parse(await file.text());if(!validProject(p))throw Error();
  if(!await confirmAction('Open saved project?',p.title+' will replace the current browser draft.','Open project',true))return;
- Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project=upgradeProject(p);if(!chosen())chooseFirst();render();save();fileMessage('Opened '+file.name+'. Choose Download my project again after editing.');toast('Reopened '+project.title+'.');
+ Sound.leave();Rehearsal.stop();window.Crew?.detach?.();project=upgradeProject(p);if(!chosen())chooseFirst();lastDownloaded=JSON.stringify(project);$('lastDownloaded').textContent='';render();save();fileMessage('Opened '+file.name+'. Choose Download my project again after editing.');toast('Reopened '+project.title+'.');
  }catch{toast('This is not a valid Frameplot project. Choose a saved .frameplot.json file.');}
 };
 let importSequence=0, failedFile=false, fountainFile=false,readingScript=false;
@@ -3993,6 +3891,12 @@ async function startNewProject(){
  title.focus();title.select();
 }
 $('newProject').onclick=startNewProject;
+$('clearDevice').onclick=async()=>{
+ if(!await confirmAction('Clear this device?','This removes the browser draft and clears the open project. Download your project first to keep it.','Clear this device',true))return;
+ try{localStorage.removeItem(KEY);}catch{storageWarning('Could not clear this device. Browser storage is unavailable.');return;}
+ Sound.leave();Rehearsal.stop();project=blankProject();lastDownloaded=JSON.stringify(project);
+ $('lastDownloaded').textContent='';storageWarning('');switchMode('write');$('saved').textContent='Device cleared';
+};
 $('confirmBackup').onclick=downloadProject;
 let selectedPrintModes=null;
 function printReady(){
@@ -4011,27 +3915,8 @@ $('print').onclick=()=>{
 };
 $('doPrint').onclick=()=>{selectedPrintModes=[...$('printChoices').querySelectorAll(':checked')].map(c=>c.value);$('printDialog').close();printReady();window.print();};
 window.addEventListener('beforeprint',printReady);
-window.crewGetProject=()=>structuredClone(project);
-window.crewApplyProject=(incoming,keepPlace=false)=>{
- if(!validProject(incoming))throw Error('This workspace uses an unsupported project format. Your local draft is still open.');
- const next=upgradeProject(structuredClone(incoming)),index=project.sceneIndex,selected=project.selectedId;
- const locals=new Map(project.scenes.flatMap(s=>(s.audioAssets||[]).filter(a=>a.data).map(a=>[a.id,a])));
- let embedded=0;
- for(const s of next.scenes)if(s.audioAssets)s.audioAssets=s.audioAssets.map(a=>{
-   const local=locals.get(a.id);
-   if(a.localOnly && !a.data && local && local.duration===a.duration && embedded+local.data.length<=3*1024*1024){
-     embedded+=local.data.length;return {...local};
-   }
-   return a;
- });
- Sound.leave();Rehearsal.stop();project=next;
- if(keepPlace&&project.scenes[index]){project.sceneIndex=index;project.selectedId=selected;}
- if(!chosen())chooseFirst();
- render();save(false);
-};
-window.crewSaveBackup=downloadProject;
 if(!chosen())chooseFirst();
-Rehearsal.init();render();$('saved').textContent=storageIssue?'Use Download my project':restored?'Draft reopened':'Local draft';if(storageIssue)toast(storageIssue);
+Rehearsal.init();render();$('saved').textContent=storageIssue?'Use Download my project':restored?'Draft reopened':'Local draft';if(storageIssue)storageWarning(storageIssue);
 
 </script>
 <template id="parser-licenses"><pre>JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
