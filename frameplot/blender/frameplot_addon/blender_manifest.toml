@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "frameplot"
+version = "0.3.0"
+name = "FramePlot"
+tagline = "Build FramePlot scenes, send sets back, render animatics"
+maintainer = "Frameplot Studio"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read projects and phone takes, write sets and animatics"
