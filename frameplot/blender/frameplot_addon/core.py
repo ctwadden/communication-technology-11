@@ -195,6 +195,8 @@ def build_scene(project, index):
     s = project["scenes"][index]
     scale = num(project.get("scale"), DEFAULT_SCALE, .1, 10000)
     name = scene_name(project, index)
+    # Character models ride on their stand-ins; remember them so a rebuild puts them back.
+    riders = [ob for ob in bpy.data.objects if ob.get("frameplot_character_for")]
     coll, parts = fresh_collection(project.get("title", "Film"), name)
     bscene = bpy.context.scene
     starters = hide_starter_objects(bscene)
@@ -230,6 +232,14 @@ def build_scene(project, index):
         ob["frameplot_id"] = str(o.get("id", ""))
         if kind == "Actor":
             actors[ob] = o
+            for rider in riders:
+                if rider.get("frameplot_character_for") == label:
+                    k = rider.scale.copy()
+                    rider.parent = ob
+                    rider.matrix_parent_inverse.identity()
+                    rider.location, rider.rotation_euler, rider.scale = (0, 0, 0), (0, 0, 0), k
+                    ob.display_type = "WIRE"
+                    ob.hide_render = True
 
     for i, l in enumerate(s.get("lights") or []):
         label = str(l.get("label") or l.get("role") or "Light")[:50]
@@ -370,11 +380,11 @@ IMPORTERS = {".glb": "gltf", ".gltf": "gltf", ".fbx": "fbx", ".obj": "obj", ".us
              ".usdc": "usd", ".usdz": "usd", ".blend": "blend"}
 
 
-def add_location(path):
+def _import_file(path):
     path = Path(bpy.path.abspath(path))
     kind = IMPORTERS.get(path.suffix.lower())
     if not kind or not path.is_file():
-        raise ValueError("Choose a .glb, .gltf, .fbx, .obj, .usd/.usdz or .blend model.")
+        raise ValueError("Choose a .glb, .gltf, .fbx, .obj, .usd/.usdz, .blend model, or a .zip download.")
     before = set(bpy.data.objects)
     if kind == "gltf":
         bpy.ops.import_scene.gltf(filepath=str(path))
@@ -390,17 +400,105 @@ def add_location(path):
         for ob in dst.objects:
             if ob is not None:
                 bpy.context.scene.collection.objects.link(ob)
-    new = [ob for ob in bpy.data.objects if ob not in before]
+    return [ob for ob in bpy.data.objects if ob not in before]
+
+
+def _model_collection(name):
     root = bpy.data.collections.get(ROOT) or bpy.data.collections.new(ROOT)
     if ROOT not in bpy.context.scene.collection.children:
         bpy.context.scene.collection.children.link(root)
-    coll = bpy.data.collections.new("Location · " + path.stem[:40])
+    coll = bpy.data.collections.new(name[:60])
     root.children.link(coll)
-    for ob in new:
+    return coll
+
+
+def _move_to(objects, coll):
+    for ob in objects:
         for c in list(ob.users_collection):
             c.objects.unlink(ob)
         coll.objects.link(ob)
+
+
+def add_location(path):
+    new = _import_file(path)
+    _move_to(new, _model_collection("Location · " + Path(path).stem[:40]))
     return len(new)
+
+
+def _world_bounds(objects):
+    pts = [ob.matrix_world @ Vector(c) for ob in objects if ob.type == "MESH" for c in ob.bound_box]
+    if not pts:
+        return None
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    return lo, hi
+
+
+def fit_character(holder, actor):
+    """Stand the model where the stand-in stands, at the stand-in's height, and let it follow the stand-in's walk."""
+    bpy.context.view_layer.update()
+    bounds = _world_bounds(holder.children_recursive)
+    k = 1.0
+    if bounds:
+        lo, hi = bounds
+        k = (actor.dimensions.z or 1.7) / max(hi.z - lo.z, 1e-4)
+        base = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+        for ob in holder.children:          # holder is at the origin, so this moves the model's feet to it
+            ob.location = ob.location - base
+    holder.parent = actor
+    holder.matrix_parent_inverse.identity()
+    holder.location = (0, 0, 0)
+    holder.rotation_euler = (0, 0, 0)
+    holder.scale = (k, k, k)
+    actor.display_type = "WIRE"
+    actor.hide_render = True
+    holder["frameplot_character_for"] = actor.name.split(" · ", 1)[-1]
+
+
+def add_model(path, folder, use="LOCATION", actor=None, credit_in=None):
+    """Bring in a model (file or .zip download), place it, and record its credit. Returns (holder, credit)."""
+    from . import credits
+    path = Path(bpy.path.abspath(path))
+    folder = Path(bpy.path.abspath(folder or "")) if folder else None
+    lic = None
+    if path.suffix.lower() == ".zip":
+        if not folder or not (folder / "models").is_dir():
+            raise ValueError("Set up the film folder first, so the download can be unpacked into models.")
+        path, lic = credits.unpack(path, folder / "models")
+    elif (path.parent / "license.txt").is_file():
+        lic = path.parent / "license.txt"
+    credit = credits.credit_from_file(path, lic)
+    for k, v in (credit_in or {}).items():
+        if v:
+            credit[k] = v
+    if credit.get("source") and not credit.get("site"):
+        credit["site"] = credits.site_of(credit["source"])
+    new = _import_file(str(path))
+    if not new:
+        raise ValueError("The file had no objects in it.")
+    title = (credit.get("title") or path.stem)[:40]
+    word = {"LOCATION": "Location", "PROP": "Prop", "CHARACTER": "Character"}[use]
+    coll = _model_collection(f"{word} · {title}")
+    _move_to(new, coll)
+    holder = bpy.data.objects.new(f"{word} · {title}", None)
+    holder.empty_display_type = "PLAIN_AXES"
+    coll.objects.link(holder)
+    for ob in new:
+        if ob.parent is None:
+            ob.parent = holder
+    if use == "CHARACTER":
+        if actor is None:
+            raise ValueError("Select an actor stand-in first (an Actor · … object), then add the character.")
+        fit_character(holder, actor)
+        credit["used_as"] = "character for " + actor.name.split(" · ", 1)[-1]
+    elif use == "PROP":
+        holder.location = bpy.context.scene.cursor.location
+    credit["file"] = path.name
+    credit.setdefault("title", path.stem)
+    holder["frameplot_credit"] = json.dumps(credit)
+    if folder and folder.is_dir():
+        credits.add(folder, credit)
+    return holder, credit
 
 
 # ---------- send back to FramePlot ----------
@@ -418,6 +516,15 @@ def export_layout(filepath):
         scene.frame_set(keep_frame)
 
 
+def is_character(ob):
+    """True for parts of a character model riding on a stand-in (not set pieces)."""
+    while ob is not None:
+        if ob.get("frameplot_character_for"):
+            return True
+        ob = ob.parent
+    return False
+
+
 def _export_layout(scene, unit, filepath):
     graph = bpy.context.evaluated_depsgraph_get()
     result = {"format": "frameplot-blender", "version": 1, "units": "metres", "rotation_units": "radians",
@@ -426,7 +533,7 @@ def _export_layout(scene, unit, filepath):
     for original in scene.objects:
         if not original.visible_get() or original.type in {"EMPTY", "ARMATURE", "LIGHT_PROBE", "SPEAKER", "LATTICE"}:
             continue
-        if original.name.startswith(("Floor · ", "Ground · ")):
+        if original.name.startswith(("Floor · ", "Ground · ")) or is_character(original):
             continue
         obj = original.evaluated_get(graph)
         location, rotation, _ = obj.matrix_world.decompose()
@@ -452,6 +559,13 @@ def _export_layout(scene, unit, filepath):
             base["dimensions"] = [float(min(100, v * unit)) for v in obj.dimensions]
             result["objects"].append(base)
     result["skipped"] = skipped
+    found = {}
+    for ob in scene.objects:
+        if ob.get("frameplot_credit"):
+            c = json.loads(ob["frameplot_credit"])
+            found[c.get("file") or c.get("source")] = c       # one credit per model, newest wins
+    if found:
+        result["credits"] = list(found.values())
     Path(filepath).write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     return result
 
@@ -468,10 +582,12 @@ def send_set(folder, name):
     # The .glb holds the set itself: meshes only, no FramePlot stand-in actors, cameras or lights.
     cast = {ob for c in bpy.data.collections if c.name.startswith("Cast · ") for ob in c.objects}
     for ob in bpy.context.view_layer.objects:
-        ob.select_set(ob.type == "MESH" and ob.visible_get() and ob not in cast
+        ob.select_set(ob.type == "MESH" and ob.visible_get() and ob not in cast and not is_character(ob)
                       and not ob.name.startswith(("Floor · ", "Ground · ")))
-    bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", use_selection=True,
-                              export_cameras=False, export_lights=False, export_apply=True)
+    # The glTF exporter reads context.active_object, which a background or timer context may not have.
+    with bpy.context.temp_override(active_object=bpy.context.view_layer.objects.active):
+        bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", use_selection=True,
+                                  export_cameras=False, export_lights=False, export_apply=True)
     return layout, glb, result
 
 
@@ -896,7 +1012,7 @@ def send_to_jetset(folder, name, include_cast=True, texture="512"):
             keep = True
         elif (ob.type == "MESH" and ob.visible_get() and not ob.get("frameplot_track")
               and not ob.name.startswith(("Floor · ", "Ground · ", "Footage card · "))
-              and (include_cast or ob not in cast)):
+              and (include_cast or (ob not in cast and not is_character(ob)))):
             keep = True
             ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data   # after modifiers, as exported
             tris += sum(max(len(p.vertices) - 2, 0) for p in ev.polygons)

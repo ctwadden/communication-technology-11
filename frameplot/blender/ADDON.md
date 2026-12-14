@@ -1,13 +1,25 @@
-# FramePlot for Blender (add-on v0.3)
+# FramePlot for Blender (add-on v0.4)
 
 The add-on links a FramePlot plan to Blender. You plan the script and shots in FramePlot, build the scene in Blender, design the set, and watch it all play as an animatic. Every file stays in one film folder.
 
 **You need:** Blender 4.2 or newer, on a Mac or PC (Blender doesn't run on Chromebooks). Google Drive for desktop is the easiest way to keep the film folder in Drive.
 
 ## Install (once per computer)
-1. Download `frameplot-0.3.2.zip`. Keep a copy in the film folder's `plugins` folder.
+1. Download `frameplot-0.4.0.zip`. Keep a copy in the film folder's `plugins` folder.
 2. In Blender, go to **Edit › Preferences › Get Extensions**, open the **⌄** menu (top right), choose **Install from Disk…** and pick the zip.
 3. In the 3D Viewport, press **N** and open the **FramePlot** tab.
+
+Installing also adds:
+- **File › New › FramePlot Film**: a template that starts empty (no cube, camera or light), in metres, 24 fps, 1920 × 1080, with tabs for **Set design**, **Characters**, **Modeling**, **Look and light** and **Animatic**.
+- **Open in Blender** links. On Windows this is set up automatically for the signed-in user (no admin rights). The add-on is installed per Windows account, so each student account installs it once. On a Mac, open **Edit › Preferences › Add-ons › FramePlot** and click **Set up Open in Blender** (it adds a small *FramePlot Link* app to your Applications folder).
+
+## Open in Blender (from FramePlot)
+1. In FramePlot, open **Virtual production ▾** and click **Open in Blender**.
+2. FramePlot downloads your project (keep it for Drive as usual) and asks the computer to open Blender. The first time, Chrome asks whether to open the link. Tick **Always allow**.
+3. Blender opens the **FramePlot Film** template, makes the film's folder (Google Drive › My Drive › FramePlot › *film title* if Google Drive for desktop is installed, otherwise Documents › FramePlot), saves the plan into it, builds the scene and saves *film title*.blend.
+4. The next time, it opens that same .blend and rebuilds only the FramePlot part. Your set models and characters are kept.
+
+The plan travels inside the link (compressed, without sound or pictures), so Blender doesn't have to search Downloads. A very large plan falls back to the newest matching download. Change the films folder in the add-on's preferences.
 
 ## The film folder
 One folder per film, for example `Google Drive › FramePlot › On Air`. Clicking **Set up film folder** adds these subfolders:
@@ -48,7 +60,11 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
 
    **Build scene** again after you change the plan in FramePlot. It replaces the old build and never makes duplicates.
 3. **Design the set:**
-   - **Add location model** brings in a model from `models` (.glb, .fbx, .obj, .usdz or .blend). Line its floor up with the stand-ins.
+   - **Add model (Sketchfab, Fab…)** brings in a model you downloaded: a .zip straight from the site, or a .glb, .gltf, .fbx, .obj, .usdz or .blend file. Choose what it's for:
+     - **Set / location**: the place the scene happens. Line its floor up with the stand-ins.
+     - **Character**: first click an actor stand-in (for example *Actor · Sam*). The model stands where the stand-in stands, at its height, and walks with it. The stand-in becomes a wireframe and stays out of renders. **Build scene** again keeps the character on its stand-in.
+     - **Prop**: placed at the 3D cursor.
+     Zips are unpacked into `models`. **Credits are automatic:** Sketchfab downloads carry their title, author, licence and link, and the add-on writes them into `exports/credits.md` (and `credits.json`). For Fab and other sites, paste the model page's link, the author and the licence in the boxes on the right of the file window. A model without them is marked **Credit needed** in `credits.md` and in the panel. Credits also go back to FramePlot with **Send set to FramePlot**.
    - **Send set to Jetset** saves `<scene> - jetset.usdz` in `models`, ready for Lightcraft Jetset's AR view on an iPhone. It holds the set and (by default) the stand-in actors, small textures, and no cameras or lights. It also adds floor markers that Jetset calls **scene locators**: `sceneloc_set_centre`, plus one for each FramePlot camera (for example `sceneloc_S01_Booth_master`), placed where the camera stands and facing where it looks. In Jetset, set the origin on the floor where the operator stands, pick that shot's locator, and the planned set appears around you. To get the file onto the phone, use Autoshot's **Push USDZ to Jetset** while Jetset is open. Your own empties named `sceneloc_…` (no spaces) are sent too. Keep files well under 100 MB; the add-on warns about big files and over a million triangles.
    - **Send set to FramePlot** saves `<scene>.glb` and `<scene>.layout.json` into `models`. In FramePlot, open **Virtual production ▾ › Import Blender layout** and choose the `.layout.json`. Your moved cameras, lights and set pieces come back into the plan.
 4. **See it:** press Play or scrub the timeline. The FramePlot panel shows what's on screen right now: the shot, the beat ("Beat 4 of 5"), the script line and how far into the shot you are. Use it to rehearse and time the action, such as a fight. Then pick **Quick (shapes)** (fast; our 17-second test took about 30 seconds) or **Lit (EEVEE)** (slower, uses the scene's lights), and click **Render animatic**. Every shot plays in order through its camera. With **Script under the picture** on, a bar below the picture shows the shot and lens, the beat happening now, and a clock (film time, and which second of the shot). Nothing covers the picture. Turn it off for a clean version. The .mp4 is saved in `previs`. A shot's beats share its time evenly.

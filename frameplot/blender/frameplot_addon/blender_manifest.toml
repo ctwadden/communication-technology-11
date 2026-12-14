@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "frameplot"
-version = "0.3.2"
+version = "0.4.0"
 name = "FramePlot"
 tagline = "Build FramePlot scenes, send sets back, render animatics"
 maintainer = "Frameplot Studio"
@@ -12,4 +12,4 @@ blender_version_min = "4.2.0"
 license = ["SPDX:GPL-3.0-or-later"]
 
 [permissions]
-files = "Read projects and phone takes, write sets and animatics"
+files = "Read plans and downloads, write sets, credits and the template"
