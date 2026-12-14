@@ -241,6 +241,7 @@ def build_scene(project, index):
     bscene.render.resolution_x, bscene.render.resolution_y = 1920, 1080
     frame = 1
     captions = []
+    timeline = []
     first_cam = None
     for n, sh in enumerate(s.get("shots") or [], start=1):
         label = str(sh.get("label") or f"Shot {n}")[:50]
@@ -271,6 +272,16 @@ def build_scene(project, index):
         first_cam = first_cam or cam
         captions.append([frame, frame + length - 1,
                          f"S{n:02d} {label} · {framing} {data.lens:g} mm" + (f" — {beat_text(s, sh)}" if beat_text(s, sh) else "")])
+        # One timeline piece per beat: a shot's beats share its time evenly, in script order.
+        shot_beats = sorted(b for b in (sh.get("beats") or []) if isinstance(b, int) and 1 <= b <= len(s.get("beats") or []))
+        pieces = shot_beats or [None]
+        for k, b in enumerate(pieces):
+            a = frame + round(k * length / len(pieces))
+            z_end = frame + round((k + 1) * length / len(pieces)) - 1
+            timeline.append({"start": a, "end": z_end, "shot_start": frame, "shot_end": frame + length - 1,
+                             "shot": f"S{n:02d}", "label": label, "framing": framing, "lens": round(data.lens),
+                             "beat": b, "beats": len(s.get("beats") or []),
+                             "text": beat_text(s, {"beats": [b]}) if b else ""})
         # Actors that walk on a beat this shot covers move during this shot.
         for ob, o in actors.items():
             if o.get("route") and o.get("beat") in (sh.get("beats") or []) and "frameplot_walk" not in ob:
@@ -290,10 +301,34 @@ def build_scene(project, index):
     if first_cam:
         bscene.camera = first_cam
     bscene["frameplot_captions"] = json.dumps(captions)
+    bscene["frameplot_timeline"] = json.dumps(timeline)
     bscene["frameplot_film"] = str(project.get("title") or "Film")[:60]
     bscene["frameplot_scene"] = name
     return {"objects": len(s.get("objects") or []), "shots": len(captions), "lights": len(s.get("lights") or []),
             "seconds": round((frame - 1) / FPS, 1)}
+
+
+def timeline(scene):
+    try:
+        return json.loads(scene.get("frameplot_timeline", "[]"))
+    except ValueError:
+        return []
+
+
+def clock(frames, fps=FPS):
+    s = max(0, frames) / fps
+    return f"{int(s // 60)}:{s % 60:04.1f}"
+
+
+def now_playing(scene, frame=None):
+    """What's on screen at this frame: the shot, the beat and how far into the shot we are."""
+    f = scene.frame_current if frame is None else frame
+    for p in timeline(scene):
+        if p["start"] <= f <= p["end"]:
+            shot_secs = (p["shot_end"] - p["shot_start"] + 1) / FPS
+            return {**p, "in_shot": (f - p["shot_start"]) / FPS, "shot_secs": shot_secs,
+                    "film": clock(f - scene.frame_start)}
+    return None
 
 
 def update_caption(scene):
@@ -424,8 +459,11 @@ def set_video_output(render, path):
     render.filepath = str(path)
 
 
-def prepare_animatic(folder, engine="BLENDER_WORKBENCH", quick=True):
+def prepare_animatic(folder, engine="BLENDER_WORKBENCH", quick=True, script=True):
+    """Set up the animatic. Returns (output path, the layout scene to render)."""
     scene = bpy.context.scene
+    if scene.get("frameplot_sheet_of"):
+        scene = bpy.data.scenes.get(scene["frameplot_sheet_of"], scene)
     if "frameplot_captions" not in scene:
         raise ValueError("Build a FramePlot scene first.")
     folder = Path(bpy.path.abspath(folder or ""))
@@ -443,18 +481,87 @@ def prepare_animatic(folder, engine="BLENDER_WORKBENCH", quick=True):
         shading.color_type = "TEXTURE"
         shading.show_shadows = True
     r.resolution_percentage = 50 if quick else 100
-    r.use_stamp = True
-    for flag in ("date", "time", "render_time", "frame", "frame_range", "memory", "hostname", "camera",
-                 "lens", "scene", "marker", "filename", "sequencer_strip"):
-        if hasattr(r, "use_stamp_" + flag):
-            setattr(r, "use_stamp_" + flag, False)
-    r.use_stamp_note = True
-    r.stamp_font_size = 22 if quick else 32
-    r.stamp_foreground = (1, 1, 1, 1)
-    r.stamp_background = (0, 0, 0, .7)
-    set_video_output(r, out)
-    update_caption(scene)
-    return out
+    r.use_stamp = False          # nothing is printed over the picture
+    sheet = animatic_sheet(scene, script)
+    sheet.render.resolution_percentage = r.resolution_percentage
+    # the picture is rendered at the same size, so the layout must not shrink it a second time
+    pic = sheet.sequence_editor.strips["Picture"]
+    pic.transform.scale_x = pic.transform.scale_y = 100 / r.resolution_percentage
+    set_video_output(sheet.render, out)
+    return out, sheet
+
+
+SHEET_PREFIX = "Animatic · "
+BAR = .2   # the script bar under the picture, as a share of the picture's height
+
+
+def _text(strips, name, text, start, end, channel, x, y, size, colour=(1, 1, 1, 1), anchor="LEFT", wrap=.96):
+    t = strips.new_effect(name=name[:60], type="TEXT", channel=channel, frame_start=start, length=max(1, end - start + 1))
+    t.text = text
+    t.font_size = size
+    t.color = colour
+    t.location = (x, y)
+    t.anchor_x, t.anchor_y = anchor, "TOP"
+    if hasattr(t, "alignment_x"):
+        t.alignment_x = anchor
+    t.wrap_width = wrap
+    t.use_shadow = False
+    return t
+
+
+def animatic_sheet(scene, script=True):
+    """A second scene that lays out the animatic: the picture on top and, if script is on, a bar under it
+    with the shot, the beat happening now and a clock. Nothing covers the picture."""
+    name = SHEET_PREFIX + scene.name
+    sheet = bpy.data.scenes.get(name) or bpy.data.scenes.new(name)
+    sheet["frameplot_sheet_of"] = scene.name
+    ed = sheet.sequence_editor_create()
+    for s in list(ed.strips):
+        ed.strips.remove(s)
+    w, h = scene.render.resolution_x, scene.render.resolution_y
+    bar = round(h * BAR) if script else 0
+    sheet.render.resolution_x, sheet.render.resolution_y = w, h + bar
+    sheet.render.fps, sheet.render.fps_base = scene.render.fps, scene.render.fps_base
+    sheet.frame_start, sheet.frame_end = scene.frame_start, scene.frame_end
+    sheet.render.use_sequencer = True
+    sheet.render.use_stamp = False
+    pic = ed.strips.new_scene(name="Picture", scene=scene, channel=1, frame_start=scene.frame_start)
+    pic.transform.offset_y = bar / 2
+    if not script:
+        return sheet
+    pieces = timeline(scene)
+    if not pieces:  # built before the bar existed: one line per shot
+        pieces = [{"start": a, "end": b, "shot_start": a, "shot_end": b, "shot": "", "label": t, "framing": "",
+                   "lens": 0, "beat": None, "beats": 0, "text": ""}
+                  for a, b, t in json.loads(scene.get("frameplot_captions", "[]"))]
+    H = h + bar
+    top = bar / H                      # the bar runs from 0 (bottom) to top
+    small, big = max(10, round(H * .028)), max(12, round(H * .042))
+    grey = (.75, .78, .8, 1)
+    pad = .015
+    shots = {}
+    for i, p in enumerate(pieces):
+        shots.setdefault(p["shot_start"], p)
+        head = f"Beat {p['beat']} of {p['beats']}" if p.get("beat") else "No beat linked"
+        line = f"{head}:  {p['text']}" if p.get("text") else head
+        _text(ed.strips, f"Beat {i}", line, p["start"], p["end"], 3, pad, top - .36 * top, big)
+    for start, p in shots.items():
+        framing = p["framing"] if p["framing"].lower() != p["label"].lower() else ""
+        about = " · ".join(x for x in (p["shot"], p["label"], framing, f"{p['lens']} mm" if p["lens"] else "") if x)
+        _text(ed.strips, f"Shot {p['shot']}", about, start, p["shot_end"], 2, pad, top - .08 * top, small, grey)
+        # the clock: whole film time and seconds into this shot, one strip per second
+        sec = 0
+        f = start
+        total = (p["shot_end"] - start + 1) / FPS
+        while f <= p["shot_end"]:
+            g = min(p["shot_end"], f + round(scene.render.fps) - 1)
+            whole = int((f - scene.frame_start) / FPS)
+            _text(ed.strips, f"Clock {start}-{sec}",
+                  f"{whole // 60}:{whole % 60:02d}  ·  shot second {sec + 1} of {math.ceil(total)}",
+                  f, g, 4, 1 - pad, top - .08 * top, small, grey, anchor="RIGHT", wrap=.4)
+            sec += 1
+            f = g + 1
+    return sheet
 
 
 # ---------- phone camera tracks (Autoshot export.json) ----------
@@ -546,6 +653,10 @@ def import_phone_track(path, card=True):
     for child in home.collection.children:
         if child.name != TRACK_ROOT:
             scene.collection.children.link(child)
+    # Models imported straight into the top collection (File > Import puts them there) must show up in the take too.
+    for ob in home.collection.objects:
+        if not ob.get("frameplot_track") and ob.name not in scene.collection.objects:
+            scene.collection.objects.link(ob)
     scene.world = home.world
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "STUDIO"

@@ -2,16 +2,18 @@
 bl_info = {
     "name": "FramePlot",
     "author": "Frameplot Studio",
-    "version": (0, 3, 0),
+    "version": (0, 3, 1),
     "blender": (4, 2, 0),
     "location": "3D Viewport › Sidebar (N) › FramePlot",
     "description": "Build a FramePlot scene in Blender, send the set back, render an animatic, bring phone takes in",
     "category": "Import-Export",
 }
 
+import textwrap
+
 import bpy
 from bpy.app.handlers import persistent
-from bpy.props import EnumProperty, PointerProperty, StringProperty
+from bpy.props import BoolProperty, EnumProperty, PointerProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
 from . import core
@@ -41,6 +43,9 @@ class FramePlotSettings(bpy.types.PropertyGroup):
         ("BLENDER_WORKBENCH", "Quick (shapes)", "Fast grey-shaded animatic"),
         ("BLENDER_EEVEE", "Lit (EEVEE)", "Slower, uses the scene's lights"),
     ])
+    show_script: BoolProperty(name="Script under the picture", default=True,
+                              description="Add a bar under the animatic with the shot, the beat happening now and a "
+                                          "clock. Turn off for a clean picture")
 
 
 def settings(context):
@@ -146,11 +151,11 @@ class FRAMEPLOT_OT_animatic(bpy.types.Operator):
     def execute(self, context):
         st = settings(context)
         try:
-            out = core.prepare_animatic(st.folder, st.engine)
+            out, sheet = core.prepare_animatic(st.folder, st.engine, script=st.show_script)
         except ValueError as err:
             self.report({"ERROR"}, str(err))
             return {"CANCELLED"}
-        bpy.ops.render.render("INVOKE_DEFAULT", animation=True)
+        bpy.ops.render.render("INVOKE_DEFAULT", animation=True, scene=sheet.name)
         self.report({"INFO"}, "Rendering to " + out.name)
         return {"FINISHED"}
 
@@ -266,7 +271,20 @@ class FRAMEPLOT_PT_panel(bpy.types.Panel):
         col.operator("frameplot.send_to_jetset", icon="EXPORT")
         col.separator()
         col.label(text="4. See it")
+        now = core.now_playing(context.scene)
+        box = col.box()
+        if now:
+            box.label(text=f"{now['shot']} {now['label']} · {now['lens']} mm", icon="VIEW_CAMERA")
+            box.label(text=(f"Beat {now['beat']} of {now['beats']}" if now.get("beat") else "No beat linked")
+                      + f"  ·  {now['in_shot']:.1f} of {now['shot_secs']:g} s")
+            for row in textwrap.wrap(now.get("text") or "", 34)[:4]:
+                box.label(text=row)
+        elif "frameplot_captions" in context.scene:
+            box.label(text="Click Build scene again to see beats here", icon="INFO")
+        else:
+            box.label(text="Build a scene, then play or scrub", icon="INFO")
         col.prop(st, "engine", text="")
+        col.prop(st, "show_script")
         col.operator("frameplot.render_animatic", icon="RENDER_ANIMATION")
         col.separator()
         col.label(text="5. After the shoot")
@@ -277,6 +295,13 @@ class FRAMEPLOT_PT_panel(bpy.types.Panel):
 @persistent
 def _caption(scene, depsgraph=None):
     core.update_caption(scene)
+    # keep the "now playing" box in step while the timeline plays or is scrubbed
+    for window in getattr(bpy.context.window_manager, "windows", []):
+        for area in window.screen.areas:
+            if area.type == "VIEW_3D":
+                for region in area.regions:
+                    if region.type == "UI":
+                        region.tag_redraw()
 
 
 CLASSES = (FramePlotSettings, FRAMEPLOT_OT_setup, FRAMEPLOT_OT_find, FRAMEPLOT_OT_build,

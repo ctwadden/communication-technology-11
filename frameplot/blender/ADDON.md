@@ -5,7 +5,7 @@ The add-on links a FramePlot plan to Blender. You plan the script and shots in F
 **You need:** Blender 4.2 or newer, on a Mac or PC (Blender doesn't run on Chromebooks). Google Drive for desktop is the easiest way to keep the film folder in Drive.
 
 ## Install (once per computer)
-1. Download `frameplot-0.3.0.zip`. Keep a copy in the film folder's `plugins` folder.
+1. Download `frameplot-0.3.1.zip`. Keep a copy in the film folder's `plugins` folder.
 2. In Blender, go to **Edit › Preferences › Get Extensions**, open the **⌄** menu (top right), choose **Install from Disk…** and pick the zip.
 3. In the 3D Viewport, press **N** and open the **FramePlot** tab.
 
@@ -28,7 +28,7 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
 
 | File | What it does | Who installs it |
 |---|---|---|
-| `frameplot-0.3.0.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
+| `frameplot-0.3.1.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
 | `learning_studio_vp-0.41.0-mac.zip` (Mac) or the PC build | Learning Studio VP ("Genesis"): Fall for the power throw, Throw Saber, Slice | Teacher, as its own guide says |
 | `PewPew` (the copy with the macOS path fix) | Blaster bolts, flashes and scorches | Teacher (Add-ons › Install from Disk) |
 
@@ -51,7 +51,7 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
    - **Add location model** brings in a model from `models` (.glb, .fbx, .obj, .usdz or .blend). Line its floor up with the stand-ins.
    - **Send set to Jetset** saves `<scene> - jetset.usdz` in `models`, ready for Lightcraft Jetset's AR view on an iPhone. It holds the set and (by default) the stand-in actors, small textures, and no cameras or lights. It also adds floor markers that Jetset calls **scene locators**: `sceneloc_set_centre`, plus one for each FramePlot camera (for example `sceneloc_S01_Booth_master`), placed where the camera stands and facing where it looks. In Jetset, set the origin on the floor where the operator stands, pick that shot's locator, and the planned set appears around you. To get the file onto the phone, use Autoshot's **Push USDZ to Jetset** while Jetset is open. Your own empties named `sceneloc_…` (no spaces) are sent too. Keep files well under 100 MB; the add-on warns about big files and over a million triangles.
    - **Send set to FramePlot** saves `<scene>.glb` and `<scene>.layout.json` into `models`. In FramePlot, open **Virtual production ▾ › Import Blender layout** and choose the `.layout.json`. Your moved cameras, lights and set pieces come back into the plan.
-4. **See it:** pick **Quick (shapes)** or **Lit (EEVEE)**, then click **Render animatic**. Blender plays every shot in order through its camera, with the shot name, lens and script line on screen. The result is saved as an .mp4 in `previs`.
+4. **See it:** press Play or scrub the timeline. The FramePlot panel shows what's on screen right now: the shot, the beat ("Beat 4 of 5"), the script line and how far into the shot you are. Use it to rehearse and time the action, such as a fight. Then pick **Quick (shapes)** (fast; our 17-second test took about 30 seconds) or **Lit (EEVEE)** (slower, uses the scene's lights), and click **Render animatic**. Every shot plays in order through its camera. With **Script under the picture** on, a bar below the picture shows the shot and lens, the beat happening now, and a clock (film time, and which second of the shot). Nothing covers the picture. Turn it off for a clean version. The .mp4 is saved in `previs`. A shot's beats share its time evenly.
 
 5. **After the shoot (phone takes):** film with Jetset on an iPhone, process the take in Lightcraft's Autoshot app, and save the take's folder (with its `export.json` and video) in `footage`.
    - **Import phone take** and choose the `export.json`. It opens a new Blender scene called **Take · name** that shares your set. The phone's real camera moves through it, with its lens and the footage behind it. Your animatic scene isn't changed.
