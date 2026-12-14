@@ -170,6 +170,26 @@ def fresh_collection(project_title, name):
 
 # ---------- build ----------
 
+# Blender's File > New > General objects, where Blender puts them.
+STARTER = {"Cube": ("MESH", (0, 0, 0)), "Camera": ("CAMERA", (7.3589, -6.9258, 4.9583)), "Light": ("LIGHT", (4.0762, 1.0055, 5.9039))}
+
+
+def hide_starter_objects(scene):
+    """Hide the starter cube, camera and light if they are still where Blender put them.
+    They block shots and would be sent to FramePlot and Jetset. Hidden, not deleted: Alt+H brings them back."""
+    hidden = []
+    for name, (kind, where) in STARTER.items():
+        ob = scene.objects.get(name)
+        if not ob or ob.type != kind or ob.get("frameplot") or (ob.location - Vector(where)).length > .01:
+            continue
+        if kind == "MESH" and (len(ob.data.vertices) != 8 or abs(max(ob.dimensions) - 2) > .01):
+            continue
+        ob.hide_set(True)
+        ob.hide_render = True
+        hidden.append(name)
+    return hidden
+
+
 def build_scene(project, index):
     """Make stand-ins, a camera per shot, lights and an animatic timeline for one FramePlot scene."""
     s = project["scenes"][index]
@@ -177,6 +197,7 @@ def build_scene(project, index):
     name = scene_name(project, index)
     coll, parts = fresh_collection(project.get("title", "Film"), name)
     bscene = bpy.context.scene
+    starters = hide_starter_objects(bscene)
 
     # Floor the size of the plan.
     import bmesh
@@ -305,7 +326,7 @@ def build_scene(project, index):
     bscene["frameplot_film"] = str(project.get("title") or "Film")[:60]
     bscene["frameplot_scene"] = name
     return {"objects": len(s.get("objects") or []), "shots": len(captions), "lights": len(s.get("lights") or []),
-            "seconds": round((frame - 1) / FPS, 1)}
+            "seconds": round((frame - 1) / FPS, 1), "hidden": starters}
 
 
 def timeline(scene):
@@ -388,6 +409,16 @@ def export_layout(filepath):
     """Same layout format as export_frameplot.py, read by FramePlot's Import Blender layout."""
     scene = bpy.context.scene
     unit = scene.unit_settings.scale_length or 1.0
+    # Positions at the first frame: actors on their start marks, cameras where each shot begins.
+    keep_frame = scene.frame_current
+    scene.frame_set(scene.frame_start)
+    try:
+        return _export_layout(scene, unit, filepath)
+    finally:
+        scene.frame_set(keep_frame)
+
+
+def _export_layout(scene, unit, filepath):
     graph = bpy.context.evaluated_depsgraph_get()
     result = {"format": "frameplot-blender", "version": 1, "units": "metres", "rotation_units": "radians",
               "cameras": [], "lights": [], "objects": []}

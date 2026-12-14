@@ -2,7 +2,7 @@
 bl_info = {
     "name": "FramePlot",
     "author": "Frameplot Studio",
-    "version": (0, 3, 1),
+    "version": (0, 3, 2),
     "blender": (4, 2, 0),
     "location": "3D Viewport › Sidebar (N) › FramePlot",
     "description": "Build a FramePlot scene in Blender, send the set back, render an animatic, bring phone takes in",
@@ -100,7 +100,8 @@ class FRAMEPLOT_OT_build(bpy.types.Operator):
         except (ValueError, IndexError, OSError) as err:
             self.report({"ERROR"}, str(err))
             return {"CANCELLED"}
-        self.report({"INFO"}, f"Built {info['shots']} shots, {info['objects']} set items, {info['lights']} lights · {info['seconds']} s")
+        extra = " Hid Blender's starter " + ", ".join(n.lower() for n in info["hidden"]) + " (Alt+H shows them)." if info.get("hidden") else ""
+        self.report({"INFO"}, f"Built {info['shots']} shots, {info['objects']} set items, {info['lights']} lights · {info['seconds']} s." + extra)
         return {"FINISHED"}
 
 

@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "frameplot"
-version = "0.3.1"
+version = "0.3.2"
 name = "FramePlot"
 tagline = "Build FramePlot scenes, send sets back, render animatics"
 maintainer = "Frameplot Studio"

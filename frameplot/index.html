@@ -2792,10 +2792,13 @@ window.Rehearsal=(()=>{
         if(!best||score<best.score)best={x,y,score};
       }
       Object.assign(shot,{x:best.x,y:best.y,endX:best.x,endY:best.y,movement:'Locked',direction:'',framing:'Close-up',waypoints:[]});
+      // A close-up is about 0.9 m of the scene across the frame (head and shoulders): pick the lens from the real distance.
+      const dist=Math.hypot(best.x-end.x,best.y-end.y)*(project.scale||12)/800;
+      shot.lens=Math.round(Math.max(35,Math.min(135,Spatial.sensorWidth(shot)*dist/.9)));
       if(actor.route)setStage(shot,'end');
     }
     shot.angle=Math.round(Math.atan2(target.y-shot.y,target.x-shot.x)*180/Math.PI);
-    editData(true);$(action)?.focus();toast(action==='truckActor'?'Camera path aligned with '+actor.label+'.':'Close-up framed on '+actor.label+'.');
+    editData(true);$(action)?.focus();toast(action==='truckActor'?'Camera path aligned with '+actor.label+'.':'Close-up framed on '+actor.label+' with a '+shot.lens+' mm lens.');
   }
 
   function sceneSeconds(){
@@ -3073,25 +3076,40 @@ const Spatial = (()=>{
   const pos=o=>[400+(o.location[0]-cx)*800/scale,237.5+(-o.location[1]-cy)*800/scale];
   const deg=r=>clamp(r*180/Math.PI,-360,360);
   const direction=o=>{const [x,y,z]=o.rotation;return [-Math.cos(z)*Math.sin(y)*Math.cos(x)-Math.sin(z)*Math.sin(x),-Math.sin(z)*Math.sin(y)*Math.cos(x)+Math.cos(z)*Math.sin(x),-Math.cos(y)*Math.cos(x)];};
-  const shots=data.cameras.map(o=>{if(!Number.isFinite(o.lens)||o.lens<1||o.lens>1000||!Number.isFinite(o.sensor_width)||o.sensor_width<1||o.sensor_width>100||o.location[2]<0||o.location[2]>100)throw Error('Camera lens, sensor or height is outside the supported range.');const [x,y]=pos(o),f=direction(o),eq=o.lens*36/o.sensor_width,framing=eq<=28?'Wide':eq<=45?'Full':eq<=70?'Medium':eq<=110?'Close-up':'Extreme close-up';return shot(makeShot(o.name,x,y,deg(Math.atan2(-f[1],f[0])),framing,[],'Imported from Blender',{camH:o.location[2],tilt:deg(Math.atan2(f[2],Math.hypot(f[0],f[1]))),lens:o.lens,sensor:'Super 35',sensorWidth:o.sensor_width}));});
-  const objects=data.objects.map(o=>{const dims=o.dimensions||[.3,.3,.3],[x,y]=pos(o);return object(makeObject(dims[2]>=1.4&&dims[2]<=2.1&&dims[0]<=.8&&dims[1]<=.8?'Actor':Math.max(...dims)>1?'Furniture':'Prop',o.name,x,y,{angle:-deg(o.rotation[2]),w:Math.max(.01,dims[0]),d:Math.max(.01,dims[1]),h:Math.max(.01,dims[2]),z:clamp(o.location[2]-dims[2]/2,-100,100)}));});
+  const shots=data.cameras.map(o=>{if(!Number.isFinite(o.lens)||o.lens<1||o.lens>1000||!Number.isFinite(o.sensor_width)||o.sensor_width<1||o.sensor_width>100||o.location[2]<0||o.location[2]>100)throw Error('Camera lens, sensor or height is outside the supported range.');const [x,y]=pos(o),f=direction(o),eq=o.lens*36/o.sensor_width,framing=eq<=28?'Wide':eq<=45?'Full':eq<=70?'Medium':eq<=110?'Close-up':'Extreme close-up';return shot(makeShot(o.name.replace(/^S\d+\s*·\s*/,'')||o.name,x,y,deg(Math.atan2(-f[1],f[0])),framing,[],'Imported from Blender',{camH:o.location[2],tilt:deg(Math.atan2(f[2],Math.hypot(f[0],f[1]))),lens:o.lens,sensor:'Super 35',sensorWidth:o.sensor_width}));});
+  const objects=data.objects.map(o=>{const dims=o.dimensions||[.3,.3,.3],[x,y]=pos(o);const tag=o.name.match(/^([A-Za-z]+) · (.+)$/),known=!!tag&&TYPES.includes(tag[1]);return object(makeObject(known?tag[1]:dims[2]>=1.4&&dims[2]<=2.1&&dims[0]<=.8&&dims[1]<=.8?'Actor':Math.max(...dims)>1?'Furniture':'Prop',known?tag[2]:o.name,x,y,{angle:-deg(o.rotation[2]),w:Math.max(.01,dims[0]),d:Math.max(.01,dims[1]),h:Math.max(.01,dims[2]),z:clamp(o.location[2]-dims[2]/2,-100,100)}));});
   const lights=data.lights.map((o,i)=>{const [x,y]=pos(o),f=direction(o),rgb=o.color||[1,1,1];if(!Array.isArray(rgb)||rgb.length!==3||!rgb.every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!Number.isFinite(o.power)||o.power<0||o.power>1e9||o.location[2]<0||o.location[2]>100)throw Error('Light colour, power or height is invalid.');
    if(o.spot_size!==undefined&&(!Number.isFinite(o.spot_size)||o.spot_size<=0||o.spot_size>180))throw Error('Invalid spot angle.');
-   const name=o.name.match(/key|fill|back|rim|practical/i)?.[0].toLowerCase(),roles={key:'Key',fill:'Fill',back:'Back',rim:'Back',practical:'Practical'},role=o.type==='SUN'?'Background':roles[name]||['Key','Fill','Back'][Math.min(i,2)],fixture=({AREA:'Softbox',SPOT:'Spotlight',POINT:'LED panel',SUN:'Window'})[o.type]||'LED panel',distance=f[2]<-.0001?o.location[2]/-f[2]:3/Math.max(.0001,Math.hypot(f[0],f[1]));
-   const l=Lighting.build(role,o.name,mark(x,60,740),mark(y,55,420),mark(x+f[0]*distance*800/scale,35,765),mark(y-f[1]*distance*800/scale,34,446),clamp(Math.round(25*Math.log10(o.power+1)),5,100),mark(o.spot_size??40,10,90),'blenderType: '+o.type+'; blenderPower: '+o.power,fixture,heightBucket(o.location[2]));l.tone=rgb[0]>rgb[2]*1.15?'Warm':rgb[2]>rgb[0]*1.15?'Cool':'Neutral';return l;
+   const name=o.name.match(/key|fill|back|rim|practical/i)?.[0].toLowerCase(),roles={key:'Key',fill:'Fill',back:'Back',rim:'Back',practical:'Practical'},lt=o.name.match(/^(Key|Fill|Back|Background|Practical) · (.+)$/),role=lt?lt[1]:o.type==='SUN'?'Background':roles[name]||['Key','Fill','Back'][Math.min(i,2)],fixture=({AREA:'Softbox',SPOT:'Spotlight',POINT:'LED panel',SUN:'Window'})[o.type]||'LED panel',distance=f[2]<-.0001?o.location[2]/-f[2]:3/Math.max(.0001,Math.hypot(f[0],f[1]));
+   const l=Lighting.build(role,lt?lt[2]:o.name,mark(x,60,740),mark(y,55,420),mark(x+f[0]*distance*800/scale,35,765),mark(y-f[1]*distance*800/scale,34,446),clamp(Math.round(25*Math.log10(o.power+1)),5,100),mark(o.spot_size??40,10,90),'blenderType: '+o.type+'; blenderPower: '+o.power,fixture,heightBucket(o.location[2]));l.tone=rgb[0]>rgb[2]*1.15?'Warm':rgb[2]>rgb[0]*1.15?'Cool':'Neutral';return l;
   });
   return {scale,shots,objects,lights};
  }
  function resize(o,ratio){for(const pair of [['x','y'],['endX','endY'],['aimX','aimY']]){if(o[pair[0]]===undefined)continue;o[pair[0]]=mark(400+(o[pair[0]]-400)*ratio,pair[0]==='aimX'?35:60,pair[0]==='aimX'?765:740);o[pair[1]]=mark(237.5+(o[pair[1]]-237.5)*ratio,pair[1]==='aimY'?34:55,pair[1]==='aimY'?446:420);}for(const p of o.waypoints||[]){p.x=400+(p.x-400)*ratio;p.y=237.5+(p.y-237.5)*ratio;}}
  function initImport(){const btn=document.createElement('button');btn.textContent='Import Blender layout (.json)';btn.setAttribute('aria-describedby','blenderHelp');const disclosure=document.createElement('details');disclosure.innerHTML='<summary>Virtual production ▾</summary>';$('openBtn').parentElement.after(disclosure);disclosure.append(btn);const help=document.createElement('p');help.id='blenderHelp';help.className='insHelp';help.textContent='Open a local Blender JSON layout. Review its items before adding or replacing.';btn.after(help);const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true;btn.after(input);btn.onclick=()=>input.click();
-  const dialog=document.createElement('dialog');dialog.innerHTML='<form method="dialog"><h2>Import Blender layout</h2><p id="blenderSummary"></p><ul id="blenderPreview"></ul><p>Replace changes only this scene. Add keeps its items. Other scenes stay in this project. Save a copy first if needed.</p><button value="cancel" autofocus>Cancel</button><button value="add">Add to this scene</button><button value="replace">Replace this scene</button></form>';document.body.append(dialog);
+  const dialog=document.createElement('dialog');dialog.innerHTML='<form method="dialog"><h2>Import Blender layout</h2><p id="blenderSummary"></p><ul id="blenderPreview"></ul><p>Replace moves this scene’s shots, actors and lights to where Blender has them. Items with the same name keep their script beats, notes, routes and shoot status. Items not in the layout are removed. Add puts the layout beside what is already here. Other scenes don’t change. Save a copy first if needed.</p><button value="cancel" autofocus>Cancel</button><button value="add">Add to this scene</button><button value="replace">Replace this scene</button></form>';document.body.append(dialog);
   let staged=null;input.onchange=async()=>{try{const file=input.files[0];if(!file)return;if(file.size>2e6)throw Error('Use a layout smaller than 2 MB.');staged=blender(JSON.parse(await file.text()));$('blenderSummary').textContent=`${staged.shots.length} cameras, ${staged.lights.length} lights, ${staged.objects.length} set items. Layout needs ${staged.scale.toFixed(2)} m of plan width. A larger current set size stays.`;$('blenderPreview').replaceChildren(...[...staged.shots,...staged.lights,...staged.objects].map(o=>{const li=document.createElement('li');li.textContent=`${o.label} · ${o.role||o.type||'Camera'} `;if(staged.objects.includes(o)){const sel=document.createElement('select');sel.setAttribute('aria-label','Import type for '+o.label);sel.innerHTML=TYPES.map(t=>option(t,t,t===o.type)).join('');sel.onchange=()=>{o.type=sel.value;};li.append(sel);}return li;}));dialog.returnValue='cancel';dialog.showModal();}catch(err){toast(err.message);}finally{input.value='';}};
   dialog.onclose=()=>{if(!staged||!['add','replace'].includes(dialog.returnValue))return;Sound.leave();Rehearsal.stop();const s=scene(),add=dialog.returnValue==='add',old=project.scale||12,newScale=Math.max(old,staged.scale);
    // Scale belongs to the whole project: preserve metre positions in all other scenes too.
    for(const sc of project.scenes)for(const o of [...sc.objects,...sc.shots,...(sc.lights||[])])resize(o,old/newScale);
    for(const o of [...staged.objects,...staged.shots,...staged.lights])resize(o,staged.scale/newScale);
-   if(!add){s.objects=[];s.shots=[];s.lights=[];s.soundCues=[];s.audioAssets=[];}
-   s.objects.push(...staged.objects);s.shots.push(...staged.shots);(s.lights??=[]).push(...staged.lights);project.scale=newScale;project.selectedId=staged.shots[0]?.id||staged.objects[0]?.id;staged=null;switchMode('block');save();toast(newScale>old?'Plan zoomed out to fit: '+Number(old.toFixed(1))+' m → '+Number(newScale.toFixed(1))+' m.':'Blender layout imported. Check the camera and floor marks.');};
+   let kept=0;
+   if(add){s.objects.push(...staged.objects);s.shots.push(...staged.shots);(s.lights??=[]).push(...staged.lights);}
+   else{
+    // Replace: an item with the same name keeps everything planned in FramePlot (beats, notes, routes, status) and takes Blender's position.
+    const key=o=>String(o.label||'').trim().toLowerCase();
+    const merge=(olds,news,fields)=>{const pool=new Map();for(const o of olds||[]){const k=key(o);if(k&&!pool.has(k))pool.set(k,o);}
+     return news.map(n=>{const o=pool.get(key(n));if(!o)return n;pool.delete(key(n));kept++;const m={...o};for(const f of fields)if(n[f]!==undefined)m[f]=n[f];
+      const dx=m.x-o.x,dy=m.y-o.y;
+      if(o.endX!==undefined){if(o.endX===o.x&&o.endY===o.y){m.endX=m.x;m.endY=m.y;}else{m.endX=mark(o.endX+dx,60,740);m.endY=mark(o.endY+dy,55,420);}}
+      if(Array.isArray(o.waypoints))m.waypoints=o.waypoints.map(p=>({...p,x:p.x+dx,y:p.y+dy}));
+      return m;});};
+    s.shots=merge(s.shots,staged.shots,['x','y','angle','camH','tilt','lens','sensor','sensorWidth']);
+    s.objects=merge(s.objects,staged.objects,['x','y','angle','w','d','h','z']);
+    s.lights=merge(s.lights,staged.lights,['x','y','aimX','aimY','height']);
+    const ids=new Set(s.shots.map(o=>o.id));s.soundCues=(s.soundCues||[]).filter(c=>ids.has(c.shotId));
+   }
+   project.scale=newScale;project.selectedId=(add?staged.shots[0]?.id:s.shots[0]?.id)||s.objects[0]?.id;staged=null;switchMode('block');save();toast((newScale>old?'Plan zoomed out to fit: '+Number(old.toFixed(1))+' m → '+Number(newScale.toFixed(1))+' m.':'Blender layout imported. Check the camera and floor marks.')+(kept?' Kept the script beats and notes of '+kept+' matching items.':''));};
  }
  function setFraming(o,value){if(o.lens===lenses[o.framing])o.lens=lenses[value]||50;o.framing=value;}
  return {defaultLens:f=>lenses[f]||50,inside,heightMetres,heightBucket,resize,lightingSet,setFraming,migrate,object,shot,metres,fov,sensorWidth,camera,projectPoint,blender,draw,hints,request,still,controls,init,initImport,lightColors};

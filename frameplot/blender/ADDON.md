@@ -5,7 +5,7 @@ The add-on links a FramePlot plan to Blender. You plan the script and shots in F
 **You need:** Blender 4.2 or newer, on a Mac or PC (Blender doesn't run on Chromebooks). Google Drive for desktop is the easiest way to keep the film folder in Drive.
 
 ## Install (once per computer)
-1. Download `frameplot-0.3.1.zip`. Keep a copy in the film folder's `plugins` folder.
+1. Download `frameplot-0.3.2.zip`. Keep a copy in the film folder's `plugins` folder.
 2. In Blender, go to **Edit › Preferences › Get Extensions**, open the **⌄** menu (top right), choose **Install from Disk…** and pick the zip.
 3. In the 3D Viewport, press **N** and open the **FramePlot** tab.
 
@@ -28,7 +28,7 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
 
 | File | What it does | Who installs it |
 |---|---|---|
-| `frameplot-0.3.1.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
+| `frameplot-0.3.2.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
 | `learning_studio_vp-0.41.0-mac.zip` (Mac) or the PC build | Learning Studio VP ("Genesis"): Fall for the power throw, Throw Saber, Slice | Teacher, as its own guide says |
 | `PewPew` (the copy with the macOS path fix) | Blaster bolts, flashes and scorches | Teacher (Add-ons › Install from Disk) |
 
