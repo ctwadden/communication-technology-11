@@ -18,10 +18,24 @@ One folder per film, for example `Google Drive › FramePlot › On Air`. Clicki
 | `previs` | Animatics rendered from Blender |
 | `footage` | Real takes from the shoot |
 | `sound` | Recordings and music |
-| `plugins` | This add-on and other tools the crew uses |
+| `plugins` | The Blender add-ons this film uses, at the versions the crew agreed on (see below) |
 | `exports` | PDFs and crew packets from FramePlot |
 
 In FramePlot, **Download my project** and save the file in the film folder, not in a subfolder.
+
+### The `plugins` folder: one set of tools per film
+Keep the exact add-on files the film uses in `plugins`, so every crew member and every lab machine uses the same versions. For a Canyon Ambush film that is:
+
+| File | What it does | Who installs it |
+|---|---|---|
+| `frameplot-0.3.0.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
+| `learning_studio_vp-0.41.0-mac.zip` (Mac) or the PC build | Learning Studio VP ("Genesis"): Fall for the power throw, Throw Saber, Slice | Teacher, as its own guide says |
+| `PewPew` (the copy with the macOS path fix) | Blaster bolts, flashes and scorches | Teacher (Add-ons › Install from Disk) |
+
+- **One version per film.** If a tool is updated mid-project, the teacher puts the new file in `plugins` and removes the old one, so nobody mixes versions.
+- **Add a `plugins/README.txt`** with one line per file: name, version, and where it came from. That's how a crew checks that a lab machine matches.
+- The add-ons stay separate; they work side by side in the same Blender file. FramePlot builds the plan, Genesis and PewPew add the action.
+- Only put tools here that the class is allowed to share. Paid add-ons stay with the teacher.
 
 ## The five steps in the FramePlot tab
 1. **Film folder:** choose the folder, then click **Set up film folder**.
