@@ -41,9 +41,14 @@ Unit 2 · Build the set | My First Virtual Shot · Unit 2 of 6 · 1–2 classes 
 <section class="level l2"><h2><span class="tier t2">Level 2</span> A real character on a mannequin</h2>
 <p>Swap one mannequin for a detailed character. It will stand on the mannequin's mark, at its height, facing its way, and walk if it walks.</p>
 <ol class="steps">
-<li><b class="do">Get a character.</b> Use one from the class <code>models</code> folder, or download one from <b>Mixamo</b> (Adobe sign-in, if your school allows it): pick a character and an idle animation, then <b>Download</b> as <b>FBX Binary</b>, <b>With Skin</b>.</li>
+<li><b class="do">Get a character.</b> Pick one of these three ways:
+<ul>
+<li><b>Class models.</b> Use a ready character from the class <code>models</code> folder.</li>
+<li><b>Mesh2Motion</b> (free, <b>no account</b>): go to <a href="https://app.mesh2motion.org">app.mesh2motion.org</a>. Upload a character standing in a <b>T-pose</b> (arms straight out), choose the <b>Human</b> skeleton, check the joints, then <b>Finish</b>. Tick <b>one</b> animation, such as Rifle Idle. Download as <b>GLB</b>, <b>never FBX</b>: an FBX comes into Blender tiny and lying on its side. Your model stays on your computer; nothing is uploaded to the internet. Its animations are CC0 (free to use), but still credit the character's own author.</li>
+<li><b>Mixamo</b> (Adobe sign-in, if your school allows it): pick a character and an idle animation, then <b>Download</b> as <b>FBX Binary</b>, <b>With Skin</b>.</li>
+</ul></li>
 <li><b class="do">Select the mannequin first.</b> Click the actor stand-in, for example <code>Actor · Guard</code>.</li>
-<li><b class="do">Add it as a character.</b> <b>Add model</b>, choose the file, set <b>Use it as</b> to <b>Character</b>. In the boxes on the right, fill in the <b>author</b>, <b>licence</b> and the model page <b>link</b>. The mannequin turns into a wireframe guide and stays out of renders.
+<li><b class="do">Add it as a character.</b> <b>Add model</b>, choose the file, set <b>Use it as</b> to <b>Character</b>. In the boxes on the right, fill in the <b>author</b>, <b>licence</b> and the model page <b>link</b>. The mannequin turns into a wireframe guide and stays out of renders. <i>Mesh2Motion file?</i> Blender also brings in a small sphere called <code>Icosphere</code>. It isn't part of the character: delete it.
 <div class="grid2"><figure><img src="img/r-final-s03.jpg" alt="Medium shot of the armoured guard turning"><figcaption>S03 · Guard turns, with the character on the guard's mark.</figcaption></figure>
 <figure><img class="half" src="img/b-credits.jpg" alt="The Credits line counts the models you've added. Every one is listed in exports/credits.md."><figcaption>The Credits line counts the models you've added. Every one is listed in exports/credits.md.</figcaption></figure></div></li>
 <li><b class="do">Check the credits.</b> Open <code>exports/credits.md</code> in your film folder. Every model you added is listed. A model without its details says <b>Credit needed</b>. Fix it before you hand in.</li>
