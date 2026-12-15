@@ -1,0 +1,65 @@
+Unit 4 · Real floor meets virtual floor | My First Virtual Shot · Unit 4 of 6 · 1 class | Real floor meets virtual floor | Measure your shooting space, tape three marks, and send your set to the phone.
+<div class="card calm"><b>You need:</b> a tape measure, masking tape, your <code>.blend</code>, and the shooting space your teacher gives you.<br>
+<b>The one new idea today:</b> the <b>origin</b>. It's one spot that exists in both worlds: a tape mark on the real floor <b>and</b> a point in your virtual set. When the phone knows they're the same spot, the set lands in the right place. That's the <b>Placement</b> job.</div>
+
+<div class="vocab card"><b>Origin</b><span>The shared spot. Real tape mark = virtual point.</span>
+<b>Scene locator</b><span>A named marker in the set that Jetset can snap to the origin. The add-on makes one per camera.</span>
+<b>USDZ</b><span>A 3D file the iPhone can open. Your set, packed for the phone.</span>
+<b>Mark</b><span>A tape spot on the floor: where an actor stands, or where the camera goes.</span></div>
+
+<h2>Notice: the set is bigger than the room. That's fine.</h2>
+<figure><svg viewBox="0 0 900 420" role="img" aria-label="Top view. A large dashed rectangle is the virtual outpost, 24 by 14 metres. Inside it, a small solid rectangle is the real classroom space, 5 by 4 metres. Tape marks O (origin), A (actor) and C (camera) sit in the classroom; O lines up with the S01 camera locator." style="width:100%;background:#fff;border:1px solid var(--line);border-radius:8px">
+<rect x="40" y="20" width="820" height="380" fill="#f4efe2" stroke="#b5a98c" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="56" y="48" font-size="20" fill="#7a6a45" font-weight="700">Virtual outpost (24 m × 14 m) – only exists in the computer</text>
+<rect x="300" y="150" width="300" height="230" fill="#e8f0fb" stroke="#2f6fb2" stroke-width="4"/>
+<text x="312" y="176" font-size="18" fill="#2f6fb2" font-weight="700">Your real space (5 m × 4 m)</text>
+<rect x="250" y="110" width="90" height="50" fill="#d8cfbf" stroke="#8a7d63"/><text x="258" y="140" font-size="14">crate</text>
+<rect x="560" y="95" width="90" height="50" fill="#d8cfbf" stroke="#8a7d63"/><text x="568" y="125" font-size="14">crate</text>
+<circle cx="470" cy="200" r="14" fill="#1b6b62"/><text x="492" y="206" font-size="17" font-weight="700">A · actor (guard)</text>
+<line x1="450" y1="350" x2="468" y2="218" stroke="#ff8c00" stroke-width="3" stroke-dasharray="6 5"/>
+<polygon points="450,350 395,250 505,250" fill="#ff8c00" opacity=".18"/>
+<rect x="436" y="338" width="28" height="28" fill="#ff8c00"/><text x="472" y="360" font-size="17" font-weight="700">C · camera</text>
+<g stroke="#c62828" stroke-width="5"><line x1="436" y1="338" x2="464" y2="366"/><line x1="464" y1="338" x2="436" y2="366"/></g>
+<text x="330" y="372" font-size="17" font-weight="700" fill="#c62828">O · origin</text>
+<text x="640" y="250" font-size="15" fill="#444">The crew only needs</text><text x="640" y="270" font-size="15" fill="#444">floor where the camera</text><text x="640" y="290" font-size="15" fill="#444">and actor really go.</text>
+</svg><figcaption>Top view. The virtual set can be 24 m wide; your room can be 5 m. You only need real floor for the camera and the actor. Here the origin <b>O</b> is under the camera for shot S01, so the set appears around you when you stand there.</figcaption></figure>
+<ol>
+<li>The actor's real mark is 3 m from the camera's mark. How far apart are they in FramePlot's plan?<details class="ans"><summary>Answer</summary>Also <b>3 m</b>. FramePlot and Blender work in real metres, so measure the plan's distance and tape the same distance on the floor.</details></li>
+<li>You put the tape O a metre to the left of where you tap in Jetset. What happens?<details class="ans"><summary>Answer</summary>The whole set shifts a metre. The actor will stand in the wrong spot: maybe inside a crate. Tap exactly on the O.</details></li>
+</ol>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Pick the shot you will film for real.</b> Choose one shot with your real actor in it, for example S03 · Guard turns. Write its name, lens and height on your shoot sheet.</li>
+<li><b class="do">Measure the plan.</b> In Blender, click the shot's camera and the actor stand-in. Read their <b>Location</b> X and Y in the Object tab (orange square). The distance between them is the distance you'll tape. <i>Tip: in FramePlot the grid squares help you estimate.</i></li>
+<li><b class="do">Measure the room.</b> How wide and deep is the clear floor? Is there enough space between camera and actor? If not, choose a closer shot, or a wider lens in FramePlot.</li>
+<li><b class="do">Tape three marks.</b> <b>O</b> where the origin goes (we use the camera spot), <b>C</b> for the camera (tripod) and <b>A</b> for the actor's feet. Use an X of tape. Write the measured distances on your shoot sheet.</li>
+<li><b class="do">Send the set to the phone.</b> In Blender, part <b>3. Set and characters</b>, click <b>Send set to Jetset</b>. It saves <code>… - jetset.usdz</code> in <code>models</code>, with a floor marker for every camera: <code>sceneloc_S01_Outpost_master</code>, <code>sceneloc_S03_Guard_turns</code> and so on, plus <code>sceneloc_set_centre</code>. The message tells you the size: our demo set was 2.1 MB.
+<figure><img class="half" src="img/b-send.jpg" alt="Send set to Jetset saves a .usdz of your set into the models folder. Blender says: Saved … jetset.usdz (2.1 MB, 6 floor markers)."><figcaption>Send set to Jetset saves a .usdz of your set into the models folder. Blender says: Saved … jetset.usdz (2.1 MB, 6 floor markers).</figcaption></figure></li>
+<li><b class="do">Get it onto the phone.</b> Your teacher pushes the file to the class iPhone with Autoshot's <b>Push USDZ to Jetset</b>, while Jetset is open on the phone.</li>
+</ol>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Plan the light to match</h2>
+<ol class="steps">
+<li><b class="do">Look at your Lit render.</b> Where does the light come from in your set? How bright, and what colour?</li>
+<li><b class="do">Plan a real light.</b> Draw where you'll put one lamp so the actor is lit from the same side as the set. A night scene: one soft, cool light from high up. That's the <b>Light</b> job.</li>
+</ol></section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Your own locator</h2>
+<ol class="steps">
+<li><b class="do">Make an origin anywhere.</b> In Blender, put the 3D cursor where you want the origin, then <b>Add › Empty › Plain Axes</b>. Name it <code>sceneloc_</code> plus a name with no spaces, for example <code>sceneloc_ship_door</code>. <b>Send set to Jetset</b> includes it.</li>
+<li><b class="do">Check it on the phone.</b> Pick your locator in Jetset (Unit 5). If the set appears turned the wrong way, note how far it is turned and tell your teacher.</li>
+</ol></section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The room is too small for the shot.</b> Film a closer shot. A close-up needs only a metre or two.</li>
+<li><b>The message warns the file is big.</b> Keep it well under 100 MB: remove extra models, or use smaller ones.</li>
+<li><b>Tape won't stick or isn't allowed.</b> Use small sticky notes or a chalk mark; just make it exact.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>One shot chosen; its lens and height on the shoot sheet</li><li>Room measured; O, A and C taped and measured</li><li>USDZ saved in <code>models</code> and sent to the phone</li></ul>
+<p><b>Explain it (two sentences):</b> What is the origin for, and where did you put yours?</p>
+<div class="write"></div><div class="write"></div></div>

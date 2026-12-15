@@ -1,0 +1,74 @@
+Unit 2 · Build the set | My First Virtual Shot · Unit 2 of 6 · 1–2 classes | Build the set in Blender | One click turns your FramePlot plan into a 3D set with cameras. Then you add a spaceship.
+<div class="grid2">
+<figure><img src="img/r-core-s01-quick.jpg" alt="Blender render of the plan: two mannequin figures, two crates, a small beacon"><figcaption>Core: your plan, built. Mannequins stand where your actors stand.</figcaption></figure>
+<figure><img src="img/r-overview.jpg" alt="Overview of the set with a landed spaceship behind the crates and an armoured character"><figcaption>Levels 2 and 3: a ship model and a detailed character on the guard's mark.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>You need:</b> a lab computer with Blender and the FramePlot add-on (your teacher installs it once), and your plan from Unit 1.<br>
+<b>The one new idea today:</b> Blender builds the set <b>from your plan</b>. You don't move the cameras by hand. Change the plan, click <b>Build scene</b> again, and Blender follows.</div>
+
+<div class="card"><b>Where the add-on lives:</b> in Blender's 3D view, press <kbd>N</kbd> to open the side bar, then click the <b>FramePlot</b> tab. It has five numbered parts, top to bottom, in the order you use them. The <a href="tools.html">Add-on tool guide</a> explains every button.
+<figure><img src="img/b-panel.jpg" alt="The FramePlot tab in Blender (press N, then click FramePlot). Its five parts run top to bottom in the order you use them."><figcaption>The FramePlot tab in Blender (press N, then click FramePlot). Its five parts run top to bottom in the order you use them.</figcaption></figure></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Open your plan in Blender.</b> In FramePlot, open <b>Virtual production ▾</b> and click <b>Open in Blender</b>. The first time, Chrome asks to open the link: tick <b>Always allow</b>. Blender opens, makes your film folder, builds the scene and saves <code>Dune Patrol.blend</code> (with your film's name).
+<figure><img src="img/u1-open-in-blender.jpg" alt="FramePlot's Virtual production menu with Open in Blender boxed"><figcaption>One click from the plan to the set.</figcaption></figure>
+<i>Link doesn't work on your computer?</i> Use steps 2 and 3 instead.</li>
+<li><b class="do">(Only if the link didn't work) Set up the film folder.</b> Save your <code>.json</code> into a folder named after your film. In the FramePlot tab, part <b>1. Film folder</b>, choose that folder and click <b>Set up film folder</b>. It adds <code>models</code>, <code>previs</code>, <code>footage</code>, <code>sound</code>, <code>plugins</code> and <code>exports</code>.
+<figure><img class="half" src="img/b-folder.jpg" alt="Part 1: pick your film folder, then press Set up film folder."><figcaption>Part 1: pick your film folder, then press Set up film folder.</figcaption></figure></li>
+<li><b class="do">(Only if the link didn't work) Build the scene.</b> Part <b>2. FramePlot project</b>: click <b>Use newest project in folder</b>, pick your scene in the list, then click <b>Build scene</b>.
+<figure><img class="half" src="img/b-build.jpg" alt="Part 2: pick your project and scene, then press Build scene."><figcaption>Part 2: pick your project and scene, then press Build scene.</figcaption></figure></li>
+<li><b class="do">Look at what you got.</b> In the Outliner (top right) open <b>FramePlot</b>. You'll find <b>Set</b> (floor and set pieces), <b>Cast</b> (the mannequins), <b>Cameras</b> (one per shot) and <b>Lights</b>. A night scene gets a "Moonlight" and a dark blue sky.
+<figure><img src="img/b-outliner.jpg" alt="After Build scene: the Outliner shows Set, Cast, Cameras and Lights for the scene, plus the models you added and the Jetset locators."><figcaption>After Build scene: the Outliner shows Set, Cast, Cameras and Lights for the scene, plus the models you added and the Jetset locators.</figcaption></figure></li>
+<li><b class="do">Look through each camera.</b> Scrub the timeline (drag the blue frame number). The camera switches by itself at each shot, because FramePlot set the shot lengths. Press <kbd>Numpad 0</kbd> to look through the active camera <i>(no numpad: View › Cameras › Active Camera)</i>.
+<div class="grid2"><figure><img src="img/r-core-s04.jpg" alt="Over-the-shoulder shot: the guard mannequin's head on the left, the courier facing camera"><figcaption>S04 · Over the shoulder, 50 mm.</figcaption></figure>
+<figure><img src="img/r-core-s05.jpg" alt="Close-up of the courier mannequin"><figcaption>S05 · Close-up, 85 mm. The nose on each mannequin shows which way it faces.</figcaption></figure></div></li>
+<li><b class="do">Add the spaceship.</b> Part <b>3. Set and characters</b>: click <b>Add model (Sketchfab, Fab…)</b>. Choose the ship file your teacher gave you (in the class <code>models</code> folder), set <b>Use it as</b> to <b>Prop</b>, and add it. A model bigger than your set, or one that would swallow a camera, is placed <b>just behind the set</b>. The message tells you how big it is.
+<figure><img src="img/b-addmodel.jpg" alt="Add model: pick the file, choose what it is under Use it as, and fill in the credit boxes. Here it's a character for the Courier; choose Prop for a ship or crate."><figcaption>Add model: pick the file, choose what it is under Use it as, and fill in the credit boxes. Here it's a character for the Courier; choose Prop for a ship or crate.</figcaption></figure></li>
+<li><b class="do">Put the ship where the story needs it.</b> Click the ship. Press <kbd>G</kbd> to move it, <kbd>R</kbd> then <kbd>Z</kbd> to turn it, <kbd>S</kbd> to scale it. Click to confirm. Check it from the cameras that should see it.
+<figure><img src="img/r-final-s02.jpg" alt="Low angle shot: the ship's dark shape above the courier between two crates"><figcaption>S02 · Ship lands, from 0.4 m high. A low camera makes the ship feel huge.</figcaption></figure></li>
+<li><b class="do">Save.</b> <kbd>Ctrl</kbd>+<kbd>S</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>S</kbd>).</li>
+</ol>
+</section>
+
+<h2>Notice: plan first, then build</h2>
+<ol>
+<li>You move a crate in FramePlot, download the project, and click <b>Build scene</b> again. What happens to the ship you added?<details class="ans"><summary>Answer</summary>It stays. <b>Build scene</b> only replaces the FramePlot part (floor, stand-ins, cameras, lights). Models you added are kept, and it never makes duplicates.</details></li>
+<li>Why do the mannequins have noses?<details class="ans"><summary>Answer</summary>To show which way each actor <b>faces</b>. Facing matters for eyelines and for where a character model will point.</details></li>
+</ol>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> A real character on a mannequin</h2>
+<p>Swap one mannequin for a detailed character. It will stand on the mannequin's mark, at its height, facing its way, and walk if it walks.</p>
+<ol class="steps">
+<li><b class="do">Get a character.</b> Use one from the class <code>models</code> folder, or download one from <b>Mixamo</b> (Adobe sign-in, if your school allows it): pick a character and an idle animation, then <b>Download</b> as <b>FBX Binary</b>, <b>With Skin</b>.</li>
+<li><b class="do">Select the mannequin first.</b> Click the actor stand-in, for example <code>Actor · Guard</code>.</li>
+<li><b class="do">Add it as a character.</b> <b>Add model</b>, choose the file, set <b>Use it as</b> to <b>Character</b>. In the boxes on the right, fill in the <b>author</b>, <b>licence</b> and the model page <b>link</b>. The mannequin turns into a wireframe guide and stays out of renders.
+<div class="grid2"><figure><img src="img/r-final-s03.jpg" alt="Medium shot of the armoured guard turning"><figcaption>S03 · Guard turns, with the character on the guard's mark.</figcaption></figure>
+<figure><img class="half" src="img/b-credits.jpg" alt="The Credits line counts the models you've added. Every one is listed in exports/credits.md."><figcaption>The Credits line counts the models you've added. Every one is listed in exports/credits.md.</figcaption></figure></div></li>
+<li><b class="do">Check the credits.</b> Open <code>exports/credits.md</code> in your film folder. Every model you added is listed. A model without its details says <b>Credit needed</b>. Fix it before you hand in.</li>
+</ol>
+<div class="card"><b>The demo's credits file says:</b><br><code>"Vanguard - Rifle Idle" by T. Choonyung / Adobe Mixamo, Mixamo (Adobe), royalty free (used as: character for Guard)</code><br><code>"Spaceship", CC0 1.0 (public domain)</code><br>
+Public-domain (CC0) models need no credit, but add the link anyway so your crew can find the model again.</div>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Send your changes back to the plan</h2>
+<ol class="steps">
+<li><b class="do">Move things in Blender.</b> Nudge a camera or a crate until a shot looks right.</li>
+<li><b class="do">Send set to FramePlot.</b> It saves <code>Dune Patrol.layout.json</code> and a <code>.glb</code> into <code>models</code>.</li>
+<li><b class="do">Bring it into FramePlot.</b> <b>Virtual production ▾ › Import Blender layout (.json)</b>, choose the file, review the changes and add them. Your plan and your set now agree again.</li>
+</ol></section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>There's no FramePlot tab.</b> Hover over the 3D view and press <kbd>N</kbd>. Still missing? The add-on isn't installed on this computer: tell your teacher.</li>
+<li><b>Build scene says it can't find a project.</b> The <code>.json</code> must be in the film folder itself, not in a subfolder.</li>
+<li><b>My ship is huge and behind the set.</b> That's on purpose, so it doesn't swallow a camera. Scale it (<kbd>S</kbd>) and move it (<kbd>G</kbd>).</li>
+<li><b>The character lies down or does a strange pose.</b> Its file starts on another animation. Re-download with an idle animation.</li>
+<li><b>Everything looks grey.</b> Switch the 3D view to Material Preview (top right of the 3D view, the third sphere).</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Scene built from your plan, saved in your film folder</li><li>You've looked through every camera</li><li>Ship (or another prop) placed where the story needs it</li><li>Saved, screenshot of your best camera view handed in</li></ul>
+<p><b>Explain it (two sentences):</b> Which shot changed most once you saw it in 3D, and what did you change?</p>
+<div class="write"></div><div class="write"></div></div>

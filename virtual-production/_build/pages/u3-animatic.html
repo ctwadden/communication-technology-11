@@ -1,0 +1,52 @@
+Unit 3 · Animatic | My First Virtual Shot · Unit 3 of 6 · 1 class | The animatic | Play your scene shot by shot, time the action, and render a rough movie of the whole thing.
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/dune-patrol-animatic.mp4" poster="img/r-animatic-frame.jpg"></video>
+<p class="cap-inline">The demo's 20-second animatic, rendered with <b>Quick (shapes)</b> and <b>Script under the picture</b> on.</p>
+
+<div class="card calm"><b>Start:</b> open your <code>.blend</code> from Unit 2.<br>
+<b>The one new idea today:</b> an <b>animatic</b> is a rough movie made before filming: simple shapes, real timing. It answers "Does this scene work, and is it the right length?" before anyone sets up a camera.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Play it.</b> Hover over the 3D view and press <kbd>Space</kbd>. Look through the camera (<kbd>Numpad 0</kbd>). The cameras switch on cue, one per shot.</li>
+<li><b class="do">Read the "See it" box.</b> Part <b>4. See it</b> in the FramePlot tab shows what's on screen right now: the shot and lens, <b>Beat 2 of 6</b>, the script line, and how far into the shot you are. Use it to rehearse: say the lines out loud while it plays.
+<figure><img class="half" src="img/b-see-it.jpg" alt="See it: as you play the timeline, this box shows the shot, the beat and the script line."><figcaption>See it: as you play the timeline, this box shows the shot, the beat and the script line.</figcaption></figure></li>
+<li><b class="do">Fix the timing in FramePlot, not in Blender.</b> Too fast? In FramePlot, change that shot's <b>Shot length (seconds)</b>. Download the project, then click <b>Build scene</b> in Blender again. (A shot with no length gets 4 seconds.)</li>
+<li><b class="do">Render the animatic.</b> In part 4, set <b>Look</b> to <b>Quick (shapes)</b>, leave <b>Script under the picture</b> on, and click <b>Render animatic</b>. A window shows each frame being drawn. The <code>.mp4</code> goes into your <code>previs</code> folder.
+<figure><img class="half" src="img/b-render-animatic.jpg" alt="Pick a Look, keep Script under the picture on, then press Render animatic."><figcaption>Pick a Look, keep Script under the picture on, then press Render animatic.</figcaption></figure></li>
+<li><b class="do">Watch it with fresh eyes.</b> Open the <code>.mp4</code> from <code>previs</code>. Watch it twice: once for the story, once for the cuts.
+<figure><img src="img/r-animatic-frame.jpg" alt="Animatic frame with a bar under the picture: S02, Ship lands, Wide, 24 mm, 0:07, shot second 2 of 4, Beat 2 of 6"><figcaption>The bar under the picture: shot, framing and lens on the left; film time and shot time on the right; the beat underneath. Nothing covers the picture.</figcaption></figure></li>
+</ol>
+</section>
+
+<h2>Notice: Quick or Lit?</h2>
+<div class="grid2"><figure><img src="img/r-core-s01-quick.jpg" alt="Flat grey Quick render of the master shot"><figcaption>Quick (shapes): flat colours, fast.</figcaption></figure>
+<figure><img src="img/r-core-s01-lit.jpg" alt="Lit EEVEE render of the master shot with moonlight shadows"><figcaption>Lit (EEVEE): uses the scene's lights and shadows. Slower.</figcaption></figure></div>
+<ol>
+<li>You want to check whether shot 3 is too long. Which look?<details class="ans"><summary>Answer</summary><b>Quick.</b> Timing doesn't need shadows. Save the slow render for when you're checking light.</details></li>
+<li>Which of the four jobs can the Lit version help you plan?<details class="ans"><summary>Answer</summary><b>Light.</b> It shows where the light comes from and how dark the scene is, so you can light your real actor to match on shoot day.</details></li>
+</ol>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Make something move</h2>
+<ol class="steps">
+<li><b class="do">Land the ship.</b> Go to the first frame of the ship's shot. Select the ship, put it high in the sky, hover over the 3D view and press <kbd>I</kbd> › <b>Location</b>. Go to the end of the shot, move the ship down to the ground, press <kbd>I</kbd> › <b>Location</b> again. Play it.</li>
+<li><b class="do">Render a Lit version.</b> Set <b>Look</b> to <b>Lit (EEVEE)</b> and render again. Compare.</li>
+</ol></section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Cut it like an editor</h2>
+<ol class="steps">
+<li><b class="do">Show someone.</b> Play your animatic for a classmate without explaining it. Can they tell you what happened? Fix any beat they missed.</li>
+<li><b class="do">Turn off the script bar</b> for a clean version and add sound in an editor (sound effects, a voice for the dialogue).</li>
+</ol></section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The See it box says "Click Build scene again to see beats here".</b> Do that. Older builds didn't store the beats.</li>
+<li><b>The camera doesn't switch.</b> You're looking through the 3D view, not the camera. Press <kbd>Numpad 0</kbd>.</li>
+<li><b>Render animatic shows an error about the folder.</b> Set the film folder in part 1 first.</li>
+<li><b>My ship animation disappeared after Build scene.</b> It shouldn't: Build scene keeps models you added. If you animated a stand-in instead, animate the model.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Played the whole scene through the cameras</li><li>At least one shot length fixed in FramePlot and rebuilt</li><li>Animatic <code>.mp4</code> in <code>previs</code></li><li>Hand in the animatic</li></ul>
+<p><b>Explain it (two sentences):</b> What did the animatic show you that the plan didn't?</p>
+<div class="write"></div><div class="write"></div></div>

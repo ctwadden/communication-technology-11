@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communication 11 · My First Virtual Shot</title><meta name="claude:search" content="A Grade 11 virtual production handbook: plan shots in the FramePlot web app, build the set in Blender with the FramePlot add-on, render an animatic, film with Lightcraft Jetset on an iPhone and bring the tracked take back into Blender. Short units with numbered steps, real screenshots, three levels, fix-it tips and hand-in checklists."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">Communication 11 · Virtual production</div>
+<h1>My First Virtual Shot</h1><p>Film a real person, then put them in a place that doesn't exist. Six short units, one small film.</p></header>
+<nav class="series"><a class="here" href="index.html">Start here</a><a href="u1-plan.html">1 · Plan</a><a href="u2-set.html">2 · Build the set</a><a href="u3-animatic.html">3 · Animatic</a><a href="u4-floor.html">4 · Real floor</a><a href="u5-shoot.html">5 · Shoot</a><a href="u6-take-home.html">6 · Take home</a><a href="tools.html">Add-on tool guide</a></nav>
+<main>
+<figure><img src="img/r-animatic-frame.jpg" alt="An animatic frame: a scout ship drops toward a desert outpost while a plain mannequin figure stands between two crates. A bar under the picture reads S02, Ship lands, Wide, 24 mm, beat 2 of 6."><figcaption>The demo film you'll see in every unit: <i>Dune Patrol</i>. A guard, a courier and a scout ship. Planned in FramePlot, built in Blender.</figcaption></figure>
+
+<div class="card calm"><h3 style="margin-top:0">Read this first</h3>
+<ul>
+<li><b>You will make one shot, not a movie.</b> One short scene, about five shots, one of them filmed for real with a phone.</li>
+<li><b>Only the green Core part is required.</b> Blue (Level 2) and purple (Level 3) are for when you want more.</li>
+<li><b>Plain figures are fine.</b> Your actors start as plain human mannequins. That's how real crews plan. Swapping in a detailed character is a Level 2 extra.</li>
+<li><b>Stuck for more than 2 minutes?</b> Read the orange "Stuck?" box, then ask a neighbour, then your teacher.</li>
+</ul></div>
+
+<h2>What is virtual production?</h2>
+<p>You film a real actor with a camera. A computer draws a world around them, and that world <b>moves with the camera</b>. Walk the camera left and the buildings slide past the right way. That's the trick: the computer knows where the real camera is, every frame.</p>
+<p>Big films do this with giant LED walls. You'll do it with an iPhone app called <b>Jetset</b>. The phone's camera already knows how it's moving (that's how AR games work), so it can draw your set in the right place.</p>
+
+<h2>The four jobs</h2>
+<p>Every virtual production shot has to get four things right. If one fails, the shot looks fake. Learn these four words; the whole handbook hangs on them.</p>
+<div class="jobs">
+<div class="card"><b class="big">1 · Tracking</b>Where is the real camera, and which way is it pointing, every frame?<br><i>Fails like this:</i> the world <b>slides</b> under the actor's feet.</div>
+<div class="card"><b class="big">2 · Separation</b>Cutting the actor out from the real room, with a green screen or with AI.<br><i>Fails like this:</i> green edges, or a missing hand.</div>
+<div class="card"><b class="big">3 · Placement</b>Putting the virtual floor exactly on the real floor.<br><i>Fails like this:</i> the actor <b>floats</b> or sinks into the ground.</div>
+<div class="card"><b class="big">4 · Light</b>Making the light on the actor match the light in the world.<br><i>Fails like this:</i> a bright face in a dark night scene.</div>
+</div>
+
+<h3>See it: one shot, four jobs</h3>
+<div class="grid2">
+<figure><img src="img/r-final-s01.jpg" alt="The outpost master shot: an armoured guard from behind, facing a mannequin courier between crates at night."><figcaption>S01, the master shot, from the planned camera.</figcaption></figure>
+<div class="card" style="margin-top:10px">
+<p><b>Tracking:</b> when the phone pans, the crates must stay put.</p>
+<p><b>Separation:</b> the real actor playing the guard is cut out of your classroom.</p>
+<p><b>Placement:</b> their boots touch the sand, not a step above it.</p>
+<p><b>Light:</b> it's night, so the actor is lit dim and blue from above, like the moon here.</p></div>
+</div>
+
+<h3>Notice: which job failed?</h3>
+<p>Read each problem. Decide which of the four jobs went wrong, then open the answer.</p>
+<ol>
+<li>The actor looks great, but the whole desert drifts left when the camera stops.<details class="ans"><summary>Answer</summary><b>Tracking.</b> The computer lost where the camera was, so the world moved when it shouldn't.</details></li>
+<li>There's a thin green line around the actor's hair.<details class="ans"><summary>Answer</summary><b>Separation.</b> The cut-out (the <b>matte</b>) let some green screen through.</details></li>
+<li>The actor's feet are about 10 cm above the sand.<details class="ans"><summary>Answer</summary><b>Placement.</b> The virtual floor was set at the wrong height or in the wrong spot.</details></li>
+<li>The scene is a dark night, but the actor has a bright shadow-free face.<details class="ans"><summary>Answer</summary><b>Light.</b> Light the real actor the way the virtual world is lit.</details></li>
+</ol>
+
+<h2>The tool path</h2>
+<p>Four tools, used in this order. Each unit uses one or two of them.</p>
+<div class="path">
+<div><b>FramePlot</b>Web app. Write the beats, place the actors, plan the shots. <i>Unit 1</i></div><span>→</span>
+<div><b>Blender + FramePlot add-on</b>Builds the set from your plan. Animatic. <i>Units 2–3</i></div><span>→</span>
+<div><b>Jetset (iPhone)</b>Films the real actor and tracks the camera. <i>Units 4–5</i></div><span>→</span>
+<div><b>Autoshot (computer)</b>Unpacks the phone take for Blender. <i>Unit 6</i></div>
+</div>
+<p>Then back into Blender for the finished shot. Blender runs on Macs and PCs, not Chromebooks.</p>
+
+<h2>The six units</h2>
+<div class="grid3">
+<div class="card"><b><a href="u1-plan.html">1 · Plan the shot</a></b><br>FramePlot: beats, blocking, five shots, lenses. <i>1–2 classes.</i></div>
+<div class="card"><b><a href="u2-set.html">2 · Build the set</a></b><br>Blender builds your plan. Add a ship. Look through every camera. <i>1–2 classes.</i></div>
+<div class="card"><b><a href="u3-animatic.html">3 · Animatic</a></b><br>Play the scene, time the action, render a rough movie. <i>1 class.</i></div>
+<div class="card"><b><a href="u4-floor.html">4 · Real floor meets virtual floor</a></b><br>Measure the room, tape three marks, send the set to the phone. <i>1 class.</i></div>
+<div class="card"><b><a href="u5-shoot.html">5 · Shoot with Jetset</a></b><br>Set the origin, pick AI or green, record a short take. <i>1–2 classes.</i></div>
+<div class="card"><b><a href="u6-take-home.html">6 · Bring the take home</a></b><br>Autoshot, then Blender: the real camera move inside your set. <i>1–2 classes.</i></div>
+</div>
+<p>The <a href="tools.html">Add-on tool guide</a> explains every button in Blender's FramePlot tab, one at a time.</p>
+
+<h2>Three levels in every unit</h2>
+<div class="card">
+<p><span class="tier t1">Core</span> Everyone. Every click and number is given.</p>
+<p><span class="tier t2">Level 2 · Want more?</span> A real character model, camera moves, better light.</p>
+<p><span class="tier t3">Level 3 · Challenge</span> Your own choices, fewer numbers.</p>
+</div>
+
+<h2>One film folder for everything</h2>
+<div class="card"><p>Every file for your film lives in one folder, for example <code>Google Drive › FramePlot › Dune Patrol</code>. Blender makes it for you in Unit 2.</p>
+<table class="vals"><tr><th>Folder</th><th>What goes in it</th></tr>
+<tr><td><code>models</code></td><td>Downloaded models, the set you send to the phone</td></tr>
+<tr><td><code>previs</code></td><td>Your animatic movies</td></tr>
+<tr><td><code>footage</code></td><td>Takes from the phone</td></tr>
+<tr><td><code>sound</code></td><td>Voices and music</td></tr>
+<tr><td><code>exports</code></td><td>Credits list, PDFs</td></tr></table>
+<p>Use made-up characters and names. Never film or name a classmate in anything shared outside the class without their OK.</p></div>
+</main></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add-on tool guide · FramePlot for Blender</title><meta name="claude:search" content="A Grade 11 virtual production handbook: plan shots in the FramePlot web app, build the set in Blender with the FramePlot add-on, render an animatic, film with Lightcraft Jetset on an iPhone and bring the tracked take back into Blender. Short units with numbered steps, real screenshots, three levels, fix-it tips and hand-in checklists."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My First Virtual Shot · Reference</div>
+<h1>The FramePlot add-on, button by button</h1><p>Every button in Blender's FramePlot tab: what it does, when to use it, and what you'll see.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="u1-plan.html">1 · Plan</a><a href="u2-set.html">2 · Build the set</a><a href="u3-animatic.html">3 · Animatic</a><a href="u4-floor.html">4 · Real floor</a><a href="u5-shoot.html">5 · Shoot</a><a href="u6-take-home.html">6 · Take home</a><a class="here" href="tools.html">Add-on tool guide</a></nav>
+<main>
+<div class="card calm"><b>Find it:</b> in Blender's 3D view press <kbd>N</kbd> and click the <b>FramePlot</b> tab. The parts are numbered in the order you use them. Hover over any button and Blender shows a short tip too.
+<figure><img src="img/b-panel.jpg" alt="The FramePlot tab in Blender (press N, then click FramePlot). Its five parts run top to bottom in the order you use them."><figcaption>The FramePlot tab in Blender (press N, then click FramePlot). Its five parts run top to bottom in the order you use them.</figcaption></figure></div>
+
+<h2>Before part 1</h2>
+<div class="card"><h3 style="margin-top:0">Open in Blender (in FramePlot)</h3>
+<p><b>Does:</b> sends your plan straight to Blender. Blender opens a <b>FramePlot Film</b> file (empty, in metres, 24 fps, 1920 × 1080), makes your film folder, builds the scene and saves it.<br>
+<b>When:</b> the first time you go from plan to set, and every time after (it reopens the same <code>.blend</code> and rebuilds only the plan part).<br>
+<b>Watch out:</b> the first time, Chrome asks to open the link. Tick <b>Always allow</b>. On a Mac, your teacher clicks <b>Set up Open in Blender</b> once in the add-on's preferences.</p></div>
+
+<h2>1 · Film folder</h2>
+<div class="card"><h3 style="margin-top:0">Film folder + Set up film folder</h3>
+<p><b>Does:</b> picks the one folder for your film and adds <code>models</code>, <code>previs</code>, <code>footage</code>, <code>sound</code>, <code>plugins</code> and <code>exports</code>.<br>
+<b>When:</b> once per film, if Open in Blender didn't do it for you.<br>
+<b>You'll see:</b> the subfolders appear in Finder or File Explorer.</p></div>
+<div class="card"><h3 style="margin-top:0">Add footage (plate) <span class="tier t3">Level 3</span></h3>
+<p><b>Does:</b> brings in a clip filmed on a normal camera (not Jetset), for example a green-screen plate. It copies it into <code>footage</code>, makes numbered frames, and sets the scene's frame rate, length and size to match.<br>
+<b>When:</b> only for clips you'll track and key yourself. Jetset takes use part 5 instead.<br>
+<b>Watch out:</b> after this the plate sets the camera, so the plan's camera switches turn off and the stand-ins stop rendering (they stay as guides).</p></div>
+
+<h2>2 · FramePlot project</h2>
+<div class="card"><h3 style="margin-top:0">Use newest project in folder</h3>
+<p><b>Does:</b> finds the newest FramePlot <code>.json</code> in your film folder.<br>
+<b>Watch out:</b> the file must be in the film folder itself, not a subfolder.</p></div>
+<div class="card"><h3 style="margin-top:0">Scene + Build scene</h3>
+<p><b>Does:</b> builds the chosen scene: a floor the size of your plan, set items as boxes, actors as <b>mannequins</b> at the right height facing the right way, one camera per shot (lens, height, tilt, sensor; moving shots follow their path), the plan's lights, and a shot-by-shot timeline. A plan with no lights gets a sun, or a moon for a NIGHT scene.<br>
+<b>When:</b> every time you change the plan in FramePlot.<br>
+<b>Watch out:</b> nothing. It replaces only its own last build, never duplicates, and keeps models and characters you added.</p>
+<div class="grid2"><figure><img src="img/r-core-s01-quick.jpg" alt="The built scene through the master camera: mannequins and crates"><figcaption>What Build scene makes, seen through S01.</figcaption></figure>
+<figure><img src="img/b-outliner.jpg" alt="After Build scene: the Outliner shows Set, Cast, Cameras and Lights for the scene, plus the models you added and the Jetset locators."><figcaption>After Build scene: the Outliner shows Set, Cast, Cameras and Lights for the scene, plus the models you added and the Jetset locators.</figcaption></figure></div></div>
+
+<h2>3 · Set and characters</h2>
+<div class="card"><h3 style="margin-top:0">Add model (Sketchfab, Fab…)</h3>
+<p><b>Does:</b> brings in a model you downloaded (a <code>.zip</code> straight from the site, or <code>.glb</code>, <code>.gltf</code>, <code>.fbx</code>, <code>.obj</code>, <code>.usdz</code>, <code>.blend</code>) and writes its credit into <code>exports/credits.md</code>. <b>Use it as</b>:</p>
+<ul><li><b>Set / location:</b> the place the scene happens. Line its floor up with the stand-ins.</li>
+<li><b>Character:</b> click an actor stand-in first. The character stands on its mark, at its height, faces its way and walks with it. If the file has an <b>Idle</b> animation, it switches to it so the character stands.</li>
+<li><b>Prop:</b> placed at the 3D cursor on the ground. A model bigger than the set, or one that would swallow a camera, goes just behind the set instead; the message gives its size.</li></ul>
+<p><b>Watch out:</b> Sketchfab downloads fill in the credit themselves. For other sites, paste the <b>Link</b>, <b>Author</b> and <b>Licence</b> in the boxes on the right of the file window, or the model is marked <b>Credit needed</b>.</p>
+<figure><img src="img/b-addmodel.jpg" alt="Add model: pick the file, choose what it is under Use it as, and fill in the credit boxes. Here it's a character for the Courier; choose Prop for a ship or crate."><figcaption>Add model: pick the file, choose what it is under Use it as, and fill in the credit boxes. Here it's a character for the Courier; choose Prop for a ship or crate.</figcaption></figure></div>
+<div class="card"><h3 style="margin-top:0">Credits line</h3>
+<p><b>Shows:</b> how many models you've added and how many need a credit fixed. The full list is in <code>exports/credits.md</code>.</p></div>
+<div class="card"><h3 style="margin-top:0">Send set to FramePlot <span class="tier t3">Level 3</span></h3>
+<p><b>Does:</b> saves <code>&lt;scene&gt;.glb</code> and <code>&lt;scene&gt;.layout.json</code> into <code>models</code>. In FramePlot, <b>Virtual production ▾ › Import Blender layout (.json)</b> brings your moved cameras, lights and set pieces back into the plan.</p></div>
+<div class="card"><h3 style="margin-top:0">Send set to Jetset</h3>
+<p><b>Does:</b> saves <code>&lt;scene&gt; - jetset.usdz</code> in <code>models</code> for the iPhone: the set, the stand-ins (so the crew sees the blocking), small textures, no cameras or lights. It adds a floor marker (a <b>scene locator</b>) at every camera spot, named like <code>sceneloc_S03_Guard_turns</code>, plus <code>sceneloc_set_centre</code>.<br>
+<b>Watch out:</b> keep the file well under 100 MB. The message warns about big files and over a million triangles. The teacher pushes it to the phone with Autoshot's <b>Push USDZ to Jetset</b>.</p></div>
+
+<h2>4 · See it</h2>
+<div class="card"><h3 style="margin-top:0">Now-playing box</h3>
+<p><b>Shows:</b> while you play or scrub: the shot and lens, <b>Beat 2 of 6</b>, the script line and the time in the shot. Use it to rehearse and to time action. A shot's beats share its time evenly.</p></div>
+<div class="card"><h3 style="margin-top:0">Look, Script under the picture, Render animatic</h3>
+<p><b>Does:</b> renders every shot in order through its camera into <code>previs</code> as an <code>.mp4</code>. <b>Quick (shapes)</b> is fast; <b>Lit (EEVEE)</b> uses your lights. <b>Script under the picture</b> adds a bar below the picture with the shot, lens, beat and clock; turn it off for a clean version.</p>
+<figure><img src="img/r-animatic-frame.jpg" alt="Animatic frame with the script bar"><figcaption>Quick (shapes) with the script bar on.</figcaption></figure></div>
+
+<h2>5 · After the shoot</h2>
+<div class="card"><h3 style="margin-top:0">Import phone take</h3>
+<p><b>Does:</b> reads a Jetset take that Autoshot unpacked (its <code>export.json</code>) and opens a new scene, <b>Take · </b><i>name</i>, that shares your set. The phone's real camera moves through it with its lens, and the footage plays on a card in front of it. Your animatic scene isn't changed.<br>
+<b>Watch out:</b> only the first camera in the file is brought in. Keying and lens distortion are left to Autoshot's own Blender add-on.</p></div>
+<div class="card"><h3 style="margin-top:0">Line up with shot</h3>
+<p><b>Does:</b> moves the take so its first frame starts where the planned camera stood, facing the same way. Height and tilt stay the phone's own, so you can compare plan and reality.<br>
+<b>How:</b> click the take's camera, <kbd>Shift</kbd>-click the FramePlot camera (last, so it's active), then click the button.</p></div>
+
+<div class="card fix"><h3 style="margin-top:0">Good to know</h3>
+<ul>
+<li>Plan positions become metres using FramePlot's <b>Set size</b>. The plan's centre is Blender's origin, and "up the page" is +Y.</li>
+<li>Stand-ins are simple on purpose: they're for planning. Swap in a real model with Add model when you want the finished look.</li>
+<li>Everyone in a class should use the same add-on version. Your teacher keeps it in the film's <code>plugins</code> folder.</li>
+</ul></div>
+</main></body></html>

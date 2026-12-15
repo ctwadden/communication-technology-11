@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 6 · Bring the take home</title><meta name="claude:search" content="A Grade 11 virtual production handbook: plan shots in the FramePlot web app, build the set in Blender with the FramePlot add-on, render an animatic, film with Lightcraft Jetset on an iPhone and bring the tracked take back into Blender. Short units with numbered steps, real screenshots, three levels, fix-it tips and hand-in checklists."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My First Virtual Shot · Unit 6 of 6 · 1–2 classes</div>
+<h1>Bring the take home</h1><p>Unpack the phone take with Autoshot, then watch the real camera move through your set in Blender.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="u1-plan.html">1 · Plan</a><a href="u2-set.html">2 · Build the set</a><a href="u3-animatic.html">3 · Animatic</a><a href="u4-floor.html">4 · Real floor</a><a href="u5-shoot.html">5 · Shoot</a><a class="here" href="u6-take-home.html">6 · Take home</a><a href="tools.html">Add-on tool guide</a></nav>
+<main>
+<div class="card calm"><b>You need:</b> your takes from Unit 5, a lab computer with Autoshot and Blender, and your <code>.blend</code>.<br>
+<b>The one new idea today:</b> a Jetset take is more than a video. It also records <b>where the phone was, every frame</b>. Autoshot turns that into a file Blender can read (<code>export.json</code>), so Blender's camera can move exactly the way your real phone moved.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Get the takes onto the computer.</b> Your teacher copies the class Jetset project from the phone. Copy the <b>whole take folder</b>, not just the video: the tracking data lives beside it.</li>
+<li><b class="do">Process the take in Autoshot.</b> In Autoshot, choose your project and your take (use the take number from your shoot sheet) and export it for Blender. You get a folder with the video and an <code>export.json</code>.</li>
+<li><b class="do">Save it in your film folder.</b> Put that whole folder inside <code>footage</code>.</li>
+<li><b class="do">Import the take.</b> In Blender, part <b>5. After the shoot</b>, click <b>Import phone take</b> and choose the <code>export.json</code>. A new scene opens, called <b>Take · </b><i>name</i>. It shares your set. The phone's real camera moves through it, with its lens, and the footage plays on a card in front of it. Your animatic scene is not changed.
+<div class="pending" data-img="b-import-take">Screenshot coming after our first class test with the iPhone: Import phone take and the new Take scene with its camera and footage card</div></li>
+<li><b class="do">Line it up with your plan.</b> Click the take's camera, then <kbd>Shift</kbd>-click the FramePlot camera for that shot, then click <b>Line up with shot</b>. The take now starts where the planned camera stood, facing the same way. Its height and tilt stay the phone's own.
+<div class="pending" data-img="b-lineup">Screenshot coming after our first class test with the iPhone: the take camera and the planned camera, Line up with shot</div></li>
+<li><b class="do">Compare plan and reality.</b> Look through the take's camera (<kbd>Numpad 0</kbd>) and press <kbd>Space</kbd>. Then hide <b>Footage card</b> in the Outliner to see the set on its own, moving exactly as your phone did.</li>
+<li><b class="do">Render a still.</b> Pick the best frame and render it (<b>Render › Render Image</b>, <kbd>F12</kbd>). Save it in <code>previs</code>.</li>
+</ol>
+</section>
+
+<h2>Notice: plan versus take</h2>
+<ol>
+<li>The take's camera is 20 cm lower than the planned camera. Is that a mistake?<details class="ans"><summary>Answer</summary>Not necessarily. Real operators adjust. Line up with shot keeps the phone's real height so you can <b>see</b> the difference and decide if it matters.</details></li>
+<li>Things more than 2.5 m behind the actor are hidden in the 3D view. Why?<details class="ans"><summary>Answer</summary>The footage card sits about 2.5 m in front of the camera (or at the distance Autoshot measured), so it covers anything farther away. Hide the card, or look through the camera.</details></li>
+<li>The footage is fine but the set slides under the actor's feet. Which job?<details class="ans"><summary>Answer</summary><b>Tracking</b>, or <b>Placement</b> if it's a constant offset rather than a slide. Check the origin on your shoot sheet.</details></li>
+</ol>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> The finished composite</h2>
+<ol class="steps">
+<li><b class="do">Cut out the actor properly.</b> Autoshot's own Blender add-on handles keying and lens distortion for the final picture. Your teacher installs it; follow the class demo.</li>
+<li><b class="do">Render the shot</b> with your Lit set behind the real actor. Compare it with your animatic frame for the same shot.</li>
+</ol></section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Fix one job</h2>
+<ol class="steps">
+<li><b class="do">Diagnose.</b> Watch your best take. Which of the four jobs is weakest? Show the frame where it's worst.</li>
+<li><b class="do">Reshoot or repair.</b> Change one thing (light, key, origin, speed), reshoot the same shot, and compare the two takes side by side.</li>
+</ol></section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>Import phone take can't find the video.</b> Keep the whole folder from Autoshot together; don't move the video out of it.</li>
+<li><b>I only see one camera, but my take had two.</b> Only the first camera in an <code>export.json</code> is brought in.</li>
+<li><b>Line up with shot does nothing.</b> Select the take's camera first, then Shift-click the FramePlot camera, so the FramePlot camera is the active (brighter) one.</li>
+<li><b>I can't see my set behind the footage.</b> Hide <b>Footage card</b> in the Outliner.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Take folder in <code>footage</code></li><li>Take imported; camera lined up with its planned shot</li><li>One rendered still in <code>previs</code></li><li>Credits checked in <code>exports/credits.md</code></li></ul>
+<p><b>Explain it (three sentences):</b> Compare your planned shot with your real take. What changed, which of the four jobs caused it, and what would you do differently?</p>
+<div class="write"></div><div class="write"></div><div class="write"></div></div>
+</main></body></html>
