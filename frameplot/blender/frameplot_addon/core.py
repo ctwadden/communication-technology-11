@@ -129,19 +129,44 @@ def box_bm(w, d, h):
 
 
 def actor_bm(h, w):
-    """Capsule body, head and a nose block that shows which way the actor faces (+X)."""
+    """A plain human figure (an artist's mannequin), built from simple shapes so it needs no model file.
+    It faces +X: the nose and the feet point that way. h is the height; w scales the shoulders."""
     import bmesh
+    from mathutils import Matrix
     bm = bmesh.new()
-    r = max(.12, min(w, .5) / 2)
-    body = h * .78
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r, radius2=r * .85, depth=body,
-                          matrix=__import__("mathutils").Matrix.Translation((0, 0, body / 2)))
-    head = max(.1, h * .07)
-    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=head,
-                              matrix=__import__("mathutils").Matrix.Translation((0, 0, h - head)))
-    nose = bmesh.ops.create_cube(bm, size=1.0)
-    for v in nose["verts"]:
-        v.co = Vector((v.co.x * .08 + head * 1.05, v.co.y * .05, v.co.z * .05 + h - head))
+    k = max(.6, min(w / .5, 1.6))          # shoulder/hip width compared with an average adult
+
+    def part(kind, at, size, tilt=(0, 0, 0)):
+        m = (Matrix.Translation(Vector(at) * h)
+             @ Matrix.Rotation(tilt[0], 4, "X") @ Matrix.Rotation(tilt[1], 4, "Y")
+             @ Matrix.Diagonal((size[0] * h, size[1] * h, size[2] * h, 1)))
+        before = set(bm.faces)
+        if kind == "ball":
+            bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=1, matrix=m)
+        elif kind == "limb":            # a tapered tube, size[2] = length, hanging down from 'at'
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=1, radius2=1.25, depth=1,
+                                  matrix=m @ Matrix.Translation((0, 0, -.5)))
+        else:
+            bmesh.ops.create_cube(bm, size=1, matrix=m)
+        if kind != "box":               # round parts shade smooth; the flat ends of limbs stay flat
+            for f in set(bm.faces) - before:
+                f.smooth = len(f.verts) <= 4
+
+    part("ball", (0, 0, .925), (.058, .052, .07))                 # head
+    part("box", (.06, 0, .925), (.03, .016, .02))                 # nose: shows which way it faces
+    part("limb", (0, 0, .87), (.024, .024, .05))                  # neck
+    part("limb", (0, 0, .825), (.05, .088 * k, .29))              # chest, wider at the shoulders
+    part("ball", (0, 0, .53), (.062, .088 * k, .065))             # hips
+    for side in (-1, 1):
+        y = side * .055 * k
+        part("limb", (0, y, .5), (.036, .036, .25))               # thigh
+        part("limb", (0, y, .26), (.028, .028, .23))              # shin
+        part("box", (.035, y, .015), (.13, .045, .03))            # foot, pointing forward
+        ya = side * .118 * k
+        part("ball", (0, ya, .8), (.032, .032, .032))             # shoulder
+        part("limb", (0, ya, .8), (.022, .022, .19), (side * .06, 0, 0))   # upper arm
+        part("limb", (0, ya * 1.1, .62), (.019, .019, .18), (side * .03, 0, 0))  # forearm
+        part("ball", (0, ya * 1.13, .43), (.022, .016, .035))     # hand
     return bm
 
 
@@ -150,8 +175,9 @@ def fresh_collection(project_title, name):
     if root is None:
         root = bpy.data.collections.new(ROOT)
         bpy.context.scene.collection.children.link(root)
-    old = root.children.get(name)
-    if old:
+    # The last build of this scene, even if its heading has changed since (a director's change renames it).
+    prefix = name.split(" ", 1)[0] + " "
+    for old in [c for c in root.children if c.name == name or (c.name.startswith(prefix) and "Set · " + c.name in c.children)]:
         for child in list(old.children_recursive) + [old]:
             for ob in list(child.objects):
                 bpy.data.objects.remove(ob, do_unlink=True)
@@ -197,8 +223,15 @@ def build_scene(project, index):
     name = scene_name(project, index)
     # Character models ride on their stand-ins; remember them so a rebuild puts them back.
     riders = [ob for ob in bpy.data.objects if ob.get("frameplot_character_for")]
-    coll, parts = fresh_collection(project.get("title", "Film"), name)
     bscene = bpy.context.scene
+    # Once a filmed plate is in (Add footage), the plate owns the camera, length, frame rate and size:
+    # a rebuild (say after a director's change) updates the plan part only.
+    plate = bool(bscene.get("frameplot_plate"))
+    if plate:
+        r = bscene.render
+        kept = (r.fps, r.fps_base, r.resolution_x, r.resolution_y, bscene.frame_start, bscene.frame_end,
+                bscene.frame_current, bscene.camera)
+    coll, parts = fresh_collection(project.get("title", "Film"), name)
     starters = hide_starter_objects(bscene)
 
     # Floor the size of the plan.
@@ -216,7 +249,17 @@ def build_scene(project, index):
     mesh_object("Ground · " + name, bm, parts["Set"], (.55, .56, .52, 1))
     world = bscene.world or bpy.data.worlds.new("FramePlot sky")
     bscene.world = world
-    world.color = (.62, .7, .78)
+    night = "NIGHT" in name.upper()
+    sky = (.05, .07, .12) if night else (.62, .7, .78)
+    world.color = sky
+    # Renders (EEVEE) use the world's Background node, not world.color. Blender's default world is a
+    # near-black grey, so a Lit render looked black. Set it only while it is still that default, so a
+    # student's own sky is kept on rebuild.
+    if world.node_tree:
+        bg = next((n for n in world.node_tree.nodes if n.type == "BACKGROUND"), None)
+        if bg and all(abs(c - .0509) < .002 for c in bg.inputs[0].default_value[:3]):
+            bg.inputs[0].default_value = (*sky, 1)
+            bg.inputs[1].default_value = 1.0
 
     actors = {}
     for o in s.get("objects") or []:
@@ -234,10 +277,10 @@ def build_scene(project, index):
             actors[ob] = o
             for rider in riders:
                 if rider.get("frameplot_character_for") == label:
-                    k = rider.scale.copy()
+                    k, turn = rider.scale.copy(), rider.rotation_euler.copy()
                     rider.parent = ob
                     rider.matrix_parent_inverse.identity()
-                    rider.location, rider.rotation_euler, rider.scale = (0, 0, 0), (0, 0, 0), k
+                    rider.location, rider.rotation_euler, rider.scale = (0, 0, 0), turn, k
                     ob.display_type = "WIRE"
                     ob.hide_render = True
 
@@ -264,6 +307,16 @@ def build_scene(project, index):
         aim = Vector((ax, ay, 1.2)) - ob.location
         if aim.length > 1e-4:
             ob.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
+
+    if not s.get("lights"):
+        # A plan with no lights still needs to be seen in a Lit render: add a sun (moonlight at night).
+        data = bpy.data.lights.new("Moon" if night else "Sun", "SUN")
+        data.energy = 1.2 if night else 3.0
+        data.color = (.72, .8, 1.0) if night else (1.0, .96, .9)
+        ob = bpy.data.objects.new(("Moonlight" if night else "Sunlight") + " · FramePlot", data)
+        parts["Lights"].objects.link(ob)
+        ob.location = (0, 0, 10)
+        ob.rotation_euler = (math.radians(50), 0, math.radians(30))
 
     # Cameras and the animatic timeline: one shot after another, each camera bound to a marker.
     for m in [m for m in bscene.timeline_markers if m.name.startswith("FP ")]:
@@ -329,14 +382,23 @@ def build_scene(project, index):
     bscene.frame_start = 1
     bscene.frame_end = max(1, frame - 1)
     bscene.frame_current = 1
-    if first_cam:
+    if plate:
+        coll.hide_render = True  # the plan's stand-ins are a guide now; the plate and the models make the picture
+        for m in bscene.timeline_markers:
+            if m.name.startswith("FP "):
+                m.camera = None
+        r = bscene.render
+        r.fps, r.fps_base, r.resolution_x, r.resolution_y, bscene.frame_start, bscene.frame_end, bscene.frame_current, cam = kept
+        if cam is not None and cam.name in bpy.data.objects:
+            bscene.camera = cam
+    elif first_cam:
         bscene.camera = first_cam
     bscene["frameplot_captions"] = json.dumps(captions)
     bscene["frameplot_timeline"] = json.dumps(timeline)
     bscene["frameplot_film"] = str(project.get("title") or "Film")[:60]
     bscene["frameplot_scene"] = name
     return {"objects": len(s.get("objects") or []), "shots": len(captions), "lights": len(s.get("lights") or []),
-            "seconds": round((frame - 1) / FPS, 1), "hidden": starters}
+            "seconds": round((frame - 1) / FPS, 1), "hidden": starters, "plate": plate}
 
 
 def timeline(scene):
@@ -387,7 +449,10 @@ def _import_file(path):
         raise ValueError("Choose a .glb, .gltf, .fbx, .obj, .usd/.usdz, .blend model, or a .zip download.")
     before = set(bpy.data.objects)
     if kind == "gltf":
-        bpy.ops.import_scene.gltf(filepath=str(path))
+        opts = {}
+        if "disable_bone_shape" in bpy.ops.import_scene.gltf.get_rna_type().properties:
+            opts["disable_bone_shape"] = True   # Blender 5's importer otherwise adds a big grey "Icosphere"
+        bpy.ops.import_scene.gltf(filepath=str(path), **opts)
     elif kind == "fbx":
         bpy.ops.import_scene.fbx(filepath=str(path))
     elif kind == "obj":
@@ -400,7 +465,13 @@ def _import_file(path):
         for ob in dst.objects:
             if ob is not None:
                 bpy.context.scene.collection.objects.link(ob)
-    return [ob for ob in bpy.data.objects if ob not in before]
+    new = [ob for ob in bpy.data.objects if ob not in before]
+    # Objects used only as bone display shapes are not part of the model: drop them so they don't render.
+    shapes = {pb.custom_shape for ob in new if ob.type == "ARMATURE" for pb in ob.pose.bones if pb.custom_shape}
+    for ob in [o for o in new if o in shapes and not o.children]:
+        new.remove(ob)
+        bpy.data.objects.remove(ob)
+    return new
 
 
 def _model_collection(name):
@@ -426,16 +497,54 @@ def add_location(path):
 
 
 def _world_bounds(objects):
-    pts = [ob.matrix_world @ Vector(c) for ob in objects if ob.type == "MESH" for c in ob.bound_box]
-    if not pts:
+    """World-space box around what you actually see: rigged models (Sketchfab, Mixamo) are measured
+    after their skeleton poses them, because their rest-shape bound_box can be metres off."""
+    import numpy as np
+    graph = bpy.context.evaluated_depsgraph_get()
+    lo = hi = None
+    for ob in objects:
+        if ob.type != "MESH":
+            continue
+        ev = ob.evaluated_get(graph)
+        me = ev.to_mesh()
+        try:
+            n = len(me.vertices)
+            if not n:
+                continue
+            co = np.empty(n * 3, dtype=np.float64)
+            me.vertices.foreach_get("co", co)
+            co = co.reshape(n, 3)
+            m = np.array(ev.matrix_world)
+            w = co @ m[:3, :3].T + m[:3, 3]
+            a, b = w.min(axis=0), w.max(axis=0)
+            lo = a if lo is None else np.minimum(lo, a)
+            hi = b if hi is None else np.maximum(hi, b)
+        finally:
+            ev.to_mesh_clear()
+    if lo is None:
         return None
-    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
-    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
-    return lo, hi
+    return Vector(lo.tolist()), Vector(hi.tolist())
+
+
+def _standing_pose(holder):
+    """Game characters often arrive playing their first clip (Quaternius: "Death", lying down).
+    Switch to an idle clip if the file has one, so the character stands."""
+    for arm in [o for o in holder.children_recursive if o.type == "ARMATURE"]:
+        ad = arm.animation_data
+        if not ad or not ad.action or "idle" in ad.action.name.lower():
+            continue
+        idle = next((a for a in bpy.data.actions if a.name.lower() == "idle"), None) or \
+            next((a for a in bpy.data.actions if a.name.lower().startswith("idle")), None)
+        if idle is None:
+            continue
+        ad.action = idle
+        if hasattr(ad, "action_slot") and ad.action_slot is None and getattr(idle, "slots", None):
+            ad.action_slot = idle.slots[0]
 
 
 def fit_character(holder, actor):
     """Stand the model where the stand-in stands, at the stand-in's height, and let it follow the stand-in's walk."""
+    _standing_pose(holder)
     bpy.context.view_layer.update()
     bounds = _world_bounds(holder.children_recursive)
     k = 1.0
@@ -448,11 +557,40 @@ def fit_character(holder, actor):
     holder.parent = actor
     holder.matrix_parent_inverse.identity()
     holder.location = (0, 0, 0)
-    holder.rotation_euler = (0, 0, 0)
+    # Models from Sketchfab, Mixamo and most .glb/.fbx files face -Y (Blender's front view);
+    # a stand-in faces +X (its nose). Turn the model a quarter turn so it faces where the stand-in faces.
+    holder.rotation_euler = (0, 0, math.pi / 2)
     holder.scale = (k, k, k)
     actor.display_type = "WIRE"
     actor.hide_render = True
     holder["frameplot_character_for"] = actor.name.split(" · ", 1)[-1]
+
+
+def place_prop(holder):
+    """Stand a prop on the ground. If it is bigger than the set or would swallow a shot camera
+    (a full-size ship, say), park it just behind the set and return a note saying so."""
+    bpy.context.view_layer.update()
+    b = _world_bounds(holder.children_recursive)
+    if not b:
+        return None
+    holder.location.z -= b[0].z
+    bpy.context.view_layer.update()
+    lo, hi = _world_bounds(holder.children_recursive)
+    size = hi - lo
+    scene = bpy.context.scene
+    floor = next((o for o in scene.objects if o.name.startswith("Floor · ")), None)
+    if floor is None:
+        return None
+    fx, fy = floor.dimensions.x, floor.dimensions.y
+    cams = [o for o in scene.objects if o.type == "CAMERA" and not o.hide_render]
+    swallowed = [c for c in cams if all(lo[i] - .3 <= c.matrix_world.translation[i] <= hi[i] + .3 for i in range(3))]
+    if not swallowed and max(size.x, size.y) <= max(fx, fy):
+        return None
+    holder.location.x -= (lo.x + hi.x) / 2 - floor.location.x
+    holder.location.y += floor.location.y + fy / 2 + 1 - lo.y
+    why = f"covered {len(swallowed)} shot camera(s)" if swallowed else f"is bigger than your {fx:.0f} × {fy:.0f} m set"
+    return (f"It is {size.x:.0f} × {size.y:.0f} × {size.z:.0f} m and {why}, so it was placed just behind the set. "
+            "Move it (G) or scale it (S) to fit your shot")
 
 
 def add_model(path, folder, use="LOCATION", actor=None, credit_in=None):
@@ -493,6 +631,9 @@ def add_model(path, folder, use="LOCATION", actor=None, credit_in=None):
         credit["used_as"] = "character for " + actor.name.split(" · ", 1)[-1]
     elif use == "PROP":
         holder.location = bpy.context.scene.cursor.location
+        note = place_prop(holder)
+        if note:
+            holder["frameplot_note"] = note
     credit["file"] = path.name
     credit.setdefault("title", path.stem)
     holder["frameplot_credit"] = json.dumps(credit)

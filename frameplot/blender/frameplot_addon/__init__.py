@@ -145,6 +145,8 @@ class FRAMEPLOT_OT_add_model(bpy.types.Operator, ImportHelper):
             self.report({"ERROR"}, str(err))
             return {"CANCELLED"}
         warn = credits.status(credit)
+        if holder.get("frameplot_note"):
+            warn = (warn + ". " if warn else "") + holder["frameplot_note"]
         where = "exports/credits.md" if st.folder else "the object only (set the film folder to keep a credits list)"
         if warn:
             self.report({"WARNING"}, f"Added {holder.name}. {warn}. Credit saved in {where}.")
@@ -247,6 +249,8 @@ class FRAMEPLOT_OT_build(bpy.types.Operator):
             self.report({"ERROR"}, str(err))
             return {"CANCELLED"}
         extra = " Hid Blender's starter " + ", ".join(n.lower() for n in info["hidden"]) + " (Alt+H shows them)." if info.get("hidden") else ""
+        if info.get("plate"):
+            extra += " The filmed plate keeps the camera, length and size."
         self.report({"INFO"}, f"Built {info['shots']} shots, {info['objects']} set items, {info['lights']} lights · {info['seconds']} s." + extra)
         return {"FINISHED"}
 
@@ -417,7 +421,7 @@ class FRAMEPLOT_PT_panel(bpy.types.Panel):
         col.operator("frameplot.add_model", icon="IMPORT")
         items = credits.load(bpy.path.abspath(st.folder)) if st.folder else []
         if items:
-            todo = sum(1 for c in items if credits.status(c))
+            todo = sum(1 for c in items if credits.needs_fix(c))
             col.label(text=f"Credits: {len(items)} model{'s' if len(items) != 1 else ''}" + (f", {todo} need a fix" if todo else ""),
                       icon="ERROR" if todo else "CHECKMARK")
         col.operator("frameplot.send_set", icon="EXPORT")

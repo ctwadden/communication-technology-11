@@ -173,6 +173,12 @@ def apply_to_scene(scene, info):
     for m in cues:
         m.camera = None
     info["cues_off"] = len(cues)
+    scene["frameplot_plate"] = info["video"]  # Build scene keeps the plate's camera, length and size from now on
+    import bpy
+    root = bpy.data.collections.get("FramePlot")
+    for c in (root.children if root else []):
+        if "Set · " + c.name in c.children:  # a plan build: its stand-ins stay visible but no longer render
+            c.hide_render = True
     if hasattr(scene, "sna_ct_image_path"):
         scene.sna_ct_image_path = info["frames"]
         told.append("CameraTracker")

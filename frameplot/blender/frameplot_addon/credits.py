@@ -111,10 +111,18 @@ def load(folder):
 
 def status(c):
     if not c.get("author") or not (c.get("source") or c.get("site")):
+        if "CC0" in (c.get("license") or "").upper():
+            return "Public domain (CC0): credit optional, but add the link so your crew can find it again"
         return "Credit needed: add the link and the author"
     if not c.get("license"):
         return "Check the licence before you use this model"
     return ""
+
+
+def needs_fix(c):
+    """True when the credit is missing something the licence requires (CC0 needs nothing)."""
+    w = status(c)
+    return bool(w) and not w.startswith("Public domain")
 
 
 def line(c):
