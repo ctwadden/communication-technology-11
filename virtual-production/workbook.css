@@ -67,3 +67,9 @@ figure img.half{max-width:620px;display:block}
 .vocab b{white-space:nowrap}
 @media (max-width:700px){table.vals{display:block;overflow-x:auto;max-width:100%}.vocab{grid-template-columns:1fr}.vocab b{margin-top:6px}}
 code{overflow-wrap:anywhere}
+
+/* hand-in Form */
+.handin{margin:18px 0;padding:16px 18px;border:2px solid #2b6cb0;border-radius:12px;background:#eef5fc}
+.handin p{margin:0 0 12px}
+.handin-btn{display:inline-block;padding:12px 20px;border-radius:10px;background:#2b6cb0;color:#fff;font-weight:700;text-decoration:none}
+.handin-btn:hover{background:#215a96}
