@@ -4,13 +4,14 @@ Unit 6 · Bring the take home | My First Virtual Shot · Unit 6 of 6 · 1–2 cl
 
 <section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
 <ol class="steps">
-<li><b class="do">Get the takes onto the computer.</b> Your teacher copies the class Jetset project from the phone. Copy the <b>whole take folder</b>, not just the video: the tracking data lives beside it.</li>
-<li><b class="do">Process the take in Autoshot.</b> In Autoshot, choose your project and your take (use the take number from your shoot sheet) and export it for Blender. You get a folder with the video and an <code>export.json</code>.</li>
-<li><b class="do">Save it in your film folder.</b> Put that whole folder inside <code>footage</code>.</li>
-<li><b class="do">Import the take.</b> In Blender, part <b>5. After the shoot</b>, click <b>Import phone take</b> and choose the <code>export.json</code>. A new scene opens, called <b>Take · </b><i>name</i>. It shares your set. The phone's real camera moves through it, with its lens, and the footage plays on a card in front of it. Your animatic scene is not changed.
-<div class="pending" data-img="b-import-take">Screenshot coming after our first class test with the iPhone: Import phone take and the new Take scene with its camera and footage card</div></li>
+<li><b class="do">Get the takes onto the computer.</b> Jetset saves each day's takes in <b>iCloud Drive › Jetset › </b><i>project</i><b> › Takes</b>, in a folder named for the day (for example <code>myproj_2026-12-15</code>). Your teacher copies that day folder into the class Autoshot project's <code>Takes</code> folder. Copy the <b>whole day folder</b>, not just the videos: the tracking data lives beside them.</li>
+<li><b class="do">Process the take in Autoshot.</b> In Autoshot's <b>Takes</b> tab, set <b>Project Folder</b> to the class project. Choose the <b>Day</b>, then your <b>Take</b> (find your <b>TK</b> number from the shoot sheet in its name). Next to <b>Scene Blend File</b>, click <b>Set</b> and choose your film's <code>.blend</code>. Click <b>Save &amp; Run</b>.
+<figure><img src="img/b-autoshot-takes.jpg" alt="Autoshot's Takes tab. Highlighted: Project Folder, the Day and Take menus with take TK002 chosen, Scene Blend File with its Set button, and Save &amp; Run."><figcaption>Autoshot › Takes: project folder, day and take, your <code>.blend</code>, then <b>Save &amp; Run</b>.</figcaption></figure>
+Autoshot makes a folder for the take in the project's <code>Seqs</code> folder, named with the take's code (for example <code>Seqs › 605FBDA2BE</code>). Your camera track is <code>export.json</code> in its <code>blend</code> folder. If Autoshot then says <b>Your Blender add-on is not present</b>, click <b>OK</b>: the <code>export.json</code> is already made.</li>
+<li><b class="do">Import the take.</b> In Blender, part <b>5. After the shoot</b>, click <b>Import phone take</b> and choose that <code>export.json</code>. A new scene opens, called <b>Take · </b><i>code</i>. It shares your set. The phone's real camera moves through it, with its lens, and the footage plays on a card in front of it. Your animatic scene is not changed.
+<figure><img src="img/b-import-take.jpg" alt="Blender after Import phone take: a new Take scene. The phone camera is selected in the set, with its footage card in front of it, and the Outliner shows the Take collection with Track origin and Phone."><figcaption>After <b>Import phone take</b>: the phone camera (highlighted) and the <b>Take</b> collection in the Outliner. The card in front of the camera plays the take. Here it shows Jetset's grid preview; yours shows your footage.</figcaption></figure></li>
 <li><b class="do">Line it up with your plan.</b> Click the take's camera, then <kbd>Shift</kbd>-click the FramePlot camera for that shot, then click <b>Line up with shot</b>. The take now starts where the planned camera stood, facing the same way. Its height and tilt stay the phone's own.
-<div class="pending" data-img="b-lineup">Screenshot coming after our first class test with the iPhone: the take camera and the planned camera, Line up with shot</div></li>
+<figure><img src="img/b-lineup.jpg" alt="Blender after Line up with shot: the phone camera and the S03 Guard turns camera stand together, both selected, with Line up with shot highlighted in the FramePlot panel."><figcaption><b>Line up with shot</b>: the take now starts where <b>S03 · Guard turns</b> stood, facing the same way.</figcaption></figure></li>
 <li><b class="do">Compare plan and reality.</b> Look through the take's camera (<kbd>Numpad 0</kbd>) and press <kbd>Space</kbd>. Then hide <b>Footage card</b> in the Outliner to see the set on its own, moving exactly as your phone did.</li>
 <li><b class="do">Render a still.</b> Pick the best frame and render it (<b>Render › Render Image</b>, <kbd>F12</kbd>). Save it in <code>previs</code>.</li>
 </ol>
@@ -19,7 +20,7 @@ Unit 6 · Bring the take home | My First Virtual Shot · Unit 6 of 6 · 1–2 cl
 <h2>Notice: plan versus take</h2>
 <ol>
 <li>The take's camera is 20 cm lower than the planned camera. Is that a mistake?<details class="ans"><summary>Answer</summary>Not necessarily. Real operators adjust. Line up with shot keeps the phone's real height so you can <b>see</b> the difference and decide if it matters.</details></li>
-<li>Things more than 2.5 m behind the actor are hidden in the 3D view. Why?<details class="ans"><summary>Answer</summary>The footage card sits about 2.5 m in front of the camera (or at the distance Autoshot measured), so it covers anything farther away. Hide the card, or look through the camera.</details></li>
+<li>In the Take scene, things more than about 3 m from the camera are hidden in the 3D view. Why?<details class="ans"><summary>Answer</summary>The footage card sits about 3 m in front of the camera (or at the distance Autoshot measured), so it covers anything farther away. Hide the card, or look through the camera.</details></li>
 <li>The footage is fine but the set slides under the actor's feet. Which job?<details class="ans"><summary>Answer</summary><b>Tracking</b>, or <b>Placement</b> if it's a constant offset rather than a slide. Check the origin on your shoot sheet.</details></li>
 </ol>
 
@@ -37,7 +38,7 @@ Unit 6 · Bring the take home | My First Virtual Shot · Unit 6 of 6 · 1–2 cl
 
 <div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
 <ul>
-<li><b>Import phone take can't find the video.</b> Keep the whole folder from Autoshot together; don't move the video out of it.</li>
+<li><b>Import phone take can't find the video.</b> Import straight from Autoshot's <code>Seqs</code> folder and don't move or rename it: the <code>export.json</code> points to the frames Autoshot made.</li>
 <li><b>I only see one camera, but my take had two.</b> Only the first camera in an <code>export.json</code> is brought in.</li>
 <li><b>Line up with shot does nothing.</b> Select the take's camera first, then Shift-click the FramePlot camera, so the FramePlot camera is the active (brighter) one.</li>
 <li><b>I can't see my set behind the footage.</b> Hide <b>Footage card</b> in the Outliner.</li>
