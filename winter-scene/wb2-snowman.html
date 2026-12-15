@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 2 · The snowman</title><meta name="claude:search" content="One workbook in a beginner Blender winter scene series for Grade 11: numbered steps with exact values, screenshots with highlight boxes, three difficulty levels, fix-it tips and a hand-in checklist."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Workbook 2 of 5 · 1–2 classes</div>
+<h1>The snowman</h1><p>Three snowballs, coal eyes, a carrot nose and twig arms. A top hat if you want one.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">1 · Ground</a><a class="here" href="wb2-snowman.html">2 · Snowman</a><a href="wb3-tree.html">3 · Tree</a><a href="wb4-cottage.html">4 · Cottage</a><a href="wb5-camera.html">5 · Camera and render</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid2">
+<figure><img src="img/wb2-target-level1.jpg" alt="Core snowman: three spheres, two eyes, carrot nose, twig arms"><figcaption>Core.</figcaption></figure>
+<figure><img src="img/wb2-target-level3.jpg" alt="Snowman with buttons, smile, scarf and top hat"><figcaption>Levels 2 and 3: buttons, a smile, bark on the arms, a scarf and a top hat.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>The one new idea today:</b> every object has a <b>Location</b> (where it is), a <b>Rotation</b> (how it's turned) and a <b>Scale</b> (how big it is). You type all three in the orange-square <b>Object</b> tab. Type the numbers and your snowman will come out right.</div>
+
+<div class="card"><b>Two time-savers</b><br>
+<b>Same number in X, Y and Z:</b> click in the X box and drag straight down over Y and Z, then type once and press <kbd>Enter</kbd>. All three change.<br>
+<b>Copy in place:</b> press <kbd>Shift</kbd>+<kbd>D</kbd>, then <b>right-click</b>. The copy stays exactly on top of the original, ready for new numbers.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Add the bottom snowball.</b> <b>Add › Mesh › UV Sphere</b>. In the Object tab type:
+<table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>Location</td><td>−3</td><td>−0.5</td><td>0.6</td></tr><tr><td>Scale</td><td>0.6</td><td>0.6</td><td>0.6</td></tr></table>
+Name it <code>Snow bottom</code> (double-click it in the Outliner).
+<figure><img src="img/wb2-01-bottom.jpg" alt="Object tab with Location and Scale for the bottom snowball boxed"><figcaption>The bottom snowball sits on the ground at the front left.</figcaption></figure></li>
+<li><b class="do">Make it round, not bumpy.</b> Right-click the snowball › <b>Shade Smooth</b>.
+<figure><img src="img/wb2-02-smooth.jpg" alt="Right-click menu with Shade Smooth boxed"><figcaption>Shade Smooth hides the flat facets. Do this for every round thing you make.</figcaption></figure></li>
+<li><b class="do">Use your Snow material.</b> With the bottom snowball selected, in the Material tab, click the <b>ball icon</b> left of New (or left of the name) and pick <b>Snow</b> from the list. Same white as the ground, no typing. Do this before copying, and the copies get the Snow material and smooth shading for free.
+<figure><img src="img/wb2-03-snow-material.jpg" alt="Material browse list open with Snow boxed"><figcaption>The browse button lists every material in your file. Reusing one keeps colours matching.</figcaption></figure></li>
+<li><b class="do">Middle and head.</b> With the bottom snowball selected: <kbd>Shift</kbd>+<kbd>D</kbd>, right-click. Change only <b>Location Z</b> and <b>Scale</b>. Name each one.
+<table class="vals"><tr><th>Name</th><th>Location Z</th><th>Scale (all three)</th></tr><tr><td>Snow middle</td><td>1.5</td><td>0.42</td></tr><tr><td>Snow head</td><td>2.14</td><td>0.3</td></tr></table>
+<p class="check">Three snowballs, each a bit smaller, stacked and touching.</p></li>
+
+<li><b class="do">Eyes.</b> <b>Add › Mesh › UV Sphere</b>: Location <code>−3.1, −0.76, 2.22</code>, Scale <code>0.045</code> (all three). Shade Smooth. New material named <code>Coal</code>, Base Color <code>1A1A1A</code>. Then <kbd>Shift</kbd>+<kbd>D</kbd>, right-click, and change Location X to <code>−2.9</code> for the other eye. Name them <code>Eye left</code> and <code>Eye right</code>.</li>
+<li><b class="do">Carrot nose.</b> <b>Add › Mesh › Cone</b>. A small panel appears at the <b>bottom left</b> of the 3D view, called <b>Add Cone</b>. Click it open and set <b>Radius 1</b> to <code>0.05</code> and <b>Depth</b> to <code>0.3</code>.
+<figure><img src="img/wb2-04-cone-panel.jpg" alt="The Add Cone panel at the bottom left with Radius 1 and Depth boxed"><figcaption>This panel changes the shape you just added. It vanishes when you do something else. To get it back, use Edit › Adjust Last Operation (<kbd>F9</kbd>; Mac: <kbd>Fn</kbd>+<kbd>F9</kbd>) straight away, or delete the cone and add it again.</figcaption></figure>
+Then in the Object tab: Location <code>−3, −0.9, 2.14</code>, Rotation X <code>90</code>. Material <code>Carrot</code>, <span class="swatch" style="background:#F57C00"></span><code>F57C00</code>. Shade Smooth.</li>
+<li><b class="do">Twig arms.</b> <b>Add › Mesh › Cylinder</b>. In the Add Cylinder panel: Radius <code>0.025</code>, Depth <code>1</code>. Object tab: Location <code>−3.75, −0.5, 1.75</code>, Rotation Y <code>−55</code>. Material <code>Twig</code>, <span class="swatch" style="background:#5D4037"></span><code>5D4037</code>. Copy it (<kbd>Shift</kbd>+<kbd>D</kbd>, right-click), then Location X <code>−2.25</code> and Rotation Y <code>55</code>.
+<figure><img src="img/wb2-05-arms.jpg" alt="Snowman from the front with both arms, Rotation Y boxed"><figcaption>Minus 55 tilts one arm up to the left; plus 55 tilts the other up to the right.</figcaption></figure></li>
+<li><b class="do">Check from the front.</b> Hover over the 3D view and press <kbd>Numpad 1</kbd> (front view). <i>(No numpad? View › Viewpoint › Front or Right.)</i> Use Material Preview. Save (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
+<figure><img src="img/wb2-06-front.jpg" alt="Finished core snowman from the front in Material Preview"><figcaption>Core done.</figcaption></figure></li>
+</ol>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Buttons, a smile and bark</h2>
+<ol class="steps">
+<li><b class="do">Buttons.</b> Copy an eye three times. Put the copies down the middle snowball:
+<table class="vals"><tr><th>Name</th><th>Location (X, Y, Z)</th></tr><tr><td>Button 1</td><td>−3, −0.87, 1.68</td></tr><tr><td>Button 2</td><td>−3, −0.91, 1.5</td></tr><tr><td>Button 3</td><td>−3, −0.87, 1.32</td></tr></table></li>
+<li><b class="do">A smile.</b> Copy an eye, set Scale <code>0.02</code>, and make five small coal dots in a curve under the nose (Y <code>−0.77</code>):
+<table class="vals"><tr><th>X</th><th>−3.12</th><th>−3.06</th><th>−3</th><th>−2.94</th><th>−2.88</th></tr><tr><th>Z</th><td>2.07</td><td>2.03</td><td>2.02</td><td>2.03</td><td>2.07</td></tr></table>
+Make it a frown, a smirk or a surprised "o" if you'd rather. It's your snowman.</li>
+<li><b class="do">Bark on the twigs.</b> Select an arm. Click the yellow dot left of Base Color › Converter › <b>Color Ramp</b>. Set the two marker colours to <span class="swatch" style="background:#3E2723"></span><code>3E2723</code> and <span class="swatch" style="background:#8D6E63"></span><code>8D6E63</code>. Click the grey dot next to <b>Factor</b> › Texture › <b>Wave Texture</b>, Scale <code>3</code>, Distortion <code>4</code>. Both arms share the Twig material, so both change.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> A top hat, made like a modeller</h2>
+<p>Here you edit the shape itself, in <b>Edit Mode</b>. The tool deck shows these tools if you want a preview.</p>
+<ol class="steps">
+<li><b class="do">The brim.</b> <b>Add › Mesh › Cylinder</b>: Radius <code>0.28</code>, Depth <code>0.03</code>. Location <code>−3, −0.5, 2.4</code>. Name it <code>Top hat</code>.</li>
+<li><b class="do">Go into Edit Mode and pick the top.</b> Press <kbd>Tab</kbd>. Press <kbd>3</kbd> (Face select). Click the top face of the brim; it turns orange.
+<figure><img src="img/wb2-07-hat-face.jpg" alt="Edit Mode, face select, the top face of the brim selected"><figcaption>Face select is the third of the three small buttons next to "Edit Mode".</figcaption></figure></li>
+<li><b class="do">Inset.</b> Press <kbd>I</kbd>, type <code>0.1</code>, press <kbd>Enter</kbd>. A smaller circle appears inside the top face: that's where the crown will go.</li>
+<li><b class="do">Extrude.</b> Press <kbd>E</kbd>, type <code>0.34</code>, press <kbd>Enter</kbd>. The inner circle grows straight up into a tall crown. Press <kbd>Tab</kbd> to go back to Object Mode.
+<figure><img src="img/wb2-08-hat-extrude.jpg" alt="The crown extruded up from the inset face"><figcaption>Inset makes a smaller face inside; Extrude pulls it out. That's how most hats, mugs and chimneys are modelled.</figcaption></figure></li>
+<li><b class="do">Colour and band.</b> Material <code>Hat black</code>, <code>151515</code>. For a red band: a cylinder with Radius <code>0.185</code>, Depth <code>0.06</code>, Location <code>−3, −0.5, 2.45</code>. New material named <code>Hat red</code>, <code>C62828</code>.</li>
+<li><b class="do">A scarf.</b> <b>Add › Mesh › Torus</b>. In its panel: Major Radius <code>0.26</code>, Minor Radius <code>0.06</code>. Location <code>−3, −0.5, 1.86</code>. Shade Smooth. Use the Hat red material.</li>
+<li><b class="do">Make it yours.</b> Change the arm angles to wave, tilt the hat (Rotation Y <code>10</code>), or swap the scarf colour.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>My sphere appeared somewhere odd.</b> New things appear at the <b>3D cursor</b> (the red-and-white ring). Doesn't matter: type the Location and it jumps to the right spot.</li>
+<li><b>The Add Cone panel is gone.</b> Edit › Adjust Last Operation (<kbd>F9</kbd>), straight after adding. Or delete it and add again.</li>
+<li><b>The nose points up, not forward.</b> Rotation X must be 90.</li>
+<li><b>Everything is orange and I can't click things.</b> You're still in Edit Mode. Press <kbd>Tab</kbd>.</li>
+<li><b>The extrude went sideways.</b> <kbd>Ctrl</kbd>+<kbd>Z</kbd> and try again, typing the number instead of moving the mouse.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Three snowballs, smooth, using the Snow material</li><li>Two eyes, a carrot nose, two twig arms</li><li>Everything named in the Outliner</li><li>Saved, screenshot handed in</li></ul>
+<p><b>Explain it (two sentences):</b> What does your snowman's face or pose say about its personality? Which one detail does the most work?</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

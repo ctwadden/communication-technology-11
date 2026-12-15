@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 4 · The cottage</title><meta name="claude:search" content="One workbook in a beginner Blender winter scene series for Grade 11: numbered steps with exact values, screenshots with highlight boxes, three difficulty levels, fix-it tips and a hand-in checklist."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Workbook 4 of 5 · 1–2 classes</div>
+<h1>The cottage</h1><p>Walls, a pitched roof, a chimney, a front door, a big window and two side windows.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">1 · Ground</a><a href="wb2-snowman.html">2 · Snowman</a><a href="wb3-tree.html">3 · Tree</a><a class="here" href="wb4-cottage.html">4 · Cottage</a><a href="wb5-camera.html">5 · Camera and render</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid2">
+<figure><img src="img/wb4-target-level1.jpg" alt="Core cottage: walls, red roof, chimney, green door, windows"><figcaption>Core.</figcaption></figure>
+<figure><img src="img/wb4-target-level3.jpg" alt="Cottage with shingles, plank walls, glowing window with frame, door knob and step"><figcaption>Levels 2 and 3: shingles, planks, glowing windows, trim, a knob and a step.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>Every part of this house is a cube.</b> You make it flat, thin, tall or wide with Scale. That's the whole trick. The roof is the only new move. Take it one key at a time.</div>
+
+<div class="card"><b>How Scale works on a cube.</b> A new cube is 2 m on each side. Scale 1 = 2 m, Scale 0.5 = 1 m. So a wall with Scale X <code>2</code> is 4 m wide.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<p>The cottage stands at X <code>0</code>, Y <code>4</code>, at the back of the scene.</p>
+<ol class="steps">
+<li><b class="do">Walls.</b> <b>Add › Mesh › Cube</b>. Name it <code>Walls</code>.
+<table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>Location</td><td>0</td><td>4</td><td>1.2</td></tr><tr><td>Scale</td><td>2</td><td>1.5</td><td>1.2</td></tr></table>
+Material <code>Walls</code>, <span class="swatch" style="background:#D7B98E"></span><code>D7B98E</code>.
+<figure><img src="img/wb4-01-walls.jpg" alt="A wide box for the walls with Location and Scale boxed"><figcaption>A box 4 m wide, 3 m deep and 2.4 m tall, sitting on the snow.</figcaption></figure></li>
+
+<li><b class="do">Roof, part 1: a flat slab.</b> <b>Add › Mesh › Cube</b>. Name it <code>Roof</code>. Location <code>0, 4, 2.4</code>. Scale <code>2.2, 1.7, 0.05</code>. It sits on the walls like a lid and sticks out a little on every side.<br>
+Then lock that size in: <b>Object › Apply › Scale</b> (or <kbd>Ctrl</kbd>+<kbd>A</kbd> › Scale). The Scale boxes go back to 1, but the slab stays the same size.
+<figure><img src="img/wb4-02-apply.jpg" alt="Object menu, Apply, Scale boxed"><figcaption>Apply Scale makes the next step squeeze evenly. Skip it and the roof comes out lopsided.</figcaption></figure></li>
+
+<li><b class="do">Roof, part 2: pull it up and squeeze it to a point.</b> Hover over the 3D view.
+<ul>
+<li><kbd>Tab</kbd>: Edit Mode. <kbd>3</kbd>: Face select.</li>
+<li>Click the <b>top</b> face of the slab.</li>
+<li><kbd>E</kbd>, type <code>1.3</code>, <kbd>Enter</kbd>: the top lifts up 1.3 m and pulls up sides with it.</li>
+<li><kbd>S</kbd>, then <kbd>Y</kbd>, then type <code>0</code>, <kbd>Enter</kbd>: the top squeezes front-to-back into one ridge line.</li>
+<li><kbd>Tab</kbd>: back to Object Mode.</li>
+</ul>
+<figure><img src="img/wb4-03-roof.jpg" alt="Edit Mode, the extruded top squeezed into a ridge, making a pitched roof"><figcaption>Extrude (E) pulls a face out. Scale on one axis to 0 (S, Y, 0) flattens it into a line. That ridge is your pitched roof.</figcaption></figure>
+Material <code>Roof</code>, <span class="swatch" style="background:#8E3B2F"></span><code>8E3B2F</code>.</li>
+
+<li><b class="do">Chimney.</b> A cube: Location <code>1.1, 4.6, 3.75</code>, Scale <code>0.25, 0.25, 0.75</code>. Material <code>Chimney</code>, <span class="swatch" style="background:#9C4A35"></span><code>9C4A35</code>. It pokes up through the back slope.</li>
+
+<li><b class="do">Front door.</b> A cube, very thin, stuck to the front wall:
+<table class="vals"><tr><th>Name</th><th>Location</th><th>Scale</th><th>Colour</th></tr>
+<tr><td>Door</td><td>0.5, 2.5, 0.85</td><td>0.45, 0.06, 0.85</td><td><span class="swatch" style="background:#2E5E3A"></span>2E5E3A</td></tr>
+<tr><td>Big window</td><td>−1, 2.5, 1.35</td><td>0.6, 0.06, 0.45</td><td><span class="swatch" style="background:#9FC5E8"></span>9FC5E8, Roughness 0.1</td></tr></table>
+Name the materials <code>Door</code> and <code>Window</code>. Y <code>2.5</code> is the front wall. The small Y scale (0.06) means each one only pokes out a little.
+<figure><img src="img/wb4-04-front.jpg" alt="Cottage front with door and big window"><figcaption>Thin cubes, half inside the wall. From outside they look like a door and a window.</figcaption></figure></li>
+
+<li><b class="do">Side windows.</b> Copy the big window (<kbd>Shift</kbd>+<kbd>D</kbd>, right-click). Location <code>2, 4, 1.35</code>, Scale <code>0.06, 0.4, 0.4</code>. Copy again for the other side: Location X <code>−2</code>. Name them <code>Side window right</code> and <code>Side window left</code>.</li>
+
+<li><b class="do">Check from all sides, then save.</b> <kbd>Numpad 1</kbd> (front), <kbd>Numpad 3</kbd> (side), and orbit around. <i>(No numpad? View › Viewpoint › Front or Right.)</i> Everything should touch the walls. <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ol>
+<p class="check">Core done: walls, a pitched roof, a chimney, a door, a big window and two side windows, all named.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Shingles, planks and warm windows</h2>
+<ol class="steps">
+<li><b class="do">Glowing windows.</b> Window material: open <b>Emission</b>, Color <span class="swatch" style="background:#FFC46B"></span><code>FFC46B</code>, Strength <code>3</code>. Set Base Color to <code>FFE0A3</code>. Someone's home. All windows share the material, so all three glow.</li>
+<li><b class="do">Shingles.</b> Roof material (full plug-in steps: Workbook 1, Level 2): Base Color dot › <b>Brick Texture</b>. In the Brick Texture section set Color 1 <code>7A2E24</code>, Color 2 <code>9A4434</code>, Mortar <code>4A1C16</code>, Scale <code>6</code>, Mortar Size <code>0.015</code>. Rows of bricks look like rows of shingles from a distance.
+<figure><img class="tall" src="img/wb4-05-shingles.jpg" alt="Roof material with Brick Texture plugged into Base Color, shingled roof"><figcaption>Brick Texture: a useful lie. Try the same pattern on the chimney, with your own colours.</figcaption></figure></li>
+<li><b class="do">Plank walls.</b> Walls material: Base Color dot › <b>Color Ramp</b>, colours <code>C9A577</code> and <code>E8D2AE</code>. Click the grey dot next to <b>Factor</b> › Texture › <b>Wave Texture</b>: set Bands Direction to <b>Z</b>, Scale <code>4</code>, Distortion <code>2</code>. Horizontal stripes look like boards.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> The details that sell it</h2>
+<p>Small things make a model feel real. Pick at least two.</p>
+<ol class="steps">
+<li><b class="do">Door knob.</b> UV Sphere, Scale <code>0.06</code>, Location <code>0.75, 2.42, 0.85</code>, Shade Smooth, Gold material.</li>
+<li><b class="do">Window frame and bar.</b> Thin white cubes (material <code>Trim</code>, <code>FFFFFF</code>) around the big window, plus one tall thin bar down the middle: Location <code>−1, 2.43, 1.35</code>, Scale <code>0.03, 0.02, 0.45</code>.</li>
+<li><b class="do">Window sill.</b> Cube, Location <code>−1, 2.38, 0.84</code>, Scale <code>0.72, 0.14, 0.05</code>, Trim material.</li>
+<li><b class="do">Front step.</b> Cube, Location <code>0.5, 2.25, 0.08</code>, Scale <code>0.6, 0.3, 0.08</code>, material <code>Stone</code>, <code>9E9E9E</code>.</li>
+<li><b class="do">A softer edge.</b> Select the Walls. <kbd>Tab</kbd>, <kbd>2</kbd> (Edge select), click one of the four corner edges, then <kbd>Ctrl</kbd>+<kbd>B</kbd> (Bevel), move the mouse a little, click. Real corners are never razor sharp.</li>
+<li><b class="do">Your idea.</b> Snow on the roof (a white slab, squeezed the same way), a wreath (torus) on the door, a path to the door, smoke… one thing you can explain.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The roof came out lopsided or stretched.</b> You skipped Apply Scale. <kbd>Ctrl</kbd>+<kbd>Z</kbd> back to the slab, Apply Scale, try again.</li>
+<li><b>Pressing E moved the whole slab.</b> You were in Object Mode. Press <kbd>Tab</kbd> first; the header should say Edit Mode.</li>
+<li><b>I can't click the top face.</b> Press <kbd>3</kbd> for Face select, and orbit so you can see the top.</li>
+<li><b>The door is invisible.</b> It's inside the wall. Check its Y is 2.5 and its Scale Y is 0.06.</li>
+<li><b>The roof is a wedge going the wrong way.</b> You squeezed on X. <kbd>Ctrl</kbd>+<kbd>Z</kbd>, then <kbd>S</kbd>, <kbd>Y</kbd>, <code>0</code>.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Walls, pitched roof, chimney</li><li>Front door, big window, two side windows</li><li>Everything named and coloured</li><li>Saved, screenshot handed in</li></ul>
+<p><b>Explain it (two sentences):</b> What does your house make a viewer feel (cozy, lonely, spooky, cheerful)? Which colour or detail does that most?</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 1 · The ground</title><meta name="claude:search" content="One workbook in a beginner Blender winter scene series for Grade 11: numbered steps with exact values, screenshots with highlight boxes, three difficulty levels, fix-it tips and a hand-in checklist."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Workbook 1 of 5 · About 1 class</div>
+<h1>The ground</h1><p>Make a big snowy field for everything else to stand on.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a class="here" href="wb1-ground.html">1 · Ground</a><a href="wb2-snowman.html">2 · Snowman</a><a href="wb3-tree.html">3 · Tree</a><a href="wb4-cottage.html">4 · Cottage</a><a href="wb5-camera.html">5 · Camera and render</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid2">
+<figure><img src="img/wb1-target-level1.jpg" alt="A flat white snowy plane"><figcaption>Core: a flat field of snow.</figcaption></figure>
+<figure><img src="img/wb1-target-level3.jpg" alt="The snowy plane with soft bumps and shading"><figcaption>Level 3: soft drifts with a little blue in the shadows.</figcaption></figure>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first (3 minutes)</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb1-ground.mp4"></video></div>
+
+<div class="card calm"><b>You already know:</b> how to look around (orbit, zoom, pan) and how to add things with <b>Add</b>. That's all you need today.<br>
+<b>Undo is your friend:</b> <kbd>Ctrl</kbd>+<kbd>Z</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>Z</kbd>).</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Object</b>: one thing in your scene (the ground, a snowball, a light).<br>
+<b>Plane</b>: a flat square with no thickness.<br>
+<b>Material</b>: what an object's surface looks like: its colour, how shiny it is.<br>
+<b>Texture</b>: a pattern inside a material, like speckles or bricks.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Open Blender and choose General.</b> You'll see a grey cube, a camera and a light.</li>
+<li><b class="do">Delete the cube.</b> Click the cube (it turns orange). Right-click it and choose <b>Delete</b>. Or press <kbd>X</kbd>, then click Delete.
+<figure><img src="img/wb1-01-delete.jpg" alt="Right-click menu on the cube with Delete boxed"><figcaption>Right-click the cube. Delete is at the bottom of the menu.</figcaption></figure></li>
+<li><b class="do">Add the ground.</b> Click <b>Add › Mesh › Plane</b>. A small square appears in the middle.
+<figure><img src="img/wb1-02-add-plane.jpg" alt="Add menu, Mesh submenu, Plane boxed"><figcaption>Add › Mesh › Plane.</figcaption></figure></li>
+<li><b class="do">Make it big.</b> On the right, click the <b>orange square</b> tab (Object). Find <b>Scale</b>. Click in <b>X</b>, type <code>20</code>, press <kbd>Enter</kbd>. Do the same for <b>Y</b>. Leave Z at 1.
+<figure><img src="img/wb1-03-scale.jpg" alt="Object properties with Scale X and Y set to 20"><figcaption>Scale X 20, Y 20. Now the plane is 40 m across. Scroll out to see all of it.</figcaption></figure>
+<p class="check">The plane fills most of the grid.</p></li>
+<li><b class="do">Name it.</b> In the list at the top right (the <b>Outliner</b>), double-click <b>Plane</b>. Type <code>Ground</code> and press <kbd>Enter</kbd>.
+<figure><img src="img/wb1-04-rename.jpg" alt="Outliner showing Ground"><figcaption>Good names save you later, when there are 40 objects in the list.</figcaption></figure></li>
+<li><b class="do">Give it a material.</b> Click the <b>red-and-white ball</b> tab (Material), near the bottom of the column of tabs. If you can't see it, scroll that column. Click <b>New</b>.
+<figure><img src="img/wb1-05-new.jpg" alt="Material tab with the New button boxed"><figcaption>Material tab › New.</figcaption></figure></li>
+<li><b class="do">Make it snow.</b> Double-click the material's name (<code>Material</code>) and type <code>Snow</code>. Then click the light-grey colour box next to <b>Base Color</b>. In the <b>Hex</b> box, type <code>F4F7FB</code> and press <kbd>Enter</kbd>. Set <b>Roughness</b> to <code>0.6</code>.
+<figure><img src="img/wb1-06-snow.jpg" alt="Material named Snow, Base Color and Roughness boxed"><figcaption>Snow: <span class="swatch" style="background:#F4F7FB"></span>F4F7FB, Roughness 0.6. Pure white looks fake; a tiny bit of blue looks cold.</figcaption></figure></li>
+<li><b class="do">See the colour.</b> At the top right of the 3D view, click the third ball: <b>Material Preview</b>.
+<figure><img src="img/wb1-07-preview.jpg" alt="Viewport shading buttons, Material Preview boxed"><figcaption>Solid shows shapes. Material Preview shows colours. (The tool deck has all four.)</figcaption></figure></li>
+<li><b class="do">Save your project.</b> <b>File › Save As</b>. Pick your class folder, name it <code>My-Winter-Scene.blend</code>, click <b>Save As</b>. You'll use this one file for all five workbooks.
+<figure><img src="img/wb1-08-save.jpg" alt="File menu with Save As boxed"><figcaption>File › Save As. After today, just press <kbd>Ctrl</kbd>+<kbd>S</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>S</kbd>) to save.</figcaption></figure></li>
+</ol>
+<p class="check">Core done: a big white plane called Ground, with a material called Snow, saved as My-Winter-Scene.blend.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Snow that isn't flat white</h2>
+<p>Real snow has soft patches of light and shadow. A <b>Noise Texture</b> makes the patches, and a <b>Color Ramp</b> picks their two colours.</p>
+<ol class="steps">
+<li><b class="do">Plug a Color Ramp into Base Color.</b> In the Material tab, click the small <b>yellow dot</b> just left of the Base Color box. In the list that opens, under <b>Converter</b>, click <b>Color Ramp</b>.
+<figure><img src="img/wb1-09-link.jpg" alt="The list that opens from the Base Color dot, Color Ramp boxed"><figcaption>The dot opens a list of things you can plug in. Color Ramp is in the Converter column.</figcaption></figure></li>
+<li><b class="do">Pick the two snow colours.</b> A bar from black to white appears. Click the <b>left</b> marker on the bar: set <b>Pos</b> to <code>0.35</code> and its colour to <code>F4F7FB</code>. Click the <b>right</b> marker: set Pos <code>0.7</code> and colour <code>D6E4F2</code> (pale blue).</li>
+<li><b class="do">Plug in the pattern.</b> Under the bar, click the grey dot next to <b>Factor</b> and choose <b>Noise Texture</b> (Texture column). Open its little arrow and set <b>Scale</b> to <code>4</code>.
+<figure><img src="img/wb1-10-noise.jpg" alt="Color Ramp and Noise Texture in the Material tab, soft patchy snow in the view"><figcaption>Bigger Scale means smaller patches. Try 2 and 10 and see.</figcaption></figure></li>
+</ol>
+<figure><img src="img/wb1-target-level2.jpg" alt="Snow plane with soft white and pale blue patches"><figcaption>Level 2 done: soft patches of white and pale blue.</figcaption></figure>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Snow drifts</h2>
+<p><b>Modifiers</b> change an object's shape without you moving any points. You can switch them off or delete them any time.</p>
+<ol class="steps">
+<li><b class="do">Give the plane more points.</b> Click the <b>blue wrench</b> tab (Modifiers) › <b>Add Modifier › Generate › Subdivision Surface</b>. Click <b>Simple</b>. Set <b>Levels Viewport</b> to <code>6</code> and <b>Render</b> to <code>6</code>.</li>
+<li><b class="do">Push the points up and down.</b> <b>Add Modifier › Deform › Displace</b>. Click <b>New</b> next to Texture. Set <b>Strength</b> to <code>0.3</code>.</li>
+<li><b class="do">Make the bumps soft.</b> In the Displace modifier, click the small button just right of the texture name (it opens the Texture tab). Set <b>Type</b> to <b>Clouds</b> and <b>Size</b> to <code>2</code>.
+<figure><img src="img/wb1-11-bumps.jpg" alt="Modifier tab with Subdivision Surface and Displace, bumpy ground in the view"><figcaption>Two modifiers, top to bottom: first more points, then push them.</figcaption></figure></li>
+<li><b class="do">Your call.</b> Try Strength <code>0.1</code> (barely there) or <code>1</code> (big hills). Bumps move the ground up and down, so things standing on it may float or sink a little. Stay at 0.3 or lower, or switch this modifier off (its screen icon) while you build Workbooks 2–4.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>I can't see my plane.</b> Hover over the 3D view and press <kbd>Home</kbd>, or use <b>View › Frame All</b> (Mac laptops have no Home key).</li>
+<li><b>Everything's still grey.</b> Switch to Material Preview (Core step 8).</li>
+<li><b>No Material tab.</b> The tabs only show for the selected object. Click the ground first.</li>
+<li><b>I typed in the wrong box.</b> <kbd>Ctrl</kbd>+<kbd>Z</kbd>, or type the right number over it.</li>
+<li><b>The ground turned black and white stripes.</b> The Factor dot got the wrong thing. Click the dot again and choose Noise Texture.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done">
+<li>One plane named <b>Ground</b>, Scale 20 × 20</li>
+<li>A material named <b>Snow</b></li>
+<li>Saved as <b>My-Winter-Scene.blend</b></li>
+<li>Screenshot handed in</li></ul>
+<p><b>Explain it (two sentences):</b> Why does slightly blue snow look colder than pure white? Where have you seen that in a film, ad or photo?</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

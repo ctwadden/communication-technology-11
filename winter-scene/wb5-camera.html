@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 5 · Camera and render</title><meta name="claude:search" content="One workbook in a beginner Blender winter scene series for Grade 11: numbered steps with exact values, screenshots with highlight boxes, three difficulty levels, fix-it tips and a hand-in checklist."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Workbook 5 of 5 · 1–2 classes</div>
+<h1>Camera and render</h1><p>Point the camera like a filmmaker: a long shot, a medium shot and a close-up. Render each one.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">1 · Ground</a><a href="wb2-snowman.html">2 · Snowman</a><a href="wb3-tree.html">3 · Tree</a><a href="wb4-cottage.html">4 · Cottage</a><a class="here" href="wb5-camera.html">5 · Camera and render</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid3">
+<figure><img src="img/wb5-long-day.jpg" alt="Long shot: the whole scene"><figcaption><b>Long shot</b>: everything. Tells us where we are.</figcaption></figure>
+<figure><img src="img/wb5-medium-day.jpg" alt="Medium shot: the snowman from the waist up"><figcaption><b>Medium shot</b>: one subject, waist up. Tells us who.</figcaption></figure>
+<figure><img src="img/wb5-close-day.jpg" alt="Close-up: the snowman's face"><figcaption><b>Close-up</b>: a face. Tells us how they feel.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>A render is a photo of your scene, taken by the camera.</b> Only what the camera sees ends up in the picture. That's why you aim it first.</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Camera view</b>: looking through the camera, with a frame showing the edges of the picture.<br>
+<b>Focal length</b>: the camera's zoom. Small numbers (24, 35) see wide; big numbers (50, 85) see close.<br>
+<b>Render</b>: Blender works out the light and makes the final picture. It takes a few seconds to a minute.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Set the picture size.</b> Click the <b>printer</b> tab (Output) in the Properties column. Resolution X <code>1920</code>, Y <code>1080</code>, <code>100</code>%. That's HD video size.</li>
+<li><b class="do">Look through the camera.</b> Hover over the 3D view and press <kbd>Numpad 0</kbd> (or View › Cameras › Active Camera). The frame you see is your picture.</li>
+<li><b class="do">Long shot.</b> Click the camera in the Outliner. Object tab:
+<table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>Location</td><td>0.4</td><td>−12.5</td><td>2.6</td></tr><tr><td>Rotation</td><td>87</td><td>0</td><td>0</td></tr></table>
+Then the <b>green camera</b> tab (Camera data): <b>Focal Length</b> <code>35</code>.
+<figure><img src="img/wb5-01-camera-view.jpg" alt="Camera view with the whole scene inside the frame, Location and Rotation boxed"><figcaption>Rotation X 90 looks straight ahead; 87 tilts down a touch so the ground shows.</figcaption></figure></li>
+<li><b class="do">Render it.</b> Press <kbd>F12</kbd> (Mac: <kbd>Fn</kbd>+<kbd>F12</kbd>), or <b>Render › Render Image</b>. A new window opens and the picture builds. <span class="cap-inline">Wait until it stops changing.</span></li>
+<li><b class="do">Save it.</b> In the render window: <b>Image › Save As</b>. Pick your class folder, name it <code>01-long.png</code>, click <b>Save As Image</b>. Close the render window. <span class="cap-inline">Rendered but not saved = gone. Save every render.</span></li>
+<li><b class="do">Medium shot.</b> Same camera, new numbers: Location <code>−3, −4.8, 1.75</code>, Rotation <code>90, 0, 0</code>, Focal Length <code>50</code>. <kbd>F12</kbd>, then save as <code>02-medium.png</code>.</li>
+<li><b class="do">Close-up.</b> Location <code>−3, −3.1, 2.25</code>, Rotation <code>90, 0, 0</code>, Focal Length <code>50</code>. <kbd>F12</kbd>, save as <code>03-close.png</code>.</li>
+<li><b class="do">Save the project too.</b> <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ol>
+<p class="check">Core done: three PNG files, long, medium and close.</p>
+
+<h3>Aim it your own way (instead of typing)</h3>
+<div class="card">In camera view, hover over the 3D view and press <kbd>N</kbd>. In the <b>View</b> tab, under <b>View Lock</b>, tick <b>Camera to View</b>. Now orbiting, zooming and panning move the camera itself. Frame your shot, then <b>untick it</b> so you don't bump it by accident.<br>
+Another way: look around until you like the view, then <b>View › Align View › Align Active Camera to View</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Numpad 0</kbd>).</div>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Evening light</h2>
+<figure><img src="img/wb5-long-evening.jpg" alt="The long shot at evening: dark blue sky, glowing windows and tree lights"><figcaption>Same scene, same camera. Only the light changed.</figcaption></figure>
+<ol class="steps">
+<li><b class="do">Darker sky.</b> Click the <b>red globe</b> tab (World). Color <span class="swatch" style="background:#3B4F7D"></span><code>3B4F7D</code>, Strength <code>0.8</code>.</li>
+<li><b class="do">Softer, bluer sun.</b> Click the Light in the Outliner, then the <b>green bulb</b> tab. Set it to <b>Sun</b> if it isn't. Strength <code>1.5</code>, Color <code>C9D6FF</code>.</li>
+<li><b class="do">Re-render the long shot.</b> Put the long-shot numbers back in the camera (Location <code>0.4, −12.5, 2.6</code>, Rotation <code>87, 0, 0</code>, Focal Length <code>35</code>), then <kbd>F12</kbd> and save as <code>04-evening.png</code>. Anything with Emission (windows, tree lights) now pops.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Make the snowman move</h2>
+<p>An animation is a set of <b>keyframes</b>: "at this frame, be here". Blender fills in the frames between.</p>
+<ol class="steps">
+<li><b class="do">Group the snowman.</b> In the 3D view, click one snowman part (an eye, say). <kbd>Shift</kbd>+click each other snowman part. <kbd>Shift</kbd>+click the <b>bottom snowball last</b>: last means it becomes the "parent". Press <kbd>Ctrl</kbd>+<kbd>P</kbd> › <b>Object</b>. Now moving the bottom snowball moves the whole snowman.</li>
+<li><b class="do">First keyframe.</b> At the bottom, the Timeline: set the frame to <code>1</code>. Select the bottom snowball. Hover over the 3D view and press <kbd>I</kbd>. A yellow diamond appears on the timeline. (Blender saves Location, Rotation and Scale together. That's fine.)</li>
+<li><b class="do">Second keyframe.</b> Set the frame to <code>72</code> (3 seconds at 24 fps). Type a new Location, for example <code>−1, 1.7, 0.6</code> (at the cottage window) or <code>1.2, −0.8, 0.6</code> (next to the tree). Hover back over the 3D view and press <kbd>I</kbd> again.</li>
+<li><b class="do">Watch it.</b> Press <kbd>Space</kbd> to play, <kbd>Space</kbd> again to stop. In the Timeline, set <b>End</b> to <code>72</code> (bottom right) so it stops there.
+<figure><img src="img/wb5-04-keyframes.jpg" alt="Timeline with two keyframes at 1 and 72"><figcaption>Two diamonds = start and end. Add more in between for a wobble or a turn: change Rotation, then press <kbd>I</kbd> again.</figcaption></figure></li>
+<li><b class="do">Render the movie.</b> Output tab › Output section: click the folder icon and pick your class folder. Set <b>Media Type</b> to <b>Video</b>, and under Encoding set Container to <b>MPEG-4</b>. Then <b>Render › Render Animation</b> (<kbd>Ctrl</kbd>+<kbd>F12</kbd>). It renders every frame; this takes a while.</li>
+<li><b class="do">Your story.</b> Does the snowman peek in the window? Turn to look at the tree? Add a camera move? One clear action reads better than lots of small ones.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The render is all grey or black.</b> You're seeing from the camera, but the camera points at nothing. Re-type the Location and Rotation.</li>
+<li><b>I typed the numbers but moved the snowman.</b> Click the camera in the Outliner first.</li>
+<li><b>F12 does nothing on my laptop.</b> Use <kbd>Fn</kbd>+<kbd>F12</kbd>, or Render › Render Image.</li>
+<li><b>No Numpad.</b> Use the camera icon at the right edge of the 3D view, or View › Cameras › Active Camera.</li>
+<li><b>Everything moved when I orbited.</b> Lock Camera to View is still on. Untick it, then <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+<li><b>The snowman left its arms behind.</b> The arms weren't parented. In the 3D view, select the arm, then <kbd>Shift</kbd>+click the bottom snowball, <kbd>Ctrl</kbd>+<kbd>P</kbd> › Object.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li><code>01-long.png</code>, <code>02-medium.png</code>, <code>03-close.png</code></li><li>Project saved</li><li>Level 2 or 3 extras, if you did them</li><li>All files handed in</li></ul>
+<p><b>Explain it:</b> For each shot, finish the sentence. "I used a <u>&nbsp;long / medium / close&nbsp;</u> shot here <b>because</b> I wanted the viewer to ___."</p>
+<div class="write"></div><div class="write"></div><div class="write"></div></div>
+</main></body></html>

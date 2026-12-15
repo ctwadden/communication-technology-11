@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 3 · The holiday tree</title><meta name="claude:search" content="One workbook in a beginner Blender winter scene series for Grade 11: numbered steps with exact values, screenshots with highlight boxes, three difficulty levels, fix-it tips and a hand-in checklist."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Workbook 3 of 5 · About 1 class</div>
+<h1>The holiday tree</h1><p>Stack three cones on a trunk, put a star on top, and decorate it your way.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">1 · Ground</a><a href="wb2-snowman.html">2 · Snowman</a><a class="here" href="wb3-tree.html">3 · Tree</a><a href="wb4-cottage.html">4 · Cottage</a><a href="wb5-camera.html">5 · Camera and render</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid2">
+<figure><img src="img/wb3-target-level1.jpg" alt="Core tree: trunk, three green cones, gold ball on top, ornaments"><figcaption>Core.</figcaption></figure>
+<figure><img src="img/wb3-target-level3.jpg" alt="Tree with textured needles, shiny ornaments, glowing lights, a star and gifts"><figcaption>Levels 2 and 3: needle texture, shiny ornaments, lights, a real star and gifts.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>Cartoony or believable?</b> Both are right. Decide now, and let it guide your colours: bright and simple reads cartoony; darker greens and fewer, shinier ornaments read more real.</div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<p>The tree stands at X <code>3.2</code>, Y <code>0.5</code>. Every part uses those two numbers; only Z (height) changes.</p>
+<ol class="steps">
+<li><b class="do">Trunk.</b> <b>Add › Mesh › Cylinder</b>. In the Add Cylinder panel (bottom left): Radius <code>0.25</code>, Depth <code>1</code>. Location <code>3.2, 0.5, 0.5</code>. Name it <code>Trunk</code>. Material <code>Bark</code>, <span class="swatch" style="background:#6D4C41"></span><code>6D4C41</code>.</li>
+<li><b class="do">Bottom layer.</b> <b>Add › Mesh › Cone</b>. In the Add Cone panel: <b>Radius 1</b> <code>1.5</code>, <b>Depth</b> <code>2</code>. Location <code>3.2, 0.5, 2</code>. Name it <code>Tree bottom</code>. Material <code>Needles</code>, <span class="swatch" style="background:#2E7D32"></span><code>2E7D32</code>. <span class="cap-inline">Radius 1 is the bottom of the cone. Radius 2 stays 0, so the top comes to a point.</span></li>
+<li><b class="do">Two more layers.</b> Add two more cones, each smaller and higher. Give both the Needles material (browse button › Needles).
+<table class="vals"><tr><th>Name</th><th>Radius 1</th><th>Depth</th><th>Location Z</th></tr><tr><td>Tree middle</td><td>1.2</td><td>1.8</td><td>3.1</td></tr><tr><td>Tree top</td><td>0.85</td><td>1.5</td><td>4.1</td></tr></table>
+<figure><img src="img/wb3-02-cones.jpg" alt="Three stacked green cones on the trunk"><figcaption>Each cone's point hides inside the next one up, so it looks like one tree.</figcaption></figure></li>
+<li><b class="do">Something on top.</b> <b>Add › Mesh › Ico Sphere</b>. Location <code>3.2, 0.5, 4.95</code>, Scale <code>0.22</code>. Material <code>Gold</code>, <span class="swatch" style="background:#FFC107"></span><code>FFC107</code>. (Level 3 swaps this for a real star.)</li>
+<li><b class="do">One ornament, exactly.</b> <b>Add › Mesh › UV Sphere</b>, Scale <code>0.14</code>, Shade Smooth. Location <code>2.3, −0.2, 1.45</code>. Material <code>Ornament red</code>, <span class="swatch" style="background:#D32F2F"></span><code>D32F2F</code>.</li>
+<li><b class="do">More ornaments, by hand.</b> With the ornament selected, press <kbd>Shift</kbd>+<kbd>D</kbd> and move the mouse: the copy follows. Click to drop it on the tree. Make at least six. Check from the front (<kbd>Numpad 1</kbd>) and the side (<kbd>Numpad 3</kbd>). <i>(No numpad? View › Viewpoint › Front or Right.)</i>  each one should touch the green, not float.
+<figure><img src="img/wb3-03-duplicate.jpg" alt="A copied ornament following the mouse"><figcaption>Moving with the mouse slides things across your screen. If one ends up inside the tree, press <kbd>G</kbd> then <kbd>Y</kbd> and move the mouse to slide it forward or back.</figcaption></figure></li>
+<li><b class="do">Mix the colours.</b> Make a second material, <code>Ornament blue</code>, <span class="swatch" style="background:#1E88E5"></span><code>1E88E5</code>, and give it to some ornaments. Gold works too: pick Gold from the browse list. Save.</li>
+</ol>
+<p class="check">Core done: a trunk, three cones, a top piece and at least six ornaments in two or more colours.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Shiny ornaments, real-looking needles</h2>
+<ol class="steps">
+<li><b class="do">Shiny.</b> Select an ornament. In its material set <b>Metallic</b> <code>1</code> and <b>Roughness</b> <code>0.25</code>. Do the same for each ornament material and for Gold. Metal reflects the sky, so it looks like glass baubles.</li>
+<li><b class="do">Needles with light and dark.</b> Select a cone. Needles material: Base Color dot › <b>Color Ramp</b>, colours <span class="swatch" style="background:#1B5E20"></span><code>1B5E20</code> and <span class="swatch" style="background:#43A047"></span><code>43A047</code>. Factor dot › <b>Noise Texture</b>, Scale <code>6</code>. (Full steps: Workbook 1, Level 2.)
+<figure><img class="tall" src="img/wb3-04-needles.jpg" alt="Needles material with Color Ramp and Noise Texture, textured tree"><figcaption>All three cones share one material, so they change together.</figcaption></figure></li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Lights, a real star and gifts</h2>
+<ol class="steps">
+<li><b class="do">Lights that glow.</b> Make a tiny sphere (Scale <code>0.07</code>) with a new material, <code>Light glow</code>. Open its <b>Emission</b> section: Color <span class="swatch" style="background:#FFE082"></span><code>FFE082</code>, Strength <code>8</code>. Copy it around the tree. Emission makes an object give off light; you'll really see it in Workbook 5's evening render.</li>
+<li><b class="do">A five-point star, made in Edit Mode.</b> Delete the gold ball. <b>Add › Mesh › Circle</b>. In the Add Circle panel set <b>Vertices</b> <code>10</code> and <b>Fill Type</b> <b>N-Gon</b>.
+<ul>
+<li>Press <kbd>Tab</kbd> (Edit Mode), then <kbd>1</kbd> (Vertex select), then <kbd>A</kbd> (select all).</li>
+<li><b>Select › Checker Deselect</b>. Every second point is now unselected.</li>
+<li>Press <kbd>S</kbd>, type <code>0.45</code>, press <kbd>Enter</kbd>. The selected points pull in, and you have a star.</li>
+<li>Press <kbd>A</kbd>, then <kbd>E</kbd>, type <code>0.25</code>, <kbd>Enter</kbd> to give it thickness. Press <kbd>Tab</kbd>.</li>
+</ul>
+Name it <code>Star</code>. Object tab: Location <code>3.2, 0.5, 4.95</code>, Rotation X <code>90</code>, Scale <code>0.35</code>. Material Gold. If your star points down, set Rotation Y to <code>36</code>.
+<figure><img src="img/wb3-05-star.jpg" alt="Edit Mode, vertex select, every second point of a 10-point circle pulled in to make a star"><figcaption>Ten points around a circle. Pull in every second one, and you get a five-point star.</figcaption></figure></li>
+<li><b class="do">Gifts.</b> A cube, Scale <code>0.3</code>, Location <code>2.6, −0.4, 0.3</code>, near the trunk, with a wrapping-paper colour. For a ribbon, copy it and set Scale <code>0.306, 0.06, 0.306</code> with a ribbon colour. Make a second gift a different size.</li>
+<li><b class="do">Make it yours.</b> A different topper, a garland made from a stretched torus, snow on the branches, or a theme colour: one change you can explain.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The cones are upside down.</b> Rotation should be 0, 0, 0. A cone's point faces up when you add it.</li>
+<li><b>The copy moved somewhere far away.</b> Right-click (or <kbd>Esc</kbd>) while it's moving to put it back, then try again with smaller mouse moves.</li>
+<li><b>Ornaments look flat and grey.</b> Turn on Material Preview, and Shade Smooth each one.</li>
+<li><b>Checker Deselect is greyed out.</b> You need to be in Edit Mode with everything selected first (<kbd>Tab</kbd>, then <kbd>A</kbd>).</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Trunk and three cones, named</li><li>A top piece and at least six ornaments in two or more colours</li><li>Saved, screenshot handed in</li></ul>
+<p><b>Explain it (two sentences):</b> Is your tree cartoony or believable? Name two choices you made <b>because</b> of that.</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blender tool deck · Communication 11</title><meta name="claude:search" content="A slide deck of core Blender tools for beginners: viewport shading modes, Object and Edit Mode, selecting points, edges and faces, move, rotate, scale, extrude, inset, bevel and loop cut, with before-and-after pictures. Ends with a six-question self-check quiz. Keyboard shortcut cheat sheet.">
+<style>
+:root{--ink:#1d2433;--soft:#5a6478;--or:#ff8c00;--bg:#0f1726}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.deck{height:100%;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:min(96vw,170vh);aspect-ratio:16/9;background:#fff;color:var(--ink);border-radius:14px;padding:3.2% 4%;position:relative;overflow:hidden;font-size:min(1.9vw,3.4vh)}
+.slide.on{display:flex;flex-direction:column}
+.slide h1{font-size:2.3em;margin:0 0 .3em}.slide h2{font-size:1.75em;margin:0 0 .4em}
+.slide p,.slide li{line-height:1.4;margin:.25em 0}
+.k{display:inline-block;font:700 .9em ui-monospace,Menlo,Consolas,monospace;background:#eef2f8;border:1px solid #c3cbd8;border-bottom-width:3px;border-radius:.3em;padding:0 .35em;min-width:1.3em;text-align:center}
+.row{display:flex;gap:3%;flex:1;min-height:0;align-items:center}
+.row>div{flex:1;min-width:0;text-align:center}
+.row img{width:100%;max-height:52vh;object-fit:contain;border-radius:10px}
+.cap{font-size:.85em;color:var(--soft);margin-top:.2em}
+.cap b{color:var(--ink)}
+.arrow{font-size:2.4em;color:var(--or);flex:0 0 auto!important}
+.try{margin-top:auto;background:#fff4e5;border-left:.35em solid var(--or);padding:.45em .8em;border-radius:6px}
+.try::before{content:"Try it: ";font-weight:800}
+.big{font-size:3em;font-weight:800;color:var(--or)}
+table.keys{border-collapse:collapse;width:100%;font-size:.86em}
+table.keys td{border-bottom:1px solid #e3e7ee;padding:.28em .5em;vertical-align:top}
+table.keys td:first-child{white-space:nowrap;width:28%}
+.two{columns:2;column-gap:4%}
+.title{background:linear-gradient(135deg,#1f3b63,#2f6fb2);color:#fff;justify-content:center}
+.title .cap{color:#dfe8f5}
+.notes{display:none;position:absolute;left:0;right:0;bottom:0;background:#fffbe6;border-top:2px solid #e6d38a;padding:.6em 1.2em;font-size:.78em;color:#4a3d00}
+body.shownotes .notes{display:block}
+.bar{position:fixed;left:0;top:0;height:5px;background:var(--or);transition:width .2s}
+.nav{position:fixed;bottom:10px;right:14px;color:#9fb0c8;font-size:13px}
+.nav button{background:#24324a;color:#fff;border:0;border-radius:6px;padding:6px 12px;margin-left:4px;cursor:pointer;font-size:14px}
+#quiz{columns:2;column-gap:3%;font-size:.8em}.q{border:1px solid #d9dee8;border-radius:10px;padding:.5em .8em;margin:0 0 .6em;break-inside:avoid}
+.q button{font-size:.85em;margin:.2em .3em 0 0;padding:.25em .7em;border-radius:6px;border:1px solid #b9c3d3;background:#f4f6fa;cursor:pointer}
+.q button.right{background:#dff3df;border-color:#2e7d32}.q button.wrong{background:#fde2e2;border-color:#c62828}
+.q .why{font-size:.82em;color:var(--soft);min-height:1.2em}
+@media print{body{background:#fff}.slide{display:flex!important;break-after:page;width:100%;border:1px solid #ccc}.nav,.bar{display:none}.notes{display:block;position:static;margin-top:auto}}
+</style></head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck">
+
+<section class="slide title on">
+<h1>Blender tool deck</h1>
+<p style="font-size:1.2em">The few tools that do most of the work.</p>
+<p class="cap">→ or Space: next · ←: back · <b>N</b>: speaker notes · Communication 11 · My Winter Scene</p>
+<div class="notes">Teacher: use this before Workbook 2, or pull single slides up when a student hits that step. Each tool slide has one picture, the key, and one thing to try.</div>
+</section>
+
+<section class="slide">
+<h2>Four ways to look at your scene</h2>
+<div class="row">
+<div><img src="img/deck-shade-wire.jpg" alt="Wireframe view: only lines"><div class="cap"><b>Wireframe</b><br>See through everything</div></div>
+<div><img src="img/deck-shade-solid.jpg" alt="Solid view: plain grey shapes"><div class="cap"><b>Solid</b><br>Shapes only. Fast.</div></div>
+<div><img src="img/deck-shade-preview.jpg" alt="Material Preview: colours and textures"><div class="cap"><b>Material Preview</b><br>Colours and textures</div></div>
+<div><img src="img/deck-shade-rendered.jpg" alt="Rendered: your real lights and sky"><div class="cap"><b>Rendered</b><br>Your real lights and sky</div></div>
+</div>
+<p>The four balls at the top right of the 3D view. Or hold <span class="k">Z</span> for a round menu.</p>
+<div class="try">Build in <b>Solid</b>. Check colours in <b>Material Preview</b>. Use <b>Wireframe</b> to click something hidden behind something else.</div>
+<div class="notes">None of these change your file. They only change what you see while you work. Rendered is the slowest; switch back to Solid if the computer gets sluggish.</div>
+</section>
+
+<section class="slide">
+<h2>Object Mode and Edit Mode</h2>
+<div class="row">
+<div style="text-align:left"><p class="big"><span class="k">Tab</span></p>
+<p><b>Object Mode</b>: move, turn and resize <b>whole things</b>. A snowball, a door.</p>
+<p><b>Edit Mode</b>: change the <b>shape</b> of one thing, by moving its points, edges and faces.</p>
+<p>The menu at the top left of the 3D view says which mode you're in.</p></div>
+<div><img src="img/deck-extrude-after.jpg" alt="A cube whose top was pulled up in Edit Mode"><div class="cap">Edit Mode: the top of this cube was pulled up.</div></div>
+</div>
+<div class="try">Click a cube, press <span class="k">Tab</span>, look at the menu at the top left, press <span class="k">Tab</span> again.</div>
+<div class="notes">Most "Blender is broken" moments are really "I'm in the wrong mode". If clicking selects dots instead of objects, you're in Edit Mode: press Tab.</div>
+</section>
+
+<section class="slide">
+<h2>Points, edges, faces</h2>
+<div class="row">
+<div><img src="img/deck-select-vertex.jpg" alt="One corner point selected"><div class="cap"><span class="k">1</span> <b>Vertex</b>: one point</div></div>
+<div><img src="img/deck-select-edge.jpg" alt="One edge selected"><div class="cap"><span class="k">2</span> <b>Edge</b>: a line between two points</div></div>
+<div><img src="img/deck-select-face.jpg" alt="The top face selected"><div class="cap"><span class="k">3</span> <b>Face</b>: a flat side</div></div>
+</div>
+<p>In Edit Mode, press <span class="k">1</span> <span class="k">2</span> <span class="k">3</span> (the top row, not the numpad), or click the three small buttons next to "Edit Mode".</p>
+<div class="try">Every 3D model is just points joined by edges, with faces filled in between. Find all 8 points of the default cube.</div>
+<div class="notes">The numpad numbers change the view; the top-row numbers change the select mode in Edit Mode. Students mix these up: point at the keyboard.</div>
+</section>
+
+<section class="slide">
+<h2>Selecting</h2>
+<div class="two">
+<table class="keys">
+<tr><td><b>Click</b></td><td>Select one thing</td></tr>
+<tr><td><span class="k">Shift</span> + click</td><td>Add to the selection (click again to remove)</td></tr>
+<tr><td><span class="k">A</span></td><td>Select all</td></tr>
+<tr><td><span class="k">Alt</span>+<span class="k">A</span></td><td>Select nothing</td></tr>
+<tr><td><span class="k">B</span>, then drag</td><td>Box select</td></tr>
+<tr><td><span class="k">Alt</span> + click an edge</td><td>Select a whole loop of edges going around</td></tr>
+<tr><td><span class="k">L</span> (hover)</td><td>Select everything joined to the part under the mouse</td></tr>
+<tr><td>Wireframe or <span class="k">Alt</span>+<span class="k">Z</span></td><td>X-ray: select through things</td></tr>
+</table></div>
+<div class="try">Mac laptops: if <span class="k">Alt</span>+click doesn't work, it's <span class="k">Option</span>+click.</div>
+<div class="notes">Box select only grabs what you can see unless X-ray is on. That's why students "miss" the back points.</div>
+</section>
+
+<section class="slide">
+<h2>Move, rotate, scale</h2>
+<div class="row">
+<div style="text-align:left">
+<p><span class="k">G</span> grab (move) · <span class="k">R</span> rotate · <span class="k">S</span> scale</p>
+<p>Then, optionally, <span class="k">X</span> <span class="k">Y</span> or <span class="k">Z</span> to lock to one direction.</p>
+<p>Then type a number, and <span class="k">Enter</span>.</p>
+<p style="margin-top:.8em"><b>Examples</b><br><span class="k">G</span> <span class="k">Z</span> <code>1</code> = up 1 m<br><span class="k">R</span> <span class="k">Z</span> <code>45</code> = turn 45°<br><span class="k">S</span> <code>2</code> = twice as big<br><span class="k">S</span> <span class="k">Y</span> <code>0</code> = squash flat front-to-back</p>
+<p>Changed your mind halfway? Right-click or <span class="k">Esc</span>.</p></div>
+<div><img src="img/deck-loopcut-scaled.jpg" alt="A cube with its middle loop scaled out"><div class="cap">Works in Edit Mode too: the middle loop here was scaled out with <span class="k">S</span>.</div></div>
+</div>
+<div class="try">Workbook 4's roof is <span class="k">S</span> <span class="k">Y</span> <code>0</code>.</div>
+<div class="notes">Colours help: X is red, Y is green, Z is blue, matching the lines on the floor grid.</div>
+</section>
+
+<section class="slide">
+<h2>Extrude <span class="k">E</span></h2>
+<div class="row">
+<div><img src="img/deck-extrude-before.jpg" alt="Cube with top face selected"><div class="cap">Select a face</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-extrude-after.jpg" alt="The top face pulled up, with new walls"><div class="cap"><span class="k">E</span>, move or type <code>1</code>, <span class="k">Enter</span></div></div>
+</div>
+<p><b>Extrude pulls a face out and builds new walls behind it.</b> It's how you grow a shape: chimneys, arms, the crown of a hat, a roof.</p>
+<div class="try">Edit Mode, <span class="k">3</span>, click the top of a cube, <span class="k">E</span>, type <code>1</code>, <span class="k">Enter</span>.</div>
+<div class="notes">If students cancel an extrude with right-click, the new face is still there, just not moved: it sits exactly on top of the old one and causes odd shading later. Ctrl+Z is the clean fix.</div>
+</section>
+
+<section class="slide">
+<h2>Inset <span class="k">I</span></h2>
+<div class="row">
+<div><img src="img/deck-select-face.jpg" alt="Cube with top face selected"><div class="cap">Select a face</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-inset-after.jpg" alt="A smaller face inside the top face"><div class="cap"><span class="k">I</span>, type <code>0.3</code>: a smaller face inside</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-inset-extrude.jpg" alt="The inset face extruded up"><div class="cap">then <span class="k">E</span>: a step up</div></div>
+</div>
+<p><b>Inset makes a smaller copy of a face inside itself.</b> Follow it with Extrude for a top hat, a window set into a wall, a chimney top, a button.</p>
+<div class="try">Workbook 2, Level 3: the top hat is <span class="k">I</span> <code>0.1</code>, then <span class="k">E</span> <code>0.34</code>.</div>
+<div class="notes">Extrude down (a negative number) after an inset to push the face in: a recessed window or door.</div>
+</section>
+
+<section class="slide">
+<h2>Bevel <span class="k">Ctrl</span>+<span class="k">B</span></h2>
+<div class="row">
+<div><img src="img/deck-bevel-before.jpg" alt="Cube with one corner edge selected"><div class="cap">Select an edge</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-bevel-after.jpg" alt="That corner is now rounded"><div class="cap"><span class="k">Ctrl</span>+<span class="k">B</span>, move the mouse, scroll for more segments</div></div>
+</div>
+<p><b>Bevel rounds off a sharp edge.</b> Nothing in real life has a perfectly sharp corner, so a small bevel makes models look real.</p>
+<div class="try">Mac: <span class="k">Cmd</span> isn't Ctrl here; it's still <span class="k">Ctrl</span>+<span class="k">B</span>. Roll the mouse wheel while bevelling to add segments.</div>
+<div class="notes">If the bevel goes huge and inside out, Apply Scale first (Object, Apply, Scale). Bevel distance uses the object's scale.</div>
+</section>
+
+<section class="slide">
+<h2>Loop cut <span class="k">Ctrl</span>+<span class="k">R</span></h2>
+<div class="row">
+<div><img src="img/deck-select-face.jpg" alt="A plain cube" style="filter:saturate(0)"><div class="cap">A plain cube</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-loopcut-after.jpg" alt="A new ring of edges around the middle"><div class="cap"><span class="k">Ctrl</span>+<span class="k">R</span>, hover, click, click</div></div>
+<div class="arrow">→</div>
+<div><img src="img/deck-loopcut-scaled.jpg" alt="The new ring scaled outward"><div class="cap">then <span class="k">S</span> to shape it</div></div>
+</div>
+<p><b>Loop cut adds a ring of new edges around a shape.</b> More edges = more places to bend. Hover to choose where, click once to cut, then <b>right-click</b> to leave it in the middle (or move the mouse and click to slide it).</p>
+<div class="try">Scroll while hovering to add several cuts at once.</div>
+<div class="notes">Ctrl+R must be pressed with the mouse over the 3D view. If nothing yellow appears when hovering, you're in Object Mode.</div>
+</section>
+
+<section class="slide">
+<h2>Handy keys that save the day</h2>
+<div class="two">
+<table class="keys">
+<tr><td><span class="k">Ctrl</span>+<span class="k">Z</span></td><td>Undo (again and again)</td></tr>
+<tr><td><span class="k">Shift</span>+<span class="k">A</span></td><td>The Add menu, at the mouse</td></tr>
+<tr><td><span class="k">X</span></td><td>Delete</td></tr>
+<tr><td><span class="k">Shift</span>+<span class="k">D</span></td><td>Duplicate (right-click to leave it in place)</td></tr>
+<tr><td><span class="k">F9</span></td><td>Bring back the "Adjust Last Operation" panel</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">A</span></td><td>Apply (lock in) scale or rotation</td></tr>
+<tr><td><span class="k">H</span> / <span class="k">Alt</span>+<span class="k">H</span></td><td>Hide what's selected / show everything again</td></tr>
+<tr><td><span class="k">Numpad /</span></td><td>Show only this object (again to go back)</td></tr>
+<tr><td><span class="k">Numpad .</span></td><td>Zoom to the selected thing</td></tr>
+<tr><td><span class="k">Home</span></td><td>Zoom to see everything (Mac: View › Frame All)</td></tr>
+<tr><td><span class="k">N</span></td><td>Side panel (exact numbers)</td></tr>
+<tr><td><span class="k">Shift</span>+<span class="k">S</span></td><td>Snap menu (e.g. cursor back to the middle)</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">P</span></td><td>Parent: stick things together so they move as one</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">S</span></td><td>Save</td></tr>
+</table></div>
+<div class="notes">Keys only work when the mouse is over the right area. "Nothing happens" usually means the mouse is over the Properties or Outliner.</div>
+</section>
+
+<section class="slide">
+<h2>Camera and render keys</h2>
+<table class="keys" style="font-size:1em">
+<tr><td><span class="k">Numpad 0</span></td><td>Look through the camera</td></tr>
+<tr><td><span class="k">Numpad 1</span> / <span class="k">3</span> / <span class="k">7</span></td><td>Front / side / top</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">Alt</span>+<span class="k">Numpad 0</span></td><td>Move the camera to match your view</td></tr>
+<tr><td><span class="k">N</span> › View › View Lock › Camera to View</td><td>Steer the camera by orbiting and zooming</td></tr>
+<tr><td><span class="k">F12</span></td><td>Render a picture (Image › Save As to keep it)</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">F12</span></td><td>Render the whole animation</td></tr>
+<tr><td><span class="k">I</span></td><td>Insert a keyframe</td></tr>
+<tr><td><span class="k">Space</span></td><td>Play / stop the animation</td></tr>
+</table>
+<div class="try">No numpad? Use <b>View › Viewpoint</b> (Front, Right, Top) or click the coloured circles at the top right of the 3D view. Don't turn on Emulate Numpad: it stops 1, 2, 3 working in Edit Mode.</div>
+<div class="notes">If Emulate Numpad makes 1, 2, 3 change the view in Edit Mode, use the three select buttons next to "Edit Mode" instead.</div>
+</section>
+
+<section class="slide">
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+<div class="notes">Six quick ones from memory. Wrong answers can be retried, and each answer says why.</div>
+</section>
+
+</div>
+<div class="nav"><span id="count"></span> <button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="document.body.classList.toggle('shownotes')">Notes</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('bar').style.width=(100*(i+1)/S.length)+'%';document.getElementById('count').textContent=(i+1)+' / '+S.length;location.hash=i+1}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show()}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes')});
+const h=parseInt(location.hash.slice(1));if(h)i=Math.min(S.length-1,h-1);
+const Q=[
+["You want to change the shape of the roof, not move the whole roof. Which mode?",["Object Mode","Edit Mode"],1,"Edit Mode changes the shape. Object Mode moves the whole thing."],
+["Which key pulls a face out and builds walls behind it?",["E","I","G"],0,"E is Extrude. I is Inset (a smaller face inside). G only moves."],
+["In Edit Mode, which top-row key selects faces?",["1","2","3"],2,"1 points, 2 edges, 3 faces."],
+["You want to see colours and textures, but not wait for a full render. Which view?",["Solid","Material Preview","Wireframe"],1,"Material Preview shows materials quickly. Solid is shapes only."],
+["Your cube's corner looks too sharp and fake. Which tool?",["Loop cut","Bevel","Inset"],1,"Bevel rounds off an edge. Loop cut adds a ring of edges; inset makes a face inside a face."],
+["The trap: you pressed 1 on the numpad in Edit Mode. What happened?",["Switched to vertex select","Switched to front view"],1,"The numpad changes the view. Only the top-row 1, 2, 3 change select modes."]];
+document.getElementById('quiz').innerHTML=Q.map((q,n)=>`<div class="q"><b>${n+1}. ${q[0]}</b><br>${q[1].map((a,k)=>`<button data-q="${n}" data-k="${k}">${a}</button>`).join('')}<div class="why" id="why${n}"></div></div>`).join('');
+document.getElementById('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=+b.dataset.k===q[2];b.className=ok?'right':'wrong';document.getElementById('why'+b.dataset.q).textContent=(ok?'Yes. ':'Not quite. ')+q[3]});
+show();
+</script>
+</body></html>
