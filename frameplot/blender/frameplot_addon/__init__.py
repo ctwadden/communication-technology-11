@@ -2,7 +2,7 @@
 bl_info = {
     "name": "FramePlot",
     "author": "Frameplot Studio",
-    "version": (0, 4, 0),
+    "version": (0, 4, 1),
     "blender": (4, 2, 0),
     "location": "3D Viewport › Sidebar (N) › FramePlot",
     "description": "Build a FramePlot scene in Blender, send the set back, render an animatic, bring phone takes in",
@@ -19,7 +19,7 @@ from bpy_extras.io_utils import ImportHelper
 import sys
 import time
 
-from . import core, credits, launch
+from . import core, credits, footage, launch
 
 _scene_items = []
 
@@ -169,6 +169,51 @@ class FRAMEPLOT_OT_setup(bpy.types.Operator):
         if found and not st.project_file:
             st.project_file = str(found)
         self.report({"INFO"}, "Made: " + ", ".join(made) if made else "Film folder is ready.")
+        return {"FINISHED"}
+
+
+class FRAMEPLOT_OT_add_footage(bpy.types.Operator, ImportHelper):
+    bl_idname = "frameplot.add_footage"
+    bl_label = "Add footage (plate)"
+    bl_description = ("Bring a filmed plate into the film folder, ready to track and key: a video, or the first "
+                      "frame of a numbered image sequence. Squeezed frames are stretched back to square pixels")
+    filter_glob: StringProperty(default="*.mov;*.mp4;*.m4v;*.mkv;*.avi;*.webm;*.mxf;*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.exr",
+                                options={"HIDDEN"})
+    fps: bpy.props.FloatProperty(name="Frame rate (image sequences)", default=24.0, min=1, max=120,
+                                 description="Videos keep their own frame rate")
+    squeeze: bpy.props.FloatProperty(name="Pixel aspect (0 = guess)", default=0.0, min=0, max=3,
+                                     description="How squeezed the frames are. 0 guesses from the size: "
+                                                 "1280×1080 is 1.5, 1440×1080 is 1.33, anything else is square")
+
+    def invoke(self, context, event):
+        downloads = launch.Path.home() / "Downloads"
+        if downloads.is_dir():
+            self.filepath = str(downloads) + "/"
+        return super().invoke(context, event)
+
+    def execute(self, context):
+        st = settings(context)
+        folder = bpy.path.abspath(st.folder) if st.folder else ""
+        if not folder:
+            self.report({"ERROR"}, "Choose the film folder first (step 1).")
+            return {"CANCELLED"}
+        context.window_manager.progress_begin(0, 1)
+        try:
+            info = footage.prepare(self.filepath, folder, fps=self.fps, squeeze=self.squeeze)
+        except (ValueError, OSError) as err:
+            self.report({"ERROR"}, str(err))
+            return {"CANCELLED"}
+        finally:
+            context.window_manager.progress_end()
+        told = footage.apply_to_scene(context.scene, info)
+        w, h = info["size"]
+        msg = f"Footage ready: {info['count']} frames, {w}×{h}, {info['fps']:g} fps"
+        if info["squeeze"] != 1.0:
+            msg += f" (un-squeezed from {info['source_size'][0]}×{info['source_size'][1]})"
+        msg += ". Set up in " + " and ".join(told) + "." if told else "."
+        if info.get("cues_off"):
+            msg += " The plan's camera switches are off now: the plate sets the camera."
+        self.report({"INFO"}, msg)
         return {"FINISHED"}
 
 
@@ -360,6 +405,7 @@ class FRAMEPLOT_PT_panel(bpy.types.Panel):
         col.label(text="1. Film folder")
         col.prop(st, "folder", text="")
         col.operator("frameplot.setup_folder", icon="FILE_FOLDER")
+        col.operator("frameplot.add_footage", icon="FILE_MOVIE")
         col.separator()
         col.label(text="2. FramePlot project")
         col.prop(st, "project_file", text="")
@@ -411,7 +457,8 @@ def _caption(scene, depsgraph=None):
                         region.tag_redraw()
 
 
-CLASSES = (FramePlotSettings, FramePlotPreferences, FRAMEPLOT_OT_register_link, FRAMEPLOT_OT_add_model, FRAMEPLOT_OT_setup, FRAMEPLOT_OT_find, FRAMEPLOT_OT_build,
+CLASSES = (FramePlotSettings, FramePlotPreferences, FRAMEPLOT_OT_register_link, FRAMEPLOT_OT_add_model, FRAMEPLOT_OT_setup,
+           FRAMEPLOT_OT_add_footage, FRAMEPLOT_OT_find, FRAMEPLOT_OT_build,
            FRAMEPLOT_OT_location, FRAMEPLOT_OT_send, FRAMEPLOT_OT_animatic, FRAMEPLOT_OT_jetset, FRAMEPLOT_OT_phone,
            FRAMEPLOT_OT_line_up, FRAMEPLOT_PT_panel)
 

@@ -51,6 +51,7 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
 
 ## The five steps in the FramePlot tab
 1. **Film folder:** choose the folder, then click **Set up film folder**.
+   - **Add footage (plate)** (0.4.1): choose a filmed plate, either a video or the first frame of a numbered image sequence. It writes `footage/<name>/<name>.mov` (square pixels, at most 1920 wide, for keying), `frames/` (numbered PNGs, for the camera tracker) and `footage.json`. It sets the scene's frame rate, frame range and size, and points CameraTracker 7 and Learning Studio at the files. Squeezed frames are stretched back out (1280×1080 → 1.5, 1440×1080 → 1.33, or type the pixel aspect). Phone rates such as 29.99 are snapped to 29.97. Uses the FFmpeg that comes with CameraTracker. From then on the plate sets the camera: the plan's camera switches on the timeline are turned off (the plan cameras stay, to compare). Learning Studio's Object Masking gets the footage and the full frame range too.
 2. **FramePlot project:** click **Use newest project in folder**, pick a scene, then click **Build scene**. This makes:
    - a floor the size of your plan, with a horizon
    - set items as boxes and actors as figures, at the right size and facing the right way
