@@ -1,0 +1,194 @@
+{
+  "format": "frameplot-blender",
+  "version": 1,
+  "units": "metres",
+  "rotation_units": "radians",
+  "cameras": [
+    {
+      "name": "Master",
+      "location": [
+        0,
+        -5,
+        1.5
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "lens": 35,
+      "sensor_width": 36,
+      "sensor_fit": "HORIZONTAL"
+    },
+    {
+      "name": "Close camera",
+      "location": [
+        3,
+        -4,
+        1.7
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0.463647609
+      ],
+      "lens": 50,
+      "sensor_width": 36,
+      "sensor_fit": "HORIZONTAL"
+    }
+  ],
+  "lights": [
+    {
+      "name": "Key",
+      "type": "AREA",
+      "location": [
+        -3,
+        -2,
+        3
+      ],
+      "rotation": [
+        0.7853981633974483,
+        0,
+        0
+      ],
+      "power": 800,
+      "color": [
+        1,
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "name": "Fill",
+      "type": "POINT",
+      "location": [
+        3,
+        -1,
+        2
+      ],
+      "rotation": [
+        0.7853981633974483,
+        0,
+        0
+      ],
+      "power": 80,
+      "color": [
+        0.7,
+        0.8,
+        1
+      ]
+    },
+    {
+      "name": "Sun",
+      "type": "SUN",
+      "location": [
+        0,
+        3,
+        5
+      ],
+      "rotation": [
+        0.7853981633974483,
+        0,
+        0
+      ],
+      "power": 3,
+      "color": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "Demo stand-in A",
+      "location": [
+        -1,
+        0,
+        0.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "dimensions": [
+        0.5,
+        0.3,
+        1.7
+      ]
+    },
+    {
+      "name": "Demo stand-in B",
+      "location": [
+        1,
+        0,
+        0.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "dimensions": [
+        0.5,
+        0.3,
+        1.7
+      ]
+    },
+    {
+      "name": "Table",
+      "location": [
+        0,
+        1,
+        0.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "dimensions": [
+        1.2,
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "name": "Chair",
+      "location": [
+        2,
+        1,
+        0.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "dimensions": [
+        0.5,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "name": "Box",
+      "location": [
+        -2,
+        1,
+        0.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "dimensions": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  ]
+}
