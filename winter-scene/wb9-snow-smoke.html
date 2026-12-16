@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 9 · Snow and smoke</title><meta name="claude:search" content="Part 2 of a beginner Blender winter scene series for Grade 11: falling snow with a particle system, chimney smoke with Quick Smoke and a baked fluid simulation, wind and a blizzard with force fields. Exact values, three levels."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Part 2: make it a film · Workbook 9 of 10 · 1–2 classes</div>
+<h1>Snow and smoke</h1><p>Make it snow, and send smoke up out of the chimney. Both are simulations: you set the rules and Blender works out every flake and every puff.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">Part 1</a><a href="wb6-cameras.html">6 · Cameras</a><a href="wb7-lighting.html">7 · Lighting</a><a href="wb8-animation.html">8 · Animation</a><a class="here" href="wb9-snow-smoke.html">9 · Snow and smoke</a><a href="wb10-render.html">10 · Render the clips</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid2">
+<figure><img src="img/wb9-snow.jpg" alt="Snow falling over the whole scene"><figcaption><b>Snow</b>: 4000 tiny spheres drifting down.</figcaption></figure>
+<figure><img src="img/wb9-smoke.jpg" alt="Grey smoke rising from the chimney"><figcaption><b>Smoke</b>: a fluid simulation in a box above the chimney.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>. Make sure the file is <b>saved</b>: the smoke is stored in a folder next to it.<br>
+<b>Two kinds of effect.</b> <b>Particles</b> are lots of copies of one small object (a snowflake). <b>Smoke</b> is a fluid: it has to be <b>baked</b> (worked out frame by frame) before it plays.</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Emitter</b>: the object the particles come from. Ours is an invisible plane high in the sky.<br>
+<b>Lifetime</b>: how many frames each particle lives before it disappears.<br>
+<b>Domain</b>: the box the smoke lives in. Smoke can't leave it.<br>
+<b>Flow</b>: the object the smoke comes out of.<br>
+<b>Bake</b>: work out the whole simulation once and save it, so it plays and renders the same every time.</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb9-snow-smoke.mp4"></video></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<h3>Part A · Falling snow</h3>
+<ol class="steps">
+<li><b class="do">Make one snowflake.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Mesh › <b>Ico Sphere</b>. Rename it <code>Snowflake</code>. Location <code>0, 0, −5</code> (hidden under the ground), Scale <code>0.025</code> (all three). Material tab › <b>New</b>: Base Color white, <b>Emission Color</b> white, <b>Emission Strength</b> <code>0.6</code>, so flakes stay bright even at night.</li>
+<li><b class="do">Make the cloud.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Mesh › <b>Plane</b>. Rename it <code>Snow cloud</code>. Location <code>0, 0, 8</code>, Scale <code>12, 12, 1</code>.</li>
+<li><b class="do">Add particles.</b> With Snow cloud selected, open the <b>Particles</b> tab and click <b>+</b>. In <b>Emission</b>: Number <code>4000</code>, Frame Start <code>−100</code>, End <code>120</code>, Lifetime <code>300</code>.
+<figure><img src="img/wb9-01-particles.jpg" alt="Particles tab, Emission panel with Number, Frame Start, End and Lifetime boxed"><figcaption>Start at −100 so snow is already falling when your film begins.</figcaption></figure></li>
+<li><b class="do">No push.</b> <b>Velocity</b>: Normal <code>0</code>. The flakes just drop.</li>
+<li><b class="do">Use the snowflake.</b> <b>Render</b>: Render As <b>Object</b>, Instance Object <code>Snowflake</code>, Scale Randomness <code>0.6</code>. Untick <b>Show Emitter</b> so the plane is invisible.
+<figure><img src="img/wb9-02-render-as.jpg" alt="Render panel: Render As Object, Instance Object Snowflake, Show Emitter unticked"><figcaption>Every particle becomes a copy of your snowflake, some bigger, some smaller.</figcaption></figure></li>
+<li><b class="do">Fall slowly.</b> <b>Field Weights</b>: Gravity <code>0.05</code>. Real snow floats; full gravity drops it like rain.</li>
+<li><b class="do">Play it.</b> <kbd>Shift</kbd>+<kbd>←</kbd>, then <kbd>Space</kbd>. Particles always play from the start, so go back to frame 1 before you judge them.</li>
+</ol>
+
+<h3>Part B · Chimney smoke</h3>
+<ol class="steps">
+<li><b class="do">The smoke source.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Mesh › Cube. Rename it <code>Smoke source</code>. Location <code>1.1, 4.6, 4.6</code> (on top of the chimney), Scale <code>0.2, 0.2, 0.1</code>.</li>
+<li><b class="do">Quick Smoke.</b> With Smoke source selected: <b>Object › Quick Effects › Quick Smoke</b>. A box called <b>Smoke Domain</b> appears around it.
+<figure><img src="img/wb9-03-quick-smoke.jpg" alt="Object menu, Quick Effects submenu, Quick Smoke boxed"><figcaption>Quick Smoke makes the domain box, the flow and a smoke material in one click.</figcaption></figure></li>
+<li><b class="do">Make the box tall.</b> Click <b>Smoke Domain</b>. Location <code>1.4, 4.6, 6.8</code>, Scale <code>1.6, 1.2, 2.4</code>. The smoke needs room to rise.</li>
+<li><b class="do">Domain settings.</b> <b>Physics</b> tab: Resolution Divisions <code>64</code>, Vorticity <code>0.4</code> (curls). <b>Cache</b>: Type <b>All</b>, Frame End <code>120</code>.
+<figure><img src="img/wb9-04-domain.jpg" alt="Domain Physics settings: Resolution Divisions, Vorticity, Cache Type All, Frame End boxed"><figcaption>More divisions = more detail, but slower to bake. 64 is a good balance.</figcaption></figure></li>
+<li><b class="do">Thicker smoke.</b> Still on the domain: <b>Material</b> tab › Principled Volume › Density <code>15</code>.</li>
+<li><b class="do">Flow settings.</b> Click <b>Smoke source</b>. Physics tab: Smoke Color <span class="swatch" style="background:#6E6E78"></span><code>6E6E78</code>, <b>Initial Temperature</b> <code>1.5</code> (hot smoke rises). Open the <b>Flow Source</b> subpanel: Surface Emission <code>0.5</code>. Object tab › <b>Visibility</b>: untick <b>Renders</b> so the little box doesn't show.
+<figure><img src="img/wb9-05-flow.jpg" alt="Flow Physics settings with Smoke Color, Initial Temperature and Density boxed"><figcaption>The flow object is the chimney's fire. Hotter = faster rising smoke.</figcaption></figure></li>
+<li><b class="do">Bake it.</b> <kbd>Ctrl</kbd>+<kbd>S</kbd> first. Click Smoke Domain, Physics tab › Cache › <b>Bake All</b>. Wait for the bar at the bottom to finish (10 seconds to a few minutes). Then play from frame 1.</li>
+<li><b class="do">Render a frame.</b> Set the frame to <code>90</code>, make Cam Wide active, <kbd>F12</kbd>, save as <code>09-snow-smoke.png</code>. <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ol>
+<p class="check">Core done: snow falls, smoke rises, both baked or playing, one picture saved.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Wind</h2>
+<figure><img src="img/wb9-wind.jpg" alt="The smoke bending to the right in the wind, snow drifting"><figcaption>One wind pushes the snow and the smoke the same way. That's what makes it believable.</figcaption></figure>
+<ol class="steps">
+<li><b class="do">Add wind.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › <b>Force Field › Wind</b>. Rename it <code>Wind</code>. Location <code>−6, 3, 5</code>, Rotation <code>0, 90, 0</code> (it blows toward +X, left to right). Physics tab: Strength <code>0.4</code>.</li>
+<li><b class="do">Give the smoke room to drift.</b> Click Smoke Domain. Location <code>2.8, 4.6, 6.8</code>, Scale <code>3, 1.2, 2.4</code>. Physics tab › <b>Field Weights</b> › Wind <code>0.5</code>.</li>
+<li><b class="do">Bake again.</b> Physics tab › Cache › <b>Free All</b>, then <b>Bake All</b>. Any change to the smoke means a new bake.</li>
+<li><b class="do">Wobble the snow.</b> Snow cloud › Particles tab › <b>Physics</b> › Forces › Brownian <code>0.4</code>. Flakes now wander a little as they fall.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Blizzard</h2>
+<ol class="steps">
+<li><b class="do">More snow.</b> Snow cloud particles: Number <code>15000</code>. Field Weights: Gravity <code>0.15</code>.</li>
+<li><b class="do">Swirls.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Force Field › <b>Turbulence</b>. Location <code>0, 0, 3</code>, Strength <code>3</code>, Size <code>2</code>.</li>
+<li><b class="do">Stronger wind.</b> Wind Strength <code>1.5</code>. Free and bake the smoke again. Play from frame 1.</li>
+<li><b class="do">Watch your render time.</b> 15 000 flakes and a big smoke box take longer to render. Render one frame (<kbd>F12</kbd>) and time it before you render 120 of them in Workbook 10.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>No snow appears.</b> Go back to frame 1 and play. Check Render As is Object and the Instance Object is Snowflake.</li>
+<li><b>The snow is huge white balls.</b> The Snowflake's Scale should be 0.025. Its size in the particle Render panel should be 1.</li>
+<li><b>I can see a big flat plane in the sky.</b> Untick Show Emitter in the particle Render panel.</li>
+<li><b>Bake All is greyed out or missing.</b> Cache Type must be <b>All</b>, and the file must be saved.</li>
+<li><b>The smoke is cut off flat at the top or side.</b> It hit the domain box. Make the box bigger, then free and bake again.</li>
+<li><b>The smoke is almost invisible.</b> Raise the Density in the domain's material, or darken the Smoke Color.</li>
+<li><b>A small box shows on top of the chimney.</b> Smoke source › Object tab › Visibility › untick Renders.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Snow falls from frame 1</li><li>Smoke is baked and rises from the chimney</li><li><code>09-snow-smoke.png</code></li><li>Project saved</li><li>Level 2 or 3 extras, if you did them</li></ul>
+<p><b>Explain it:</b> "I made the snow <u>&nbsp;gentle / heavy&nbsp;</u> and the smoke <u>&nbsp;straight / blown&nbsp;</u> <b>because</b> I wanted the viewer to feel ___."</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

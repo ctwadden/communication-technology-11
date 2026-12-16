@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 7 · Lighting</title><meta name="claude:search" content="Part 2 of a beginner Blender winter scene series for Grade 11: light the scene for day, golden hour and night with a sun and sky, add a porch lamp and window light, three-point lighting, and light inside the house. Exact values, three levels."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Part 2: make it a film · Workbook 7 of 10 · 1–2 classes</div>
+<h1>Lighting</h1><p>Light tells the viewer what time it is and how to feel. Light your scene for day, golden hour and night, then light the cottage from inside.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">Part 1</a><a href="wb6-cameras.html">6 · Cameras</a><a class="here" href="wb7-lighting.html">7 · Lighting</a><a href="wb8-animation.html">8 · Animation</a><a href="wb9-snow-smoke.html">9 · Snow and smoke</a><a href="wb10-render.html">10 · Render the clips</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid3">
+<figure><img src="img/wb7-day.jpg" alt="The scene at midday: bright, blue sky, short shadows"><figcaption><b>Midday</b>: sun high, short shadows, blue sky.</figcaption></figure>
+<figure><img src="img/wb7-golden.jpg" alt="The scene at golden hour: warm orange light, long shadows"><figcaption><b>Golden hour</b>: sun low, long warm shadows.</figcaption></figure>
+<figure><img src="img/wb7-night.jpg" alt="The scene at night with a glowing porch lamp and window"><figcaption><b>Night</b>: dim moonlight, warm lamps.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>. Make <b>Cam Wide</b> the active camera (click it, <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd>).<br>
+<b>Two lights do most of the work outside:</b> the <b>Sun</b> (the main light, with sharp shadows) and the <b>World</b> (the sky, a soft light from everywhere).</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Sun light</b>: light from very far away. Only its <b>angle</b> matters, not where it stands. Low sun = long shadows.<br>
+<b>Strength / Power</b>: how bright. A Sun uses Strength; a lamp uses Power in watts (W).<br>
+<b>Practical light</b>: a light you can see in the shot, like a porch lamp or a lit window. It makes a scene believable.<br>
+<b>Colour temperature</b>: warm light (orange) feels cosy; cool light (blue) feels cold or lonely.</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb7-lighting.mp4"></video></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Find the sun.</b> Click <b>Light</b> in the Outliner and rename it <code>Sun</code>. Open the <b>green bulb</b> tab (Light data) and click <b>Sun</b> at the top if it isn't already.</li>
+<li><b class="do">Midday.</b> Object tab: Rotation <code>50, 0, −35</code>. Green bulb tab: Strength <code>4</code>, Color <span class="swatch" style="background:#FFF1DE"></span><code>FFF1DE</code>. <b>Red globe</b> tab (World): Color <span class="swatch" style="background:#A8C8EE"></span><code>A8C8EE</code>, Strength <code>1</code>. <kbd>F12</kbd>, save as <code>07-day.png</code>.
+<figure><img src="img/wb7-01-sun.jpg" alt="Sun light settings with Strength and Color boxed"><figcaption>To type a colour: click the colour bar, click <b>Hex</b>, type the code.</figcaption></figure></li>
+<li><b class="do">Golden hour.</b> Lower the sun: Rotation <code>78, 0, −70</code>. Strength <code>4</code>, Color <span class="swatch" style="background:#FFB070"></span><code>FFB070</code>. World Color <span class="swatch" style="background:#C9A48E"></span><code>C9A48E</code>, Strength <code>0.5</code>. <kbd>F12</kbd>, save as <code>07-golden.png</code>. <span class="cap-inline">Rotation X near 90 = sun near the horizon.</span></li>
+<li><b class="do">Night.</b> The sun becomes the moon: Rotation <code>60, 0, 30</code>, Strength <code>0.4</code>, Color <span class="swatch" style="background:#A9BFFF"></span><code>A9BFFF</code>. World Color <span class="swatch" style="background:#0B1530"></span><code>0B1530</code>, Strength <code>0.25</code>. Render it. It's dark and a bit dull. Lamps fix that.
+<figure><img src="img/wb7-02-world.jpg" alt="World tab with Color and Strength boxed"><figcaption>The World is the sky. At night it gives just a little blue light.</figcaption></figure></li>
+<li><b class="do">A porch lamp.</b> Hover over the 3D view: <kbd>Shift</kbd>+<kbd>A</kbd> › <b>Light › Point</b>. Rename it <code>Porch lamp</code>. Location <code>0.5, 2.15, 2.0</code> (just above the door). Green bulb tab: Power <code>60</code> W, Color <span class="swatch" style="background:#FFB46B"></span><code>FFB46B</code>, Radius <code>0.1</code>.
+<figure><img src="img/wb7-03-add-light.jpg" alt="Add menu, Light submenu, Point boxed"><figcaption>Point = a bare bulb. It shines in every direction.</figcaption></figure></li>
+<li><b class="do">Light spilling from the window.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Light › <b>Area</b>. Rename it <code>Window spill</code>. Location <code>−1, 2.35, 1.35</code>, Rotation <code>−90, 0, 0</code> (faces out of the window). Green bulb tab: Power <code>120</code> W, Color <span class="swatch" style="background:#FFC07A"></span><code>FFC07A</code>, Shape <b>Rectangle</b>, Size X <code>1.2</code>, Y <code>0.9</code>.
+<figure><img src="img/wb7-04-area.jpg" alt="Area light settings with Shape and Size boxed"><figcaption>An Area light is a glowing rectangle. Same size as the window = believable spill on the snow.</figcaption></figure></li>
+<li><b class="do">Render the night.</b> <kbd>F12</kbd>, save as <code>07-night.png</code>.</li>
+<li><b class="do">Pick your film's light.</b> Day, golden hour or night? Leave the scene set that way and <kbd>Ctrl</kbd>+<kbd>S</kbd>. Your clips in Workbook 10 will use it.</li>
+</ol>
+<p class="check">Core done: <code>07-day.png</code>, <code>07-golden.png</code>, <code>07-night.png</code>, and a choice.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Three-point light on the snowman</h2>
+<div class="grid2">
+<figure><img src="img/wb7-tp-before.jpg" alt="Cam Snowman at night, the snowman dark and flat"><figcaption>Before: dark and flat.</figcaption></figure>
+<figure><img src="img/wb7-tp-after.jpg" alt="Cam Snowman at night lit by key, fill and rim lights"><figcaption>After: shaped, with a bright edge.</figcaption></figure>
+</div>
+<p>Film crews light a face with three lights. Each one aims at the snowman's head with <b>Track To</b>, the same tool you used on the cameras.</p>
+<table class="vals"><tr><th>Area light</th><th>Location</th><th>Power</th><th>Color</th><th>Job</th></tr>
+<tr><td><code>Key light</code></td><td>−4.6, −2.6, 2.8</td><td>100 W</td><td>FFE6C7</td><td>the main light, from the front side</td></tr>
+<tr><td><code>Fill light</code></td><td>−1.4, −2.8, 1.8</td><td>40 W</td><td>D6E4FF</td><td>softens the shadows</td></tr>
+<tr><td><code>Rim light</code></td><td>−3.6, 1.4, 3.0</td><td>200 W</td><td>C9D6FF</td><td>from behind: a bright edge</td></tr></table>
+<ol class="steps">
+<li><b class="do">Add each light.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Light › Area. Rename it, type its Location, Power and Color. Size <code>1</code>.</li>
+<li><b class="do">Aim each one.</b> Object Constraint tab › Add Object Constraint › <b>Track To</b>, Target <code>Snow head</code>.</li>
+<li><b class="do">Render through Cam Snowman.</b> Make it active, <kbd>F12</kbd>, save as <code>07-three-point.png</code>. Try turning the Fill off (the eye icon in the Outliner) to see what it was doing.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Light inside the house</h2>
+<figure><img src="img/wb7-interior.jpg" alt="Night: a real hole in the wall shows a warm lit room inside"><figcaption>A real hole in the wall, a lamp inside the room.</figcaption></figure>
+<p>Your walls are a solid block, so a lamp inside can't be seen. Make the walls hollow, cut a hole, then put a light in the room.</p>
+<ol class="steps">
+<li><b class="do">Hollow walls.</b> Select <b>Walls</b>. Modifier tab (blue wrench) › <b>Add Modifier › Generate › Solidify</b>. Thickness <code>0.1</code>.</li>
+<li><b class="do">A cutter.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Mesh › Cube. Rename it <code>Window cutter</code>. Location <code>−1, 2.5, 1.35</code>, Scale <code>0.55, 0.3, 0.4</code>. Object tab › <b>Viewport Display › Display As › Wire</b>, and <b>Visibility</b>: untick <b>Renders</b>.</li>
+<li><b class="do">Cut the hole.</b> Select Walls. Add Modifier › Generate › <b>Boolean</b>. <b>Difference</b>, Object <code>Window cutter</code>. The Boolean must sit <b>below</b> Solidify in the list.
+<figure><img src="img/wb7-05-modifiers.jpg" alt="Modifier stack: Solidify on top, Boolean below with Window cutter"><figcaption>Order matters: first make the walls hollow, then cut through them.</figcaption></figure></li>
+<li><b class="do">Open the window.</b> Select <b>Big window</b> (the glass). Object tab › Visibility: untick <b>Renders</b>. Delete <b>Window spill</b> (you don't need it now).</li>
+<li><b class="do">The room light.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Light › Point. <code>Room light</code>, Location <code>−0.8, 3.6, 1.6</code>, Power <code>400</code> W, Color <span class="swatch" style="background:#FFB15E"></span><code>FFB15E</code>, Radius <code>0.3</code>. Render. Want more? Put a cube inside as a table.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>Moving the sun does nothing.</b> A Sun's position doesn't matter. Change its <b>Rotation</b>.</li>
+<li><b>Everything is pitch black.</b> Check the World Strength isn't 0 and the Sun Strength isn't 0.</li>
+<li><b>Everything is white and washed out.</b> A Sun's Strength is small (1 to 5). Watts are for Point and Area lights.</li>
+<li><b>The window spill lights the wall, not the snow.</b> Rotation X should be <code>−90</code>, not 90.</li>
+<li><b>The hole doesn't show.</b> Is the Boolean below Solidify? Is Big window hidden from renders?</li>
+<li><b>The Window cutter shows in my render.</b> Object tab › Visibility › untick Renders.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li><code>07-day.png</code>, <code>07-golden.png</code>, <code>07-night.png</code></li><li>Your film's time of day is chosen and saved</li><li>Level 2 or 3 extras, if you did them</li></ul>
+<p><b>Explain it:</b> "I lit my film at <u>&nbsp;midday / golden hour / night&nbsp;</u> <b>because</b> I wanted the viewer to feel ___."</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

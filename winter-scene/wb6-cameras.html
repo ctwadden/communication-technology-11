@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 6 · Cameras</title><meta name="claude:search" content="Part 2 of a beginner Blender winter scene series for Grade 11: place several cameras, aim them with Track To, choose angles and switch the active camera. Numbered steps with exact values, three levels, fix-it tips."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Part 2: make it a film · Workbook 6 of 10 · 1 class</div>
+<h1>Cameras</h1><p>A film is made of shots. Put three cameras in your scene, aim each one, and you'll have three clips to edit in Premiere.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">Part 1</a><a class="here" href="wb6-cameras.html">6 · Cameras</a><a href="wb7-lighting.html">7 · Lighting</a><a href="wb8-animation.html">8 · Animation</a><a href="wb9-snow-smoke.html">9 · Snow and smoke</a><a href="wb10-render.html">10 · Render the clips</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<div class="grid3">
+<figure><img src="img/wb6-wide.jpg" alt="Cam Wide: the whole scene at eye level"><figcaption><b>Cam Wide</b>, eye level. Shows where we are.</figcaption></figure>
+<figure><img src="img/wb6-snowman.jpg" alt="Cam Snowman: the snowman from the waist up"><figcaption><b>Cam Snowman</b>, medium shot. Shows who the story is about.</figcaption></figure>
+<figure><img src="img/wb6-cottage.jpg" alt="Cam Cottage: looking up at the cottage past the tree"><figcaption><b>Cam Cottage</b>, low angle. Makes the cottage feel big.</figcaption></figure>
+</div>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>One camera = one clip.</b> In Workbook 10 you'll render each camera on its own, then cut between them in Premiere. Three cameras give you three clips to choose from.</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Angle</b>: how high the camera is. <b>Eye level</b> feels normal. <b>Low angle</b> (camera low, looking up) makes things feel big or strong. <b>High angle</b> (looking down) makes them feel small.<br>
+<b>Active camera</b>: the camera Blender renders from. Only one at a time.<br>
+<b>Track To</b>: a setting (a <i>constraint</i>) that keeps a camera pointed at an object, even when either one moves.<br>
+<b>Rule of thirds</b>: split the picture into 3 × 3. Put the important thing on a line, not dead centre.</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb6-cameras.mp4"></video></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Rename your camera.</b> In the Outliner, double-click <b>Camera</b>, type <code>Cam Wide</code>, press <kbd>Enter</kbd>. Keep the long-shot numbers from Workbook 5:
+<table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>Location</td><td>0.4</td><td>−12.5</td><td>2.6</td></tr><tr><td>Rotation</td><td>87</td><td>0</td><td>0</td></tr></table>
+Focal Length <code>35</code> (green camera tab).</li>
+<li><b class="do">Turn on the thirds grid.</b> Still in the green camera tab: <b>Viewport Display › Composition Guides</b>, tick <b>Thirds</b>. Hover over the 3D view and press <kbd>Numpad 0</kbd> to look through the camera.
+<figure><img src="img/wb6-01-thirds.jpg" alt="Camera view with the thirds grid; the Thirds tick box is boxed"><figcaption>The grid only shows in Blender. It never appears in the render.</figcaption></figure></li>
+<li><b class="do">Add a second camera.</b> Hover over the 3D view, press <kbd>Shift</kbd>+<kbd>A</kbd> › <b>Camera</b>. Rename it <code>Cam Snowman</code>. Object tab: Location <code>−5.6, −6.4, 1.5</code>. Green camera tab: Focal Length <code>50</code>.
+<figure><img src="img/wb6-02-add-camera.jpg" alt="The Add menu open with Camera boxed"><figcaption>A new camera appears where the 3D cursor is. The numbers move it into place.</figcaption></figure></li>
+<li><b class="do">Aim it at the snowman.</b> With Cam Snowman selected, open the <b>Object Constraint</b> tab in the Properties column. <b>Add Object Constraint › Track To</b>. Click the <b>Target</b> box and pick <code>Snow head</code>.
+<figure><img src="img/wb6-03-track-to.jpg" alt="Track To constraint panel with Target set to Snow head, boxed"><figcaption>Now the camera always looks at the head. In Workbook 8 the snowman moves, and this camera follows him.</figcaption></figure></li>
+<li><b class="do">Make it the active camera.</b> Cam Snowman still selected: hover over the 3D view and press <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> (or <b>View › Cameras › Set Active Object as Camera</b>). You're now looking through Cam Snowman.
+<figure><img src="img/wb6-04-set-active.jpg" alt="View menu, Cameras submenu, Set Active Object as Camera boxed"><figcaption>The filled triangle on top of a camera marks the active one.</figcaption></figure></li>
+<li><b class="do">Add a third camera, low down.</b> <kbd>Shift</kbd>+<kbd>A</kbd> › Camera. Rename it <code>Cam Cottage</code>. Location <code>1.6, −3.0, 0.5</code>, Focal Length <code>24</code>. Add a <b>Track To</b> constraint with Target <code>Chimney</code>. <span class="cap-inline">Low camera + wide lens = the cottage towers over you.</span></li>
+<li><b class="do">Check all three.</b> Click a camera in the Outliner, hover over the 3D view, <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd>. Do it for each. If one looks wrong, fix its numbers.</li>
+<li><b class="do">Render a test of each.</b> For each camera: make it active, press <kbd>F12</kbd>, then <b>Image › Save As</b>: <code>06-wide.png</code>, <code>06-snowman.png</code>, <code>06-cottage.png</code>. Then <kbd>Ctrl</kbd>+<kbd>S</kbd> to save the project.</li>
+</ol>
+<p class="check">Core done: three cameras with names, three test pictures.</p>
+
+<h3>Your own shots</h3>
+<div class="card">The numbers are a starting point. Move a camera and watch the thirds grid: can you put the snowman's head where two lines cross? Try a <b>high angle</b> too (camera up high, looking down). Track To keeps it aimed for you, so you only have to move it.</div>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Blurry background (depth of field)</h2>
+<figure><img src="img/wb6-dof.jpg" alt="Cam Snowman with the cottage behind softly blurred"><figcaption>Sharp snowman, soft cottage. Your eye goes straight to him.</figcaption></figure>
+<ol class="steps">
+<li><b class="do">Turn it on.</b> Select Cam Snowman. Green camera tab: tick <b>Depth of Field</b>.</li>
+<li><b class="do">Focus on the head.</b> <b>Focus on Object</b>: <code>Snow head</code>. <b>F-Stop</b>: <code>0.5</code>. Smaller f-stop = blurrier background. (Real lenses stop at about 1.4; Blender lets you go further.)</li>
+<li><b class="do">Render it.</b> Make Cam Snowman active, <kbd>F12</kbd>, save as <code>06-snowman-dof.png</code>.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> A rough cut inside Blender (camera markers)</h2>
+<p>Before you edit in Premiere, you can preview your cuts here. A <b>marker</b> on the timeline can switch the active camera.</p>
+<ol class="steps">
+<li><b class="do">Make the scene 5 seconds.</b> In the Timeline at the bottom, set <b>End</b> to <code>120</code> (24 frames a second × 5).</li>
+<li><b class="do">First marker.</b> Set the frame to <code>1</code>. Click Cam Wide in the Outliner. Hover over the Timeline, press <kbd>M</kbd> (adds a marker), then <kbd>Ctrl</kbd>+<kbd>B</kbd> (<b>Marker › Bind Camera to Markers</b>).</li>
+<li><b class="do">Two more.</b> Frame <code>49</code>: Cam Snowman, <kbd>M</kbd>, <kbd>Ctrl</kbd>+<kbd>B</kbd>. Frame <code>97</code>: Cam Cottage, <kbd>M</kbd>, <kbd>Ctrl</kbd>+<kbd>B</kbd>.
+<figure><img src="img/wb6-05-markers.jpg" alt="Timeline with three camera markers at frames 1, 49 and 97"><figcaption>Each marker carries a camera's name. Press <kbd>Space</kbd> in camera view to watch the cuts.</figcaption></figure></li>
+<li><b class="do">Remove them before Workbook 10.</b> Markers override the active camera, so every clip would contain the cuts. Hover over the Timeline, press <kbd>A</kbd> to select all markers, then <kbd>X</kbd> to delete them, once you've planned your edit.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>The camera points sideways or at the sky after Track To.</b> In the constraint, set <b>Track Axis</b> to <b>−Z</b> and <b>Up</b> to <b>Y</b>.</li>
+<li><b>Ctrl+Numpad 0 made a light (or the snowman) the camera.</b> You had the wrong thing selected. Click the camera in the Outliner, then press it again.</li>
+<li><b>No Numpad.</b> Use View › Cameras › Set Active Object as Camera, and View › Cameras › Active Camera.</li>
+<li><b>Typing Rotation does nothing.</b> Track To is in charge of where the camera points. Move it with Location instead.</li>
+<li><b>I can't see the thirds grid.</b> You're not in camera view. Press <kbd>Numpad 0</kbd>.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Cam Wide, Cam Snowman, Cam Cottage in the Outliner</li><li><code>06-wide.png</code>, <code>06-snowman.png</code>, <code>06-cottage.png</code></li><li>Project saved</li><li>Level 2 or 3 extras, if you did them</li></ul>
+<p><b>Explain it:</b> Pick one camera. "I put this camera <u>&nbsp;low / at eye level / high&nbsp;</u> <b>because</b> I wanted the viewer to feel ___."</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

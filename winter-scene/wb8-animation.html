@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 8 · Animation</title><meta name="claude:search" content="Part 2 of a beginner Blender winter scene series for Grade 11: make the snowman move with keyframes, parent the parts together, add hops with single keyframes, turn the head and read the Graph Editor. Exact values, three levels."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Part 2: make it a film · Workbook 8 of 10 · 1–2 classes</div>
+<h1>Animation: make the snowman move</h1><p>Five seconds of film. The snowman slides toward the cottage and turns to look at it. Then, if you want, he hops and looks back at us.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">Part 1</a><a href="wb6-cameras.html">6 · Cameras</a><a href="wb7-lighting.html">7 · Lighting</a><a class="here" href="wb8-animation.html">8 · Animation</a><a href="wb9-snow-smoke.html">9 · Snow and smoke</a><a href="wb10-render.html">10 · Render the clips</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<figure><img src="img/wb8-strip.jpg" alt="Three frames: the snowman at the start, halfway, and at the cottage window"><figcaption>Frame 1, frame 48, frame 96. You set the first and last; Blender makes every frame in between.</figcaption></figure>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>Did Workbook 5 Level 3?</b> Clear the old animation first: click <b>Snow bottom</b>, then <b>Object › Animation › Clear Keyframes</b>. Put its Location back to <code>−3, −0.5, 0.6</code> and Rotation to <code>0, 0, 0</code>.</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Frame</b>: one picture. Film plays <b>24 frames a second</b>, so 120 frames = 5 seconds.<br>
+<b>Keyframe</b>: "at this frame, be here". A yellow or orange diamond on the Timeline.<br>
+<b>Parent</b>: the part the others follow. Move the parent and its children come along.<br>
+<b>Easing</b>: speeding up at the start and slowing down at the end, like a real object. Blender eases by itself.</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb8-animation.mp4"></video></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<ol class="steps">
+<li><b class="do">Make the film 5 seconds.</b> In the Timeline at the bottom, set <b>End</b> to <code>120</code>.</li>
+<li><b class="do">Group the snowman.</b> Click one snowman part in the 3D view. <kbd>Shift</kbd>+click every other part (eyes, nose, arms, buttons, hat…). <kbd>Shift</kbd>+click <b>Snow bottom last</b>. Press <kbd>Ctrl</kbd>+<kbd>P</kbd> › <b>Object (Keep Transform)</b>.
+<figure><img src="img/wb8-01-parent.jpg" alt="Set Parent To menu with Object (Keep Transform) boxed"><figcaption>The last one you click is the parent. Check: in the Outliner, the other parts now sit inside Snow bottom.</figcaption></figure></li>
+<li><b class="do">Start keyframe (frame 1).</b> Set the frame to <code>1</code>. Click <b>Snow bottom</b> in the Outliner. Object tab: hover over the <b>Location</b> numbers and press <kbd>I</kbd>. Hover over <b>Rotation</b> and press <kbd>I</kbd>. The boxes turn yellow.
+<figure><img src="img/wb8-02-key-location.jpg" alt="Object tab with Location and Rotation fields turned yellow"><figcaption>Yellow = there's a keyframe on this exact frame. Green = animated, but no key here.</figcaption></figure></li>
+<li><b class="do">End keyframe (frame 96).</b> Set the frame to <code>96</code>. Type Location <code>−1.2, 0.9, 0.6</code> and Rotation Z <code>35</code>. Hover over Location, <kbd>I</kbd>. Hover over Rotation, <kbd>I</kbd>.
+<figure><img src="img/wb8-03-timeline.jpg" alt="Timeline with keyframe diamonds at 1 and 96, End set to 120"><figcaption>Two diamonds. Frames 97 to 120 are a pause at the end, time for the viewer to notice the window.</figcaption></figure></li>
+<li><b class="do">Watch it.</b> Hover over the 3D view, press <kbd>Space</kbd> to play, <kbd>Space</kbd> to stop. <kbd>Shift</kbd>+<kbd>←</kbd> jumps back to frame 1.</li>
+<li><b class="do">Watch through the cameras.</b> Make Cam Snowman active (<kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd>) and play. Track To keeps him in the shot. Then try Cam Wide and Cam Cottage. Does he leave any shot? Move that camera.</li>
+<li><b class="do">Save.</b> <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ol>
+<p class="check">Core done: the snowman moves for 4 seconds, then holds still for 1, in a 120-frame scene.</p>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Hop, hop, hop</h2>
+<figure><img src="img/wb8-hop-strip.jpg" alt="The snowman in the air at frame 12 and landed at frame 24"><figcaption>Up on frame 12, down on frame 24, and so on. He still travels to the window.</figcaption></figure>
+<p>This time you key <b>only the height</b> (Location Z), so the slide you made stays the same.</p>
+<table class="vals"><tr><th>Frame</th><td>12</td><td>24</td><td>36</td><td>48</td><td>60</td><td>72</td><td>84</td></tr>
+<tr><th>Location Z</th><td>1.1</td><td>0.6</td><td>1.1</td><td>0.6</td><td>1.1</td><td>0.6</td><td>1.1</td></tr></table>
+<ol class="steps">
+<li><b class="do">One hop.</b> Frame <code>12</code>. Snow bottom selected. Type Location Z <code>1.1</code>. <b>Right-click</b> the Z box › <b>Insert Single Keyframe</b>.
+<figure><img src="img/wb8-04-insert-single.jpg" alt="Right-click menu on Location Z with Insert Single Keyframe boxed"><figcaption>Single = only this one number. X and Y keep sliding.</figcaption></figure></li>
+<li><b class="do">The rest.</b> Do the same for each frame in the table. Play it.</li>
+<li><b class="do">Your timing.</b> Hops 12 frames apart feel bouncy. 18 apart feel heavy and slow. Try it.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> He turns to look at us</h2>
+<ol class="steps">
+<li><b class="do">The face follows the head.</b> Click each face part (eyes, nose, smile, hat, hat band), then <kbd>Shift</kbd>+click <b>Snow head last</b>. <kbd>Ctrl</kbd>+<kbd>P</kbd> › Object (Keep Transform). Now the head is a parent too, inside Snow bottom.</li>
+<li><b class="do">Key the head.</b> Select Snow head. Key its Rotation (hover, <kbd>I</kbd>) at these frames:
+<table class="vals"><tr><th>Frame</th><td>96</td><td>104</td><td>116</td><td>120</td></tr><tr><th>Rotation Z</th><td>0</td><td>−40</td><td>−40</td><td>0</td></tr></table>
+He looks at the window, turns to the camera, holds, then looks back.</li>
+<li><b class="do">See the curves.</b> Change the Timeline into the <b>Graph Editor</b> (editor-type menu at its top left). Hover over it and press <kbd>Home</kbd>. Each line is one number changing over time. Flat = still. Steep = fast.
+<figure><img src="img/wb8-05-graph.jpg" alt="Graph Editor showing the hop curve and the head turn"><figcaption>The S-shaped ends are easing: slow out, slow in.</figcaption></figure></li>
+<li><b class="do">Make it snappy.</b> In the Graph Editor, select the head's keys (click, <kbd>Shift</kbd>+click), press <kbd>T</kbd> › <b>Back</b> (under Dynamic Effects). The turn now overshoots a little and settles. Undo if you don't like it.</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>Only the bottom snowball moves.</b> The parts aren't parented. Redo step 2, and click Snow bottom last.</li>
+<li><b>The snowman jumps back when I change frame.</b> You typed new numbers but didn't press <kbd>I</kbd>. Type them again, then key them.</li>
+<li><b>Pressing I opens a menu or does nothing.</b> Your mouse has to be over the Location numbers (or over the 3D view) when you press it.</li>
+<li><b>He sinks into the ground.</b> Location Z must be <code>0.6</code> on the ground (the bottom snowball's radius).</li>
+<li><b>The animation stops at 72 or 250.</b> Set the Timeline End to <code>120</code>.</li>
+<li><b>The head spins the wrong way.</b> Use −40, not 320.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li>Timeline End = 120</li><li>The snowman moves between frame 1 and 96</li><li>He stays in each camera's shot</li><li>Project saved</li><li>Level 2 or 3 extras, if you did them</li></ul>
+<p><b>Explain it:</b> "My snowman moves <u>&nbsp;fast / slowly&nbsp;</u> and <u>&nbsp;hops / glides&nbsp;</u> <b>because</b> I wanted him to seem ___."</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>

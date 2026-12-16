@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbook 10 · Render the clips</title><meta name="claude:search" content="Part 2 of a beginner Blender winter scene series for Grade 11: render settings (engine, samples, resolution, frame rate, frame range), MP4 H.264 output, and rendering each camera as a separate clip to edit in Adobe Premiere. Exact values, three levels."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">My Winter Scene · Part 2: make it a film · Workbook 10 of 10 · 1–2 classes</div>
+<h1>Render the clips</h1><p>Set up the render once, then render each camera as its own video clip. You'll finish with three MP4 files, ready to cut together in Premiere.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="wb1-ground.html">Part 1</a><a href="wb6-cameras.html">6 · Cameras</a><a href="wb7-lighting.html">7 · Lighting</a><a href="wb8-animation.html">8 · Animation</a><a href="wb9-snow-smoke.html">9 · Snow and smoke</a><a class="here" href="wb10-render.html">10 · Render the clips</a><a href="tools-deck.html">Tool deck</a></nav>
+<main>
+<figure><img src="img/wb10-clips.jpg" alt="Three clips side by side: wide, snowman and cottage, with their file names"><figcaption>Same 5 seconds, three cameras, three files. In Premiere you choose which one the viewer sees, and when.</figcaption></figure>
+
+<div class="card calm"><b>Start:</b> File › Open Recent › <b>My-Winter-Scene.blend</b>.<br>
+<b>Before you begin:</b> if you added camera markers (Workbook 6, Level 3), delete them now: hover over the Timeline, <kbd>A</kbd>, <kbd>X</kbd>. Markers would switch cameras inside every clip.</div>
+
+<h3>Words to know</h3>
+<div class="card"><b>Render engine</b>: the program that makes the pictures. <b>EEVEE</b> is fast (seconds a frame). <b>Cycles</b> is more realistic but much slower.<br>
+<b>Samples</b>: how many times each pixel is worked out. More = smoother, slower.<br>
+<b>Frame rate</b>: frames per second. Use <b>24</b>, the film standard. Your Premiere sequence should match it.<br>
+<b>Container and codec</b>: the file type (<b>MPEG-4</b>, ends in .mp4) and the way the video is squeezed inside it (<b>H.264</b>). Premiere opens this pair easily.<br>
+<b>Clip</b>: one video file from one camera.</div>
+
+<div class="card"><h3 style="margin-top:0">Watch it first</h3>
+<p>Watch one step, pause, do it yourself, then press play.</p>
+<video controls preload="metadata" style="width:100%;border-radius:8px" src="video/wb10-render.mp4"></video></div>
+
+<section class="level l1"><h2><span class="tier t1">Core</span> Everyone</h2>
+<h3>Part A · Set up once</h3>
+<ol class="steps">
+<li><b class="do">Engine and quality.</b> <b>Render</b> tab (the back of a camera icon): Render Engine <b>EEVEE</b>. Sampling › Render <code>64</code>.
+<figure><img src="img/wb10-01-engine.jpg" alt="Render tab with Render Engine EEVEE and Render samples 64 boxed"><figcaption>64 samples is smooth enough for snow and smoke. Fewer looks grainy.</figcaption></figure></li>
+<li><b class="do">Size, speed, length.</b> <b>Output</b> tab (the printer icon). Format: Resolution X <code>1920</code>, Y <code>1080</code>, <code>100</code>%. Frame Rate <code>24</code>. Frame Range: Frame Start <code>1</code>, End <code>120</code>.
+<figure><img src="img/wb10-02-output.jpg" alt="Output tab: Resolution 1920 by 1080, Frame Rate 24, Frame Start 1, End 120 boxed"><figcaption>1920 × 1080 at 24 fps is a standard HD film. 120 frames = 5 seconds.</figcaption></figure></li>
+<li><b class="do">Video, not pictures.</b> Output panel: <b>Media Type</b> <b>Video</b>. In <b>Encoding</b>: Container <b>MPEG-4</b> (not Matroska), Video Codec <b>H.264</b>, Output Quality <b>High Quality</b>. Audio Codec <b>No Audio</b> (you'll add sound in Premiere).
+<figure><img src="img/wb10-03-encoding.jpg" alt="Encoding panel: Container MPEG-4, Video Codec H.264, Output Quality High boxed"><figcaption>Blender's default is Matroska (.mkv). Premiere doesn't like it. Always switch to MPEG-4.</figcaption></figure></li>
+<li><b class="do">A quick test first.</b> Set Resolution % to <code>25</code> and End to <code>24</code>. Do Part B for one camera. It takes seconds. Open the file and check it plays and looks right. Then put % back to <code>100</code> and End to <code>120</code>. <span class="cap-inline">Test small, then render big.</span></li>
+</ol>
+
+<h3>Part B · One clip per camera</h3>
+<ol class="steps">
+<li><b class="do">Clip 1: wide.</b> Click <b>Cam Wide</b> in the Outliner, hover over the 3D view, <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd>. Output panel: click in the path box and type <code>//renders/wide_</code>. Then <b>Render › Render Animation</b> (<kbd>Ctrl</kbd>+<kbd>F12</kbd>). Wait until the counter reaches frame 120, then close the render window.
+<figure><img src="img/wb10-04-path.jpg" alt="Output path box with //renders/wide_ typed in, boxed"><figcaption><code>//</code> means "next to my .blend file". Blender makes the <b>renders</b> folder for you.</figcaption></figure></li>
+<li><b class="do">Clip 2: snowman.</b> Make <b>Cam Snowman</b> active. Change the path to <code>//renders/snowman_</code>. <kbd>Ctrl</kbd>+<kbd>F12</kbd>. Wait. Close.</li>
+<li><b class="do">Clip 3: cottage.</b> Make <b>Cam Cottage</b> active. Path <code>//renders/cottage_</code>. <kbd>Ctrl</kbd>+<kbd>F12</kbd>. Wait. Close.</li>
+<li><b class="do">Check the files.</b> Open the folder your .blend is in, then <b>renders</b>. You should see <code>wide_0001-0120.mp4</code>, <code>snowman_0001-0120.mp4</code>, <code>cottage_0001-0120.mp4</code>. Play each one.</li>
+<li><b class="do">Save and hand over to Premiere.</b> <kbd>Ctrl</kbd>+<kbd>S</kbd>. Copy the <b>renders</b> folder into your Premiere project folder. Your Premiere workbook takes it from there.</li>
+</ol>
+<p class="check">Core done: three 5-second MP4 clips, one from each camera.</p>
+
+<div class="card"><b>Changed the path but got the same file name?</b> Blender always adds the frame numbers to the end. That's why the path ends in <code>_</code>: <code>wide_</code> becomes <code>wide_0001-0120.mp4</code>.<br>
+<b>How long will it take?</b> Render one frame first (<kbd>F12</kbd>) and time it. Multiply by 120. Smoke and lots of snow make each frame slower.</div>
+</section>
+
+<section class="level l2"><h2><span class="tier t2">Level 2</span> Look like a film</h2>
+<div class="grid2">
+<figure><img src="img/wb10-look-before.jpg" alt="Render with the default look"><figcaption>Default look.</figcaption></figure>
+<figure><img src="img/wb10-look-after.jpg" alt="Render with Medium High Contrast and motion blur"><figcaption>Medium High Contrast: deeper shadows, richer colour.</figcaption></figure>
+</div>
+<ol class="steps">
+<li><b class="do">Contrast.</b> Render tab › <b>Color Management</b>: View Transform <b>AgX</b>, Look <b>Medium High Contrast</b>.</li>
+<li><b class="do">Motion blur.</b> Render tab › tick <b>Motion Blur</b>, Shutter <code>0.5</code>. Moving things (hops, flakes) blur a little, like a real camera.</li>
+<li><b class="do">Compare.</b> Render frame 12 (mid-hop) before and after. Keep the one you like, then re-render your clips.</li>
+</ol>
+</section>
+
+<section class="level l3"><h2><span class="tier t3">Level 3</span> Render the safe way: image sequences</h2>
+<p>Professionals render to <b>pictures</b>, one per frame, not straight to video. If Blender crashes at frame 80, you keep frames 1 to 79 and carry on from 80.</p>
+<ol class="steps">
+<li><b class="do">Pictures, not video.</b> Output panel: Media Type <b>Image</b>, File Format <b>PNG</b>. Path <code>//renders/wide/wide_</code> (a folder per camera).</li>
+<li><b class="do">Render.</b> <kbd>Ctrl</kbd>+<kbd>F12</kbd>. You get <code>wide_0001.png</code> to <code>wide_0120.png</code>. Repeat for each camera, with its own folder.</li>
+<li><b class="do">Crashed halfway?</b> Set Frame Start to the first missing frame and render again. Then set it back to 1.</li>
+<li><b class="do">Into Premiere.</b> File › Import, click the first PNG, tick <b>Image Sequence</b>. It comes in as one clip. Check its frame rate is 24 (right-click › Modify › Interpret Footage).</li>
+<li><b class="do">Try Cycles.</b> Render Engine <b>Cycles</b>, Render samples <code>64</code>, Denoise on. Render one frame and compare the time and the look with EEVEE. Is it worth it for 360 frames?</li>
+</ol>
+</section>
+
+<div class="card fix"><h3 style="margin-top:0">Stuck?</h3>
+<ul>
+<li><b>I got a pile of PNGs instead of a video.</b> Media Type is Image. Set it to Video (or use them as a sequence, Level 3).</li>
+<li><b>The file ends in .mkv and Premiere won't open it.</b> Encoding › Container › MPEG-4, then render again.</li>
+<li><b>All three clips show the same camera.</b> You didn't change the active camera before rendering. <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> on the next camera first.</li>
+<li><b>The cameras cut inside each clip.</b> Camera markers are still on the Timeline. Delete them (<kbd>A</kbd>, <kbd>X</kbd> over the Timeline).</li>
+<li><b>Each new render wrote over the last one.</b> Change the path (wide_, snowman_, cottage_) before each render.</li>
+<li><b>No smoke in the video.</b> The smoke wasn't baked, or was freed. Bake All again (Workbook 9).</li>
+<li><b>It's taking forever.</b> Check Resolution % is 100, not 200. Lower the samples to 32, or the snowflake Number.</li>
+<li><b>I can't find the renders folder.</b> It's next to your .blend file. File › Save As shows you where that is.</li>
+</ul></div>
+
+<h2>Done?</h2>
+<div class="card"><ul class="done"><li><code>wide_0001-0120.mp4</code></li><li><code>snowman_0001-0120.mp4</code></li><li><code>cottage_0001-0120.mp4</code></li><li>Each plays, 5 seconds, 1920 × 1080</li><li>The renders folder is copied to your Premiere project</li></ul>
+<p><b>Explain it:</b> "In my edit I'll start on the <u>&nbsp;wide / snowman / cottage&nbsp;</u> clip <b>because</b> ___, then cut to ___ <b>because</b> ___."</p>
+<div class="write"></div><div class="write"></div></div>
+</main></body></html>
