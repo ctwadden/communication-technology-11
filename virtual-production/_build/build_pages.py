@@ -5,7 +5,7 @@ import os, glob, html
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
 NAV = [("index", "Start here"), ("u1-plan", "1 · Plan"), ("u2-set", "2 · Build the set"),
        ("u3-animatic", "3 · Animatic"), ("u4-floor", "4 · Real floor"), ("u5-shoot", "5 · Shoot"),
-       ("u6-take-home", "6 · Take home"), ("tools", "Add-on tool guide")]
+       ("u6-take-home", "6 · Take home"), ("tools", "Add-on tool guide"), ("jetset", "Jetset, screen by screen")]
 SEARCH = ("A Grade 11 virtual production handbook: plan shots in the FramePlot web app, build the set in Blender "
           "with the FramePlot add-on, render an animatic, film with Lightcraft Jetset on an iPhone and bring the "
           "tracked take back into Blender. Short units with numbered steps, real screenshots, three levels, "

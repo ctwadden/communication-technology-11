@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jetset, screen by screen · Teacher guide</title><meta name="claude:search" content="A Grade 11 virtual production handbook: plan shots in the FramePlot web app, build the set in Blender with the FramePlot add-on, render an animatic, film with Lightcraft Jetset on an iPhone and bring the tracked take back into Blender. Short units with numbered steps, real screenshots, three levels, fix-it tips and hand-in checklists."><link rel="stylesheet" href="workbook.css"></head>
+<body>
+<header class="top"><div class="kicker">Teacher guide · Lightcraft Jetset 1.0.223 · free tier</div>
+<h1>Jetset, screen by screen</h1><p>What every button on the Jetset screen does, a first session you can run on your own, and a holiday plan for starting the VP club in January. Screens captured from the club iPhone on 17 Dec 2026.</p></header>
+<nav class="series"><a href="index.html">Start here</a><a href="u1-plan.html">1 · Plan</a><a href="u2-set.html">2 · Build the set</a><a href="u3-animatic.html">3 · Animatic</a><a href="u4-floor.html">4 · Real floor</a><a href="u5-shoot.html">5 · Shoot</a><a href="u6-take-home.html">6 · Take home</a><a href="tools.html">Add-on tool guide</a><a class="here" href="jetset.html">Jetset, screen by screen</a></nav>
+<main>
+<div class="card calm"><b>What Jetset does, in five lines.</b>
+<ol>
+<li>It turns the iPhone into a <b>tracked camera</b>: every frame, it knows where the phone is in the room.</li>
+<li>It shows your <b>3D set</b> (made in Blender) live behind the actor, so you see the finished shot while you film.</li>
+<li>It <b>cuts the actor out</b> with an AI matte (no green screen needed) or with a green or blue screen.</li>
+<li>Each take saves the <b>camera video</b>, a <b>preview composite</b>, depth and the <b>tracking data</b>.</li>
+<li><b>Autoshot</b> on the Mac pulls the takes off the phone over Wi-Fi and builds a Blender file with the tracked camera, the footage and your set lined up.</li>
+</ol>
+<b>The free version is enough for the club.</b> Tracking, your own sets, the AI and green-screen keys, recording, Review and Autoshot all work without paying. The start screen lists what Pro adds: 4K recording and a remote video monitor. The LiDAR set scan also needs Pro.</div>
+
+<div class="card fix"><b>Check once before you show students:</b> record one free take and look for a <b>watermark</b>. Only one press article says the free tier adds one. Lightcraft's own pages don't say.</div>
+
+<h2>1. The first screen you see</h2>
+<figure><img src="img/t-jetset-start.jpg" alt="Jetset's start screen: a list of sample scenes, the default grid, a Jetset PRO upgrade banner, Watch tutorial and Bare Start."><figcaption>The start screen. <b>Pick a sample scene</b> to see the idea in ten seconds, or <b>Bare Start</b> for the plain grid. If a "No Internet Connection" alert appears, tap <b>Work Offline</b>; tracking still works.</figcaption></figure>
+<p>When iOS asks, <b>Allow</b> the Camera and <b>Local Network</b>. Without Local Network, Autoshot on the Mac can't find the phone later.</p>
+
+<h2>2. The main screen, part by part</h2>
+<figure><img src="img/t-jetset-main.jpg" alt="Jetset's main screen with the Main menu, timecode, compositing and Review buttons on top, the ghost slider on the left, the scene locator button on the right, and the gear, slate, focus, lens, exposure, status lights and record button along the bottom."><figcaption>The main screen. (The camera picture is black here only because screen mirroring can't show the camera; on the phone you see the room.)</figcaption></figure>
+<table class="vals">
+<tr><th>Where</th><th>Control</th><th>What it does</th><th>When you touch it</th></tr>
+<tr><td>Top left</td><td><b>Main ▾</b></td><td>The <b>mode menu</b>: Main, Origin, Scan, Key, Image Model, Object Move (section 3).</td><td>Every setup.</td></tr>
+<tr><td>Top</td><td><b>23.98:INT</b></td><td>The <b>timecode</b> panel: source (Internal), timecode rate and the running clock. It is for syncing with a cinema camera. It does <b>not</b> change your recording rate (that's always 30 fps).</td><td>Never, for the club.</td></tr>
+<tr><td>Top</td><td><b>Two rings</b></td><td><b>Cinematic compositing</b> for a real cinema camera (Jetset Cine). On our phone it says "No Calibration Loaded".</td><td>Never, for the club.</td></tr>
+<tr><td>Top middle</td><td><b>Timeline</b></td><td>Play/pause and scrub an <b>animated set</b> (a moving ship, a door opening). Scrub to the start before you roll.</td><td>Only if your set moves.</td></tr>
+<tr><td>Top</td><td><b>Circle arrows</b></td><td>Resets the set's animation to the start.</td><td>Before each take of an animated set.</td></tr>
+<tr><td>Top right</td><td><b>Review</b></td><td>Plays back your takes: camera on the left, composite on the right, with the <b>dropped/duplicated frame</b> count.</td><td>After every take.</td></tr>
+<tr><td>Left edge</td><td><b>Ghost slider</b></td><td>Fades between the real camera and the 3D set, so you can check the set sits on the floor where it should.</td><td>Before every take.</td></tr>
+<tr><td>Right</td><td><b>Arrow button</b></td><td>The <b>scene locator</b> list: every <code>sceneloc_…</code> empty in your set. Pick one and that spot of the set snaps to your origin mark.</td><td>Once per shot.</td></tr>
+<tr><td>Bottom left</td><td><b>Gear</b></td><td>Project, Model, Background, Recording and Settings (section 4).</td><td>Teacher sets it once.</td></tr>
+<tr><td>Bottom</td><td><b>SC101 : TK004 : A</b></td><td>The <b>slate</b>: scene, take and camera roll that name each file (section 5).</td><td>Start of each scene.</td></tr>
+<tr><td>Bottom</td><td><b>AF</b> / <b>AE</b></td><td><b>Focus lock</b> and <b>exposure lock</b>. Gold with a lock means locked.</td><td>Lock AE before any key; lock AF if the actor stays put.</td></tr>
+<tr><td>Bottom middle</td><td><b>&lt; 18mm &gt;</b></td><td>The lens, shown as a film-camera equivalent. The arrows <b>zoom by cropping</b>, so the picture gets softer.</td><td>Leave it alone unless the shot needs it.</td></tr>
+<tr><td>Under the lens</td><td><b>1.78:1 · MyProject</b></td><td>The frame shape (16:9) and the project your takes are saved into.</td><td>Glance at it: is it the club project?</td></tr>
+<tr><td>Bottom</td><td><b>WB: Auto</b></td><td>White balance.</td><td>Leave on Auto unless the colour shifts between takes.</td></tr>
+<tr><td>Bottom right</td><td><b>Four status lights</b></td><td>Mapping/tracking, speed, heat, battery. A tick is good; a <b>red ✕ means tracking trouble</b>. Tap for details (section 6).</td><td>Glance before and during every take.</td></tr>
+<tr><td>Far right</td><td><b>Red button</b></td><td><b>Record</b>. Tap to roll, tap again to cut. Seconds count below it.</td><td>Every take.</td></tr>
+</table>
+
+<h2>3. The mode menu (Main ▾)</h2>
+<figure><img src="img/t-jetset-modes.jpg" alt="The Main mode menu open: Main, Origin, Scan, Key, Image Model, Object Move."><figcaption>Tap <b>Main ▾</b> to switch mode. Every mode ends with <b>Cancel</b> (undo) or <b>OK</b> (keep), then you're back on Main.</figcaption></figure>
+
+<h3>Origin: pin the set to the floor</h3>
+<figure><img src="img/t-jetset-origin.jpg" alt="Origin mode: Reset and Align to Marker on top, height, rotate and Z buttons on the right, ghost slider on the left, Cancel and OK."><figcaption>Origin mode. This is the step people skip, and the reason a set floats or faces the wrong way.</figcaption></figure>
+<ol class="steps">
+<li><b class="do">Reset</b> › start a new map. Walk the phone slowly around the floor. Coloured dots ("fireflies") appear where it finds texture.</li>
+<li><b class="do">Tap the floor</b> on your <b>O</b> tape mark. The origin always lands on a flat floor.</li>
+<li>Fine-tune with the buttons on the right: <b>move</b> (forward/back by dragging), <b>rotate</b>, and <b>Z</b> (up/down). <b>Keep Z at 0</b>, or the floor slides.</li>
+<li><b>Align to Marker</b> lights up only if you lay Lightcraft's printed floor marker down. It's optional; the floor tap is enough.</li>
+<li>Check with the ghost slider, then <b class="do">OK</b>.</li>
+</ol>
+<p><b>Redo Origin every time the phone moves to a new spot or the app restarts.</b></p>
+
+<h3>Scan: a 3D mesh of the room (Pro only)</h3>
+<figure><img src="img/t-jetset-scan.jpg" alt="Scan mode with SCAN Start, Wire and Clear buttons, Cancel and OK."><figcaption>Scan mode: <b>Start</b> walks a LiDAR scan of the room, <b>Wire</b> shows it as a wireframe, <b>Clear</b> deletes it. Lightcraft lists the scan as Pro or Cine on a LiDAR phone. The club can skip it.</figcaption></figure>
+
+<h3>Key: cut the actor out</h3>
+<figure><img src="img/t-jetset-key.jpg" alt="Key mode with the matte choices AI, Green, Blue, Overlay and CG down the left."><figcaption>Key mode. Pick how the actor is separated from the room.</figcaption></figure>
+<table class="vals">
+<tr><th>Choice</th><th>What it does</th><th>Use it when</th></tr>
+<tr><td><b>AI</b></td><td>Finds people with no screen. Edges are a bit choppy.</td><td>The default. Any room.</td></tr>
+<tr><td><b>Green / Blue</b></td><td>A one-touch keyer. Tap the colour swatch and drag over the screen to sample it. Exposure locks for you.</td><td>You have a lit green or blue screen. Cleaner edges.</td></tr>
+<tr><td><b>Overlay</b></td><td>No key: puts 3D objects <i>into</i> the real room using depth.</td><td>A spaceship parked in the classroom.</td></tr>
+<tr><td><b>CG</b></td><td>The 3D set only, no camera picture.</td><td>Previs: plan camera moves with no actor.</td></tr>
+</table>
+
+<h3>Image Model: a flat picture as the background</h3>
+<figure><img src="img/t-jetset-image.jpg" alt="Image Model mode with Pinch to Scale, Import and Show buttons, ghost slider, Cancel and OK."><figcaption><b>Import</b> a photo or 360° image and it stands in the set as a flat card. <b>Pinch to Scale</b> resizes it. Quick backgrounds without building a 3D set.</figcaption></figure>
+
+<h3>Object Move: move props live</h3>
+<figure><img src="img/t-jetset-object.jpg" alt="Object Move mode saying Model contains no objectloc_ objects to move."><figcaption>Moves props on set by tapping. It only works for objects named <code>objectloc_…</code> in Blender; our test set has none, so it says so.</figcaption></figure>
+
+<h2>4. The gear menu (set it once)</h2>
+<figure><img src="img/t-jetset-menu.jpg" alt="The gear menu: Project MyProject, Model Grid, Background Default, Recording 30 CAM 1080p 8-bit / COMP 540p, Settings and Support, Show Web Link."><figcaption>The gear menu shows the current setting under each heading.</figcaption></figure>
+<table class="vals">
+<tr><th>Item</th><th>What it does</th><th>Club setting</th></tr>
+<tr><td><b>Project</b></td><td>The folder takes go into. The prefix starts every file name.</td><td>One project per crew, no spaces (e.g. <code>VPClub01</code>). Use the <b>same name</b> in Autoshot.</td></tr>
+<tr><td><b>Model</b></td><td>Loads the 3D set (USDZ). Recent models are listed.</td><td>Your crew's set.</td></tr>
+<tr><td><b>Background</b></td><td>What shows where there's no set.</td><td>Default.</td></tr>
+<tr><td><b>Recording</b></td><td>Quality of the camera file and the preview composite.</td><td>See below.</td></tr>
+<tr><td><b>Settings &amp; Support</b></td><td>Settings, support website, Report a Bug, Manage Subscription, Legal.</td><td>See below.</td></tr>
+<tr><td><b>Show Web Link</b></td><td>Shows the phone's address. Type it into a laptop browser to get a <b>web slate</b>: start/stop and log scene and take numbers from the laptop.</td><td>Optional; nice for a script supervisor.</td></tr>
+</table>
+
+<figure><img src="img/t-jetset-recording.jpg" alt="Recording submenu: Camera, Composite, Color Temp, Cine Calibration, Virtual Sensor Size."><figcaption>Recording opens five items. The club only needs the first two.</figcaption></figure>
+<figure><img src="img/t-jetset-camera.jpg" alt="Camera options: 720p8 30fps, 1080p8 30fps (ticked), 1080p10 30fps, 2160p8 30fps, 2160p10 30fps."><figcaption><b>Camera</b> is your real footage. Choose <b>1080p8 30fps</b>. Every choice is 30 fps, so <b>set Blender and your editor to 30 fps</b>. (4K is listed as a Pro feature; "10" is 10-bit colour, which makes bigger files.)</figcaption></figure>
+<figure><img src="img/t-jetset-composite.jpg" alt="Composite options: 1080p, 720p, 540p (ticked)."><figcaption><b>Composite</b> is only the quick preview with the set burned in. 540p is fine; the real shot is rebuilt in Blender.</figcaption></figure>
+
+<figure><img src="img/t-jetset-support.jpg" alt="Settings and Support submenu: Legal, Settings, Open Support Website, Report a Bug, Manage Subscription."><figcaption>Settings &amp; Support. <b>Settings…</b> opens the page below.</figcaption></figure>
+<figure><img src="img/t-jetset-settings.jpg" alt="Settings page: Tentacle Bluetooth Timecode off, Camera Motion Blur off, Camera Depth of Field off, Audio Thermal Warning Never, Gaussian Splat Quality, Person Depth Occlusion on."><figcaption>Leave these as they are. <b>Person Depth Occlusion</b> (on) lets the actor walk <i>behind</i> parts of the set. <b>Camera Motion Blur</b> and <b>Depth of Field</b> make the preview look more filmic but cost speed. <b>Gaussian Splat Quality</b> (Per Frame / Temporal Artifacts) only matters if your set is a splat. <b>Tentacle</b> is for timecode hardware we don't have.</figcaption></figure>
+
+<h2>5. The slate</h2>
+<figure><img src="img/t-jetset-slate.jpg" alt="The slate panel: Scene 101, Take minus 4 plus, Roll A 001, Save."><figcaption>Tap <b>SC101 : TK004 : A</b> to set <b>Scene</b>, <b>Take</b> (− / +) and <b>Roll</b>, then <b>Save</b>. The take number goes up by itself after each take; match it to your shoot sheet.</figcaption></figure>
+
+<h2>6. The status lights</h2>
+<figure><img src="img/t-jetset-status.jpg" alt="The status panel with Tracking, Splats and Cine tabs: Thermal nominal; Mapping Not Available, Tracking Initializing; Camera delta 33.35, Realtime delta 32 ms; a timing graph."><figcaption>Tap the four lights for this panel. What matters: <b>Thermal</b> (heat), <b>Mapping/Tracking</b> (the red ✕ here is only because the phone was lying still on a desk), and the timing graph. <b>Camera delta about 33 ms</b> is normal: that's one frame at 30 fps.</figcaption></figure>
+<p><b>Rule for students:</b> all four lights ticked before you roll. A red light during a take means "cut and redo".</p>
+
+<h2>7. Your first session (one phone, one Mac, about an hour)</h2>
+<section class="level l1"><h2><span class="tier t1">Before</span> At home or the day before</h2>
+<ol class="steps">
+<li><b class="do">Install</b> Jetset on the iPhone, and Autoshot, Blender and the Lightcraft Autoshot add-on on the Mac.</li>
+<li><b class="do">Make a test set in Blender</b>: a floor, a wall or two, and one empty (Add › Empty › Arrows) named <code>sceneloc_floor</code> where the actor will stand. No spaces in the name. Keep its scale at 1.</li>
+<li><b class="do">Export</b>: File › Export › Universal Scene Description. In Autoshot's <b>Models</b> tab, set texture size to 512 and click <b>Make USDZ</b>.</li>
+</ol></section>
+<section class="level l2"><h2><span class="tier t2">In the room</span> On the phone</h2>
+<ol class="steps">
+<li><b class="do">Project:</b> gear › Project › <b>+</b>, name it <code>VPClub01</code>, Save. Make a project folder with the <b>same name</b> in Autoshot.</li>
+<li><b class="do">Recording:</b> gear › Recording › Camera › <b>1080p8 30fps</b>.</li>
+<li><b class="do">Load the set:</b> with Jetset open and both devices on the same Wi-Fi, click <b>Push USDZ to Jetset</b> in Autoshot. Then gear › <b>Model</b> › your set.</li>
+<li><b class="do">Origin:</b> Main ▾ › Origin › Reset › new map. Walk slowly. Tap the floor on your mark. Pick <code>sceneloc_floor</code> with the right-side arrow button. Ghost slider to check. <b>OK</b>.</li>
+<li><b class="do">Key:</b> Main ▾ › Key › <b>AI</b> (or Green with a screen). Tap <b>AE</b> to lock exposure.</li>
+<li><b class="do">Roll:</b> all four lights ticked? Record, hold still 2 seconds, do a 10-second move, hold 2 seconds, cut.</li>
+<li><b class="do">Review:</b> play it back. <b>Duplicated frames should be 0.</b></li>
+</ol></section>
+<section class="level l3"><h2><span class="tier t3">Back at the Mac</span> Autoshot, then Blender</h2>
+<figure><img src="img/t-autoshot-takes-full.jpg" alt="Autoshot's Takes tab with the Sync panel, Take Selection and Run values."><figcaption>Autoshot's <b>Takes</b> tab.</figcaption></figure>
+<ol class="steps">
+<li><b class="do">Sync:</b> Takes tab. The phone should be listed under Jetset Clients (Jetset must be open). If the project names don't match, a <b>red warning</b> shows: fix it first. Pick today's date and <b>Sync</b>.</li>
+<li><b class="do">Pick the take</b> (Day, Take). Run values: Blender executable, <b>Scene Blend File</b> = your set, Sceneloc = <code>sceneloc_floor</code>, <b>Append Scene</b>, Camera media = Original.</li>
+<li><b class="do">Save and Run</b>, then <b>Open</b>. Autoshot writes a <i>new</i> <code>…render.blend</code>; it never overwrites yours.</li>
+<li><b class="do">In Blender:</b> set the scene to <b>30 fps</b>, press play. Or, in our Learning Studio VP add-on, use <b>Import Jetset take (Autoshot export.json)</b> to bring the take into a lesson-ready file.</li>
+</ol></section>
+
+<div class="card fix"><b>Common mistakes, and the fix</b>
+<ul>
+<li><b>Set floats or faces the wrong way:</b> Origin wasn't redone. Reset › tap floor › pick sceneloc, every session.</li>
+<li><b>Floor not found:</b> walk slower, add light, put tape marks or a rug on plain or shiny floors. Put props in place <i>before</i> mapping. Keep Z at 0.</li>
+<li><b>Timing drifts in the edit:</b> the project is 24 fps. Jetset records 30 fps. Set Blender and the editor to 30.</li>
+<li><b>Dropped frames / hot phone:</b> watch the heat light. Keep takes short, keep sets small (decimate, 512 px textures), use a clip-on phone cooler.</li>
+<li><b>Autoshot can't see the phone:</b> Jetset must be open, same Wi-Fi, Local Network allowed. School Wi-Fi often blocks this: type the phone's IP under <b>Manual Connection</b>, or use a travel router.</li>
+<li><b>Phone storage full:</b> takes are big. Sync and clear after every session. If the project uses App Storage, deleting the app deletes the takes.</li>
+<li><b>Wrong frame rate box touched:</b> the top-left <b>23.98:INT</b> is timecode only. If someone changes it, nothing breaks for phone-only shoots.</li>
+</ul></div>
+
+<h2>8. What Jetset does not do</h2>
+<ul>
+<li>No body motion capture: it tracks the <b>camera</b>, not the actor's skeleton.</li>
+<li>No final render on the phone: the composite is a preview. Final frames come from Blender.</li>
+<li>No real optical zoom: the lens arrows crop.</li>
+<li>No set building: sets come from Blender.</li>
+<li>No 3D room scan on the free tier.</li>
+</ul>
+
+<h2>9. Holiday plan: ready for the club in January</h2>
+<table class="vals">
+<tr><th>Session</th><th>Do</th><th>Done when</th></tr>
+<tr><td>1 (1 hr)</td><td>Read sections 1 to 6 with the phone in your hand. Open every mode and press Cancel.</td><td>You can name every button on the main screen.</td></tr>
+<tr><td>2 (1 hr)</td><td>Section 7, "Before": the test set with <code>sceneloc_floor</code>, Make USDZ.</td><td>The set loads on the phone.</td></tr>
+<tr><td>3 (1 hr)</td><td>Section 7, "In the room", in your kitchen or garage. Three takes: AI key, a slow push-in, a walk-around.</td><td>Three takes with 0 dropped frames, and you've checked one for a watermark.</td></tr>
+<tr><td>4 (1 hr)</td><td>Section 7, "Back at the Mac": sync, Run, open in Blender, render 5 seconds.</td><td>A short clip where the set stays glued to the floor.</td></tr>
+<tr><td>5 (1 hr)</td><td>Walk through Units 1 to 5 of this handbook as if you were a student. Note anything confusing.</td><td>A short list of fixes for the handbook, and a first-meeting plan.</td></tr>
+</table>
+<p>If any step fails, note the screen and the light colours. That's all we need to fix it.</p>
+</main></body></html>
