@@ -8,6 +8,10 @@ The exporter uses world positions, XYZ Euler rotations in radians and metres (in
 
 For a class exercise, mark the floor where the imported actors and props stand. Match the real camera height, focal length and sensor size, then adjust the lights to match the virtual set. Compare the real frame with FramePlot’s Viewfinder. Discuss why a different sensor or lens changes the frame even when the floor marks stay the same. Use safe classroom lighting and demo layouts only.
 
+## Real stage lamps (matching lighting)
+
+Light the set in Blender, then use **Light Plot for the Stage** (Learning Studio VP add-on, VP Look › Lighting Match). It saves a one-page PDF and a `.json` beside it. In FramePlot, choose **Import real lamp plan (.json)** under **Virtual production ▾**. FramePlot places your studio lamps around the same actor, in metres, aimed at the actor's mark. Each lamp is labelled **Real** and has the role (key, fill, back), the stand distance and height, the dimmer, the colour or gel, and soft or hard light in its note. The Blender set lights are switched off so the Viewfinder shows what the real lamps give. In **Lighting**, **Show Blender set lights** and **Show real stage lamps** switch between the two. The printed lighting plan lists every lamp with its setup note, so the crew can set up the room to match the virtual set. Importing a new plot replaces the real lamps from the last one. Name the actor the same in Blender and FramePlot (for example `Actor · Maya` and Maya); otherwise the lamps are placed around the middle of the plan.
+
 This is a one-way layout link for Phases 1 and 2. Sending a FramePlot project back into Blender is Phase 3 and is not included. Lens distortion, camera roll, animation, mesh detail and photometric lighting are outside this simple previs model.
 
 Run this exporter on the teacher’s computer; Blender does not run on school Chromebooks.

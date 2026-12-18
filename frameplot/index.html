@@ -881,7 +881,7 @@ window.PlannerMap = (() => {
       const code='L'+String(index+1).padStart(2,'0');
       const p=point(lamp), selected=!exporting && lamp.id===selectedId;
       const angle=round(Math.atan2(lamp.aimY-p.y,lamp.aimX-p.x)*180/Math.PI);
-      const caption=code+' · '+lamp.role+(lamp.enabled===false?' · Off':'');
+      const caption=code+' · '+(lamp.real?'Real ':'')+lamp.role+(lamp.enabled===false?' · Off':'');
       const box=labelPosition(p,caption.length*6.9+10,occupied,17);
       const attrs=exporting?'':`data-light-id="${esc(lamp.id)}" style="cursor:grab"`;
       fixtures+=`<g ${attrs}><title>${esc(code+' · '+lamp.role+' · '+lamp.label)}</title>
@@ -1664,6 +1664,7 @@ window.Lighting = (() => {
   }
   function validate(s) {
     if(s.lightingIntent!==undefined && (typeof s.lightingIntent!=='string'||s.lightingIntent.length>1000))return false;
+    if(s.realStage!==undefined && (typeof s.realStage!=='string'||s.realStage.length>1000))return false;
     if(s.lights===undefined)return true;
     if(!Array.isArray(s.lights))return false;
     const ids=new Set();
@@ -1671,7 +1672,7 @@ window.Lighting = (() => {
       if(!l||typeof l.id!=='string'||!l.id.length||ids.has(l.id))return false;
       ids.add(l.id);
       return roles.includes(l.role)&&fixtures.includes(l.fixture)&&heights.includes(l.height)
-        &&(l.enabled===undefined||typeof l.enabled==='boolean')&&(l.tone===undefined||['Neutral','Warm','Cool'].includes(l.tone))
+        &&(l.enabled===undefined||typeof l.enabled==='boolean')&&(l.real===undefined||typeof l.real==='boolean')&&(l.tone===undefined||['Neutral','Warm','Cool'].includes(l.tone))
         &&typeof l.label==='string'&&l.label.length<=140&&typeof l.note==='string'&&l.note.length<=1000
         &&bounded(l.x,60,740)&&bounded(l.y,55,420)&&bounded(l.aimX,35,765)&&bounded(l.aimY,34,446)
         &&bounded(l.spread,10,90)&&bounded(l.level,0,100);
@@ -1687,7 +1688,7 @@ window.Lighting = (() => {
     return p.scenes.map((s,index)=>{
       if(!s.lights?.length && !s.lightingIntent)return '';
       const rows=(s.lights||[]).map((l,i)=>'<tr><td><strong>'+code(i)+' · '+esc(l.role)+'</strong><br>'+esc(l.label)+'</td><td>'+esc(l.fixture)+'<br>'+esc(l.height)+'</td><td>At ('+l.x+', '+l.y+')<br>Aim ('+l.aimX+', '+l.aimY+')<br>'+l.spread+'° · '+(l.enabled===false?'Off':l.level+'%')+' · '+esc(l.tone||'Neutral')+'</td><td>'+esc(l.note||'—')+'</td></tr>').join('');
-      return '<section class="lightPrint"><p class="printMeta">LIGHTING PLAN · SCENE '+String(index+1).padStart(2,'0')+'</p><h2>'+esc(s.heading)+'</h2>'+(s.lightingIntent?'<p><strong>Look:</strong> '+esc(s.lightingIntent)+'</p>':'')+
+      return '<section class="lightPrint"><p class="printMeta">LIGHTING PLAN · SCENE '+String(index+1).padStart(2,'0')+'</p><h2>'+esc(s.heading)+'</h2>'+(s.lightingIntent?'<p><strong>Look:</strong> '+esc(s.lightingIntent)+'</p>':'')+(s.realStage?'<p><strong>Real stage:</strong> '+esc(s.realStage)+'</p>':'')+
         '<figure class="printMap">'+PlannerMap.svg(s,null,{exporting:true,lighting:true})+'<figcaption>L = light · Dotted fan = planned beam spread · Open circle = aim point</figcaption></figure>'+
         (rows?'<table><thead><tr><th>Light</th><th>Fixture &amp; height</th><th>Marks &amp; setting</th><th>Lighting decision</th></tr></thead><tbody>'+rows+'</tbody></table>':'')+'<div style="display:flex;flex-wrap:wrap;gap:12px">'+s.shots.map(sh=>'<figure style="margin:8px 0;break-inside:avoid">'+Spatial.still(s,sh,p.scale)+'<figcaption>'+esc(sh.label)+'</figcaption></figure>').join('')+'</div></section>';
     }).join('') || '<section class="lightPrint"><h2>Lighting plan · '+esc(p.title)+'</h2><p>No lights have been planned in this project.</p></section>';
@@ -1714,7 +1715,7 @@ window.Lighting = (() => {
     }
     host.innerHTML='<div class="lfShell"><section class="lfIntro"><div><h2>Light the scene</h2><p>Aim a light at an actor. Switch it off and on to see what it adds to the shot.</p></div><label>Scene<select id="lfScene">'+options+'</select></label></section>'+
       '<div class="lfWorkspace"><section class="panel lfBoard"><div class="panelHead"><div class="sectionTitle"><h2>Lighting plot</h2></div><button id="lfPng" class="small">Export lighting PNG</button></div>'+
-      '<div class="lfTools"><label>New light role<select id="lfNewRole">'+opt(roles,'Key')+'</select></label><button id="lfAdd" class="primary small">+ Add light</button>'+(l?'<button id="lfAim" class="small" aria-pressed="'+placeAim+'">'+(placeAim?'Cancel aim placement':'Set aim on map')+'</button>':'')+'</div>'+
+      '<div class="lfTools"><label>New light role<select id="lfNewRole">'+opt(roles,'Key')+'</select></label><button id="lfAdd" class="primary small">+ Add light</button>'+(lights.some(v=>v.real)?'<button id="lfStage" class="small" aria-pressed="'+lights.some(v=>v.real&&v.enabled!==false)+'">'+(lights.some(v=>v.real&&v.enabled!==false)?'Show Blender set lights':'Show real stage lamps')+'</button>':'')+(l?'<button id="lfAim" class="small" aria-pressed="'+placeAim+'">'+(placeAim?'Cancel aim placement':'Set aim on map')+'</button>':'')+'</div>'+
       '<div id="lfMap" aria-label="Scene lighting plot"></div><div class="lfLegend"><span><b> L </b> Fixture</span><span><i></i> Beam spread</span><span>⊙ Aim point</span></div>'+
       '<p id="lfInstruction" class="lfHint">'+(placeAim?'Click the point this fixture should light.':'Drag a fixture to move it. Set aim on map points it at a new mark. The fan shows the planned beam outline.')+'</p>'+
       '<label class="lfIntent">Intended look<textarea id="lfIntent" rows="2" maxlength="1000" placeholder="What should stand out in this scene?">'+esc(s.lightingIntent||'')+'</textarea></label><section class="spatial"><h3>3D set</h3><canvas id="lightingSetCanvas" tabindex="0" role="img" aria-label="3D lighting set; drag to orbit"></canvas><p class="insHelp">Ctrl + scroll to zoom. Drag to orbit.</p></section></section>'+
@@ -1731,6 +1732,7 @@ window.Lighting = (() => {
     }
     draw();
     q('#lfScene').onchange=e=>{project.sceneIndex=Number(e.target.value);project.selectedId=scene().shots[0]?.id||scene().objects[0]?.id||null;selected=null;placeAim=false;save();window.Lighting.render(host);q('#lfScene').focus();};
+    if(q('#lfStage'))q('#lfStage').onclick=()=>{const real=lights.some(v=>v.real&&v.enabled!==false);for(const v of lights)v.enabled=v.real?!real:real;save();render(host);q('#lfStage')?.focus();};
     q('#lfAdd').onclick=()=>{
       const role=q('#lfNewRole').value,n=lights.length,actor=s.objects.find(o=>o.type==='Actor')||{x:400,y:240};
       const subject=role==='Background'?(s.objects.find(o=>o.type!=='Actor')||actor):actor;
@@ -3085,6 +3087,41 @@ const Spatial = (()=>{
   });
   return {scale,shots,objects,lights};
  }
+ // Light Plot for the Stage (Learning Studio VP add-on) saves a .json beside its PDF: the real lamps for the
+ // studio, in metres from the actor's mark, plus the set's axes. Place them around the same actor in this plan.
+ function realStage(data){
+  const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
+  if(!data||!Array.isArray(data.lamps)||!data.actor||typeof data.actor.label!=='string'||!data.axes||!finite(data.axes.right,3)||!finite(data.axes.toward_screen,3))throw Error('Choose the .json that Light Plot for the Stage saved beside its PDF.');
+  const lamps=data.lamps.filter(l=>l&&l.real&&[l.real.x,l.real.y,l.real.height].every(Number.isFinite));
+  if(!lamps.length)throw Error('This light plot has no real lamps to place. Every light in the set was marked set only.');
+  if(lamps.length>20)throw Error('Use a light plot with 20 lamps or fewer.');
+  const s=scene(),wanted=data.actor.label.replace(/^Actor\s*·\s*/i,'').trim(),actor=s.objects.find(o=>o.type==='Actor'&&String(o.label).trim().toLowerCase()===wanted.toLowerCase())||null;
+  const R=data.axes.right,T=data.axes.toward_screen,offsets=lamps.map(l=>[l.real.x*R[0]+l.real.y*T[0],l.real.x*R[1]+l.real.y*T[1]]);
+  const roleOf=r=>/^key/.test(r||'')?'Key':r==='fill'||r==='side'?'Fill':r==='rim'||r==='top'?'Back':'Key';
+  const num=v=>Number.isFinite(v)?String(Number(v.toFixed(1))):'?',cap=t=>t?t[0].toUpperCase()+t.slice(1):'';
+  const cam=data.camera||{},camText=finite([cam.room_x,cam.room_y],2)?'Camera '+num(Math.hypot(cam.room_x,cam.room_y))+' m in front of the actor'+(Number.isFinite(cam.height)?', '+num(cam.height)+' m high':'')+(Number.isFinite(cam.lens_mm)?', '+Math.round(cam.lens_mm)+' mm lens':'')+'.':'';
+  const stageText=('From '+String(data.title||'Light Plot for the Stage').slice(0,200)+'. '+camText+(typeof cam.note==='string'?' '+cam.note:'')+(data.ambient&&Number.isFinite(data.ambient.ratio)&&data.ambient.ratio>.05?' The set’s sky light is about '+Math.round(data.ambient.ratio*100)+'% of the key: add a bounce card or a dim fill.':'')).slice(0,1000);
+  const summary=lamps.length+' real lamp'+(lamps.length>1?'s':'')+' ('+lamps.map(l=>cap(roleOf(l.role))).join(', ')+') will be placed around '+(actor?'the actor '+actor.label:'the middle of the plan, because this scene has no actor called “'+wanted+'”')+'. The Blender set lights in this scene are switched off so the Viewfinder shows what the real lamps give. In Lighting, Show Blender set lights switches back. Real lamps from an earlier plot are replaced.';
+  function apply(){
+   const old=project.scale||12,at=()=>actor?[actor.x,actor.y]:[400,237.5];
+   const fits=S=>{const r=old/S,[ax,ay]=at(),cx=400+(ax-400)*r,cy=237.5+(ay-237.5)*r;return offsets.every(([dx,dy])=>{const x=cx+dx*800/S,y=cy-dy*800/S;return x>=60&&x<=740&&y>=55&&y<=420;});};
+   let S=old;for(let i=0;i<60&&!fits(S)&&S<10000;i++)S*=1.15;
+   if(S>old){for(const sc of project.scenes)for(const o of [...sc.objects,...sc.shots,...(sc.lights||[])])resize(o,old/S);project.scale=S;}
+   const [ax,ay]=at(),aimX=mark(ax,35,765),aimY=mark(ay,34,446);
+   s.lights=(s.lights||[]).filter(l=>!l.real);for(const l of s.lights)l.enabled=false;
+   lamps.forEach((l,i)=>{
+    const [dx,dy]=offsets[i],x=mark(ax+dx*800/S,60,740),y=mark(ay-dy*800/S,55,420),level=clamp(Math.round(Number.isFinite(l.dimmer_pct)?l.dimmer_pct:100),0,100);
+    const note=[(Number.isFinite(l.clock)?l.clock+' o’clock':'')+(Number.isFinite(l.deg_from_camera)?(Number.isFinite(l.clock)?', ':'')+Math.round(l.deg_from_camera)+'° '+(l.side||'')+' of the camera line':''),
+     'Stand '+num(l.real.floor_distance)+' m from the actor’s mark, lamp '+num(l.real.height)+' m high','Dimmer '+level+'%',typeof l.colour_text==='string'?l.colour_text:'',
+     l.quality&&typeof l.modifier==='string'?cap(l.quality)+': '+l.modifier:'',...(Array.isArray(l.notes)?l.notes.filter(n=>typeof n==='string'):[])].filter(Boolean).map(cap).join('. ').slice(0,1000);
+    const v=Lighting.build(roleOf(l.role),('Real · '+(l.kit?.label||cap(roleOf(l.role))+' light')+' (set: '+l.name+')').slice(0,140),x,y,aimX,x===aimX&&y===aimY?mark(aimY+1,34,446):aimY,level,({soft:60,medium:40,hard:25})[l.quality]||40,note,/softbox/i.test(l.modifier||'')?'Softbox':'LED panel',heightBucket(l.real.height));
+    v.tone=l.cct<4300?'Warm':l.cct>6500?'Cool':'Neutral';v.real=true;s.lights.push(v);
+   });
+   s.realStage=stageText;save();switchMode('lighting');
+   toast(lamps.length+' real lamps added'+(S>old?'; plan zoomed out to '+Number(S.toFixed(1))+' m to fit them':'')+'. Each lamp’s note says where the stand goes, its height, dimmer and gel.');
+  }
+  return {summary,apply};
+ }
  function resize(o,ratio){for(const pair of [['x','y'],['endX','endY'],['aimX','aimY']]){if(o[pair[0]]===undefined)continue;o[pair[0]]=mark(400+(o[pair[0]]-400)*ratio,pair[0]==='aimX'?35:60,pair[0]==='aimX'?765:740);o[pair[1]]=mark(237.5+(o[pair[1]]-237.5)*ratio,pair[1]==='aimY'?34:55,pair[1]==='aimY'?446:420);}for(const p of o.waypoints||[]){p.x=400+(p.x-400)*ratio;p.y=237.5+(p.y-237.5)*ratio;}}
  function initImport(){const btn=document.createElement('button');btn.textContent='Import Blender layout (.json)';btn.setAttribute('aria-describedby','blenderHelp');const disclosure=document.createElement('details');disclosure.innerHTML='<summary>Virtual production ▾</summary>';$('openBtn').parentElement.after(disclosure);disclosure.append(btn);const help=document.createElement('p');help.id='blenderHelp';help.className='insHelp';help.textContent='Open a local Blender JSON layout. Review its items before adding or replacing.';btn.after(help);const open3d=document.createElement('button');open3d.textContent='Open in Blender';open3d.setAttribute('aria-describedby','openBlenderHelp');disclosure.insertBefore(open3d,btn);const openHelp=document.createElement('p');openHelp.id='openBlenderHelp';openHelp.className='insHelp';openHelp.textContent='On a lab computer with the FramePlot add-on: saves this plan and opens it in Blender, ready for set and character work.';open3d.after(openHelp);
   open3d.onclick=()=>{if(/CrOS/.test(navigator.userAgent)){toast('Blender runs on the lab computers. Download your project, then open FramePlot on a lab computer and click Open in Blender.');return;}
@@ -3097,6 +3134,8 @@ const Spatial = (()=>{
      const plan=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');if(plan.length<30000)link+='&plan='+plan;}catch{}
     setTimeout(go,400);})();
    toast('Opening Blender… If nothing opens in about 20 seconds, the FramePlot add-on isn’t set up on this computer yet.');};const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true;btn.after(input);btn.onclick=()=>input.click();
+  const rbtn=document.createElement('button');rbtn.textContent='Import real lamp plan (.json)';rbtn.setAttribute('aria-describedby','realHelp');const rhelp=document.createElement('p');rhelp.id='realHelp';rhelp.className='insHelp';rhelp.textContent='From Blender’s Light Plot for the Stage (the .json saved beside its PDF). Places your studio lamps around the same actor, so the room matches the virtual set.';const rinput=document.createElement('input');rinput.type='file';rinput.accept='.json';rinput.hidden=true;disclosure.append(rbtn,rhelp,rinput);rbtn.onclick=()=>rinput.click();
+  rinput.onchange=async()=>{try{const file=rinput.files[0];if(!file)return;if(file.size>2e6)throw Error('Use a light plot smaller than 2 MB.');const plan=realStage(JSON.parse(await file.text()));if(await confirmAction('Add the real stage lamps?',plan.summary,'Add real lamps'))plan.apply();}catch(err){toast(err.message);}finally{rinput.value='';}};
   const dialog=document.createElement('dialog');dialog.innerHTML='<form method="dialog"><h2>Import Blender layout</h2><p id="blenderSummary"></p><ul id="blenderPreview"></ul><p>Replace moves this scene’s shots, actors and lights to where Blender has them. Items with the same name keep their script beats, notes, routes and shoot status. Items not in the layout are removed. Add puts the layout beside what is already here. Other scenes don’t change. Save a copy first if needed.</p><button value="cancel" autofocus>Cancel</button><button value="add">Add to this scene</button><button value="replace">Replace this scene</button></form>';document.body.append(dialog);
   let staged=null;input.onchange=async()=>{try{const file=input.files[0];if(!file)return;if(file.size>2e6)throw Error('Use a layout smaller than 2 MB.');staged=blender(JSON.parse(await file.text()));$('blenderSummary').textContent=`${staged.shots.length} cameras, ${staged.lights.length} lights, ${staged.objects.length} set items. Layout needs ${staged.scale.toFixed(2)} m of plan width. A larger current set size stays.`;$('blenderPreview').replaceChildren(...[...staged.shots,...staged.lights,...staged.objects].map(o=>{const li=document.createElement('li');li.textContent=`${o.label} · ${o.role||o.type||'Camera'} `;if(staged.objects.includes(o)){const sel=document.createElement('select');sel.setAttribute('aria-label','Import type for '+o.label);sel.innerHTML=TYPES.map(t=>option(t,t,t===o.type)).join('');sel.onchange=()=>{o.type=sel.value;};li.append(sel);}return li;}));dialog.returnValue='cancel';dialog.showModal();}catch(err){toast(err.message);}finally{input.value='';}};
   dialog.onclose=()=>{if(!staged||!['add','replace'].includes(dialog.returnValue))return;Sound.leave();Rehearsal.stop();const s=scene(),add=dialog.returnValue==='add',old=project.scale||12,newScale=Math.max(old,staged.scale);
@@ -3122,7 +3161,7 @@ const Spatial = (()=>{
    project.scale=newScale;project.selectedId=(add?staged.shots[0]?.id:s.shots[0]?.id)||s.objects[0]?.id;staged=null;switchMode('block');save();toast((newScale>old?'Plan zoomed out to fit: '+Number(old.toFixed(1))+' m → '+Number(newScale.toFixed(1))+' m.':'Blender layout imported. Check the camera and floor marks.')+(kept?' Kept the script beats and notes of '+kept+' matching items.':''));};
  }
  function setFraming(o,value){if(o.lens===lenses[o.framing])o.lens=lenses[value]||50;o.framing=value;}
- return {defaultLens:f=>lenses[f]||50,inside,heightMetres,heightBucket,resize,lightingSet,setFraming,migrate,object,shot,metres,fov,sensorWidth,camera,projectPoint,blender,draw,hints,request,still,controls,init,initImport,lightColors};
+ return {defaultLens:f=>lenses[f]||50,inside,heightMetres,heightBucket,resize,lightingSet,setFraming,migrate,object,shot,metres,fov,sensorWidth,camera,projectPoint,blender,realStage,draw,hints,request,still,controls,init,initImport,lightColors};
 })();
 
 </script>
