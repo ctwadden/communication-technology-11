@@ -80,7 +80,7 @@ def unpack(zip_path, models_dir):
         total = 0
         for info in z.infolist():
             target = (dest / info.filename).resolve()
-            if not str(target).startswith(str(dest.resolve())):
+            if not target.is_relative_to(dest.resolve()):
                 raise ValueError("This zip has unsafe file paths. Download the model again.")
             total += info.file_size
             if total > 2_000_000_000:
