@@ -5,7 +5,7 @@ The add-on links a FramePlot plan to Blender. You plan the script and shots in F
 **You need:** Blender 4.2 or newer, on a Mac or PC (Blender doesn't run on Chromebooks). Google Drive for desktop is the easiest way to keep the film folder in Drive.
 
 ## Install (once per computer)
-1. Download `frameplot-0.4.3.zip`. Keep a copy in the film folder's `plugins` folder.
+1. Download `frameplot-0.4.4.zip`. Keep a copy in the film folder's `plugins` folder.
 2. In Blender, go to **Edit › Preferences › Get Extensions**, open the **⌄** menu (top right), choose **Install from Disk…** and pick the zip.
 3. In the 3D Viewport, press **N** and open the **FramePlot** tab.
 
@@ -20,6 +20,9 @@ Installing also adds:
 4. The next time, it opens that same .blend and rebuilds only the FramePlot part. Your set models and characters are kept.
 
 The plan travels inside the link (compressed, without sound or pictures), so Blender doesn't have to search Downloads. A very large plan falls back to the newest matching download. Change the films folder in the add-on's preferences.
+
+## Carry the plan into Learning Studio VP (0.4.4)
+If Learning Studio VP (0.45.0 or newer) is installed, the FramePlot Film template switches it on too. Press **N**, open the **VP Plan** tab and click **Use My FramePlot Plan**. Your beats become the script, and your shots become the shot list (1A, 1B, 1C…) with their framing, lens, movement and frames, using the cameras FramePlot built. After a change in FramePlot, click **Update from FramePlot**: your takes, status and notes stay.
 
 ## The film folder
 One folder per film, for example `Google Drive › FramePlot › On Air`. Clicking **Set up film folder** adds these subfolders:
@@ -40,8 +43,8 @@ Keep the exact add-on files the film uses in `plugins`, so every crew member and
 
 | File | What it does | Who installs it |
 |---|---|---|
-| `frameplot-0.4.3.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
-| `learning_studio_vp-0.41.0-mac.zip` (Mac) or the PC build | Learning Studio VP ("Genesis"): Fall for the power throw, Throw Saber, Slice | Teacher, as its own guide says |
+| `frameplot-0.4.4.zip` | This add-on: plan, previs, Jetset, phone takes | Teacher, once per machine (Get Extensions › Install from Disk) |
+| `learning_studio_vp-0.45.0-mac.zip` (Mac) or `-windows.zip` (PC) | Learning Studio VP ("Genesis"): Fall for the power throw, Throw Saber, Slice | Teacher, as its own guide says |
 | `PewPew` (the copy with the macOS path fix) | Blaster bolts, flashes and scorches | Teacher (Add-ons › Install from Disk) |
 
 - **One version per film.** If a tool is updated mid-project, the teacher puts the new file in `plugins` and removes the old one, so nobody mixes versions.

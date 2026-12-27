@@ -2,7 +2,7 @@
 bl_info = {
     "name": "FramePlot",
     "author": "Frameplot Studio",
-    "version": (0, 4, 1),
+    "version": (0, 4, 4),
     "blender": (4, 2, 0),
     "location": "3D Viewport › Sidebar (N) › FramePlot",
     "description": "Build a FramePlot scene in Blender, send the set back, render an animatic, bring phone takes in",
